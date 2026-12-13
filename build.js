@@ -505,6 +505,10 @@ function buildHome(lang) {
   <h3>${g.name}</h3><p>${g.summary}</p><ul class="feature-list">${g.features.slice(0, 3).map((f) => `<li>${f}</li>`).join('')}</ul>
   <div class="hero-actions" style="margin-bottom:0"><a class="btn btn-primary" href="${cfg.gameUrl}" target="_blank" rel="noopener">${g.play}</a><a class="btn btn-secondary" href="${href(lang, '/games/')}">${g.more}</a></div></div></article>
 </div></section>
+<section class="section" id="cards"><div class="container">
+  ${sectionHead('eyebrow-game', 'Cards', L ? 'カード一覧' : 'Cards', L ? 'ゲームに登場するモンスターとアイテムカードの一部です。' : 'A selection of the monster and item cards in the game.', `<a class="pillar-link" href="${href(lang, '/games/')}">${L ? 'ゲームの詳細 →' : 'Game details →'}</a>`)}
+  ${galleryHtml(lang)}
+</div></section>
 ${SHOW_MANGA ? `<section class="section" id="manga"><div class="container">
   ${sectionHead('eyebrow-manga', 'Pillar 02 — Manga', 'MANGA', L ? 'オリジナル漫画。準備ができ次第、順次公開します。' : 'Original manga, published as it becomes ready.')}
   <div class="cards-3col">${mangaCards(lang)}</div>
