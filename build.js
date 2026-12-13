@@ -192,6 +192,7 @@ const T = {
 
 T.ja.nav.cards = 'Cards'; T.en.nav.cards = 'Cards';
 T.ja.nav.decks = 'Decks'; T.en.nav.decks = 'Decks';
+T.ja.nav.support = 'Support'; T.en.nav.support = 'Support';
 if (!SHOW_MANGA) {
   Object.assign(T.ja, {
     siteTitle: 'Yu-ki Studio｜オリジナルカードゲーム・制作ブログ',
@@ -277,7 +278,7 @@ function page({ lang, route, title, desc, main, graph = [], type = 'website', im
       <nav class="main-nav" aria-label="${t.navLabel}">
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="navLinks">${t.menu}</button>
         <ul class="nav-links" id="navLinks">
-          ${navItem('games', '/games/')}${navItem('cards', '/cards/')}${navItem('decks', '/decks/')}${SHOW_MANGA ? navItem('manga', '/manga/') : ''}${navItem('blog', '/blog/')}${navItem('about', '/about/')}
+          ${navItem('games', '/games/')}${navItem('cards', '/cards/')}${navItem('decks', '/decks/')}${navItem('support', '/support/')}${SHOW_MANGA ? navItem('manga', '/manga/') : ''}${navItem('blog', '/blog/')}${navItem('about', '/about/')}
         </ul>
         <div class="header-controls">
           <div class="theme-switch" role="tablist" aria-label="${t.themeLabel}">
@@ -303,6 +304,7 @@ ${main}
         <a href="${href(lang, '/games/')}">${t.nav.games}</a>
         <a href="${href(lang, '/cards/')}">${t.nav.cards}</a>
         <a href="${href(lang, '/decks/')}">${t.nav.decks}</a>
+        <a href="${href(lang, '/support/')}">${t.nav.support}</a>
         ${SHOW_MANGA ? `<a href="${href(lang, '/manga/')}">${t.nav.manga}</a>` : ''}
         <a href="${href(lang, '/blog/')}">${t.nav.blog}</a>
         <a href="${href(lang, '/about/')}">${t.nav.about}</a>
@@ -521,6 +523,7 @@ ${SHOW_MANGA ? `<section class="section" id="manga"><div class="container">
   ${sectionHead('eyebrow-blog', mg('Pillar 03 — Journal', 'Pillar 02 — Journal'), 'BLOG', L ? mg('ゲーム開発・漫画制作・スタジオ運営の記録。', 'ゲーム開発・スタジオ運営の記録。') : mg('Notes on game development, manga making and running the studio.', 'Notes on game development and running the studio.'), `<a class="pillar-link" href="${href(lang, '/blog/')}">${L ? 'すべての記事 →' : 'All posts →'}</a>`)}
   <div class="cards-3col">${latest.map((p) => postCard(lang, p)).join('\n')}</div>
 </div></section>
+<section class="section" id="support"><div class="container">${supportBox(lang, true)}</div></section>
 <section class="section" id="about"><div class="container">${collabBox(lang)}</div></section>`;
   const graph = [ORG,
     { '@type': 'WebSite', '@id': BASE + '/#website', url: BASE + '/', name: cfg.siteName, inLanguage: LANGS, publisher: { '@id': ORG['@id'] } },
@@ -546,6 +549,68 @@ function collabBox(lang) {
     <div><dt>${L ? '活動内容' : 'Activities'}</dt><dd>${L ? mg('デジタルカードゲーム開発 / オリジナル漫画制作 / ブログ運営', 'デジタルカードゲーム開発 / ブログ運営') : mg('Digital card game development / Original manga / Blog', 'Digital card game development / Blog')}</dd></div>
     <div><dt>${L ? '言語' : 'Languages'}</dt><dd>日本語 / English</dd></div>
   </dl></aside></div>`;
+}
+
+/* ------------------------------------------------------------ support / donate */
+// Links and supporter names live in content/support.json. Empty link = the button shows "coming soon" (no fake URLs).
+const SUPPORT = JSON.parse(fs.readFileSync(path.join(CONTENT, 'support.json'), 'utf8'));
+function supportBox(lang, compact = false) {
+  const L = lang === 'ja';
+  const btn = (key, cls, label, soon) => SUPPORT[key]
+    ? `<a class="btn ${cls}" href="${esc(SUPPORT[key])}" target="_blank" rel="noopener noreferrer">${label}</a>`
+    : `<span class="btn ${cls} is-disabled" aria-disabled="true">${label}<small>${soon}</small></span>`;
+  const soon = L ? '準備中' : 'Coming soon';
+  const goals = [
+    ['🎨', L ? '新しいカードの制作' : 'New cards', L ? 'イラスト・効果・バランス調整にかかる時間と費用に。' : 'Art, effects and balancing for new cards.'],
+    ['📱', L ? 'アプリ版の公開' : 'Mobile & PC apps', L ? 'Google Play などへの登録費用や、動作確認用の端末に。' : 'Store registration fees and test devices for the app release.'],
+    ['🌐', L ? 'サイト・運営の維持' : 'Site & operations', L ? '独自ドメイン、アクセス解析、英語版の整備に。' : 'A custom domain, analytics and the English version.'],
+  ];
+  const sup = SUPPORT.supporters || [];
+  const slots = sup.length
+    ? sup.map((s) => `<div class="supporter-chip"><i>✦</i> <span>${esc(s.name)}</span></div>`).join('')
+    : [L ? 'ここに最初のサポーターのお名前が入ります' : 'Your name could be the first one here', L ? 'ご希望の方のみ掲載します' : 'Listed only if you wish', L ? 'ニックネームでも掲載できます' : 'Nicknames are welcome'].map((x) => `<div class="supporter-chip is-empty"><i>✦</i> <span>${x}</span></div>`).join('');
+  return `<div class="support-box${compact ? ' compact' : ''}">
+  <div class="support-main">
+    <span class="section-eyebrow eyebrow-donate">${L ? 'Support' : 'Support the studio'}</span>
+    <h2 class="section-title" style="margin-bottom:12px">${L ? '開発を応援する' : 'Support development'}</h2>
+    <p class="section-desc">${L
+      ? 'Yu-ki Studio は、個人で『Dragon and Wizards: Arcana』を開発しています。ゲームは無料で遊べます。気に入っていただけたら、続きを作るための応援をいただけるとうれしいです。'
+      : 'Yu-ki Studio is a one-person studio building Dragon and Wizards: Arcana. The game is free to play. If you enjoy it, your support helps me keep making it.'}</p>
+    <div class="support-goals">${goals.map(([i, t, d]) => `<div class="support-goal"><span aria-hidden="true">${i}</span><div><strong>${t}</strong><p>${d}</p></div></div>`).join('')}</div>
+    <div class="support-buttons">
+      ${btn('ofuse', 'btn-primary', L ? 'OFUSEで応援する（国内・100円〜）' : 'Support on OFUSE (Japan)', soon)}
+      ${btn('kofi', 'btn-secondary', L ? 'Ko-fiで応援する（海外向け）' : 'Support on Ko-fi (Global)', soon)}
+    </div>
+    <p class="support-note">${L
+      ? '※ご支援は任意のクリエイター応援（チップ）です。特定の機能やカードの実装をお約束するものではありません。お支払いは各サービス上で行われ、当サイトがカード番号や個人情報を取得・保存することはありません。'
+      : 'Support is an optional tip for the creator and does not promise any specific feature or card. Payments are handled entirely by the service you choose; this site never receives or stores your card or personal details.'}</p>
+  </div>
+  <aside class="supporters-board" aria-label="${L ? 'サポーター一覧' : 'Supporters'}">
+    <div class="supporters-header"><h3>${L ? 'サポーター一覧' : 'Supporters'}</h3><span class="supporters-badge">${L ? 'ご希望の方のみ掲載' : 'Opt-in only'}</span></div>
+    <p class="supporters-desc">${L ? 'ご支援いただいた方のうち、掲載を希望された方のお名前（ニックネーム可）をここに載せて、感謝をお伝えします。' : 'Supporters who ask to be listed are thanked here by name or nickname.'}</p>
+    <div class="supporters-slots">${slots}</div>
+  </aside>
+</div>`;
+}
+function buildSupport(lang) {
+  const L = lang === 'ja', bc = crumbs(lang, [[T[lang].nav.support, null]]);
+  const ways = L
+    ? [['🎮', '遊んで感想を聞かせる', '体験版を遊んで、気づいたことをSNSなどで教えてください。バランス調整の大きな手がかりになります。'], ['📣', '友だちに紹介する', 'X・配信・ブログでの紹介は、いちばん助かる応援です。配信や動画での利用もOKです。'], ['🤝', 'コラボ・お仕事のご相談', '企業様・クリエイター様とのタイアップを募集しています。']]
+    : [['🎮', 'Play and share feedback', 'Try the demo and tell me what you notice — it directly shapes the balance.'], ['📣', 'Spread the word', 'Posts, streams and videos about the game help the most.'], ['🤝', 'Collaborations', 'Open to partnerships with companies and creators.']];
+  const main = `<section class="page-hero"><div class="container">${bc.nav}
+  <span class="section-eyebrow eyebrow-donate">Support</span><h1 class="page-title">${L ? '開発を応援する' : 'Support development'}</h1>
+  <p class="page-lead">${L ? 'お金でも、遊んで広めることでも、どちらも力になります。' : 'Money helps, and so does playing and sharing. Both keep the game going.'}</p></div></section>
+<section class="section"><div class="container">${supportBox(lang)}</div></section>
+<section class="section"><div class="container">
+  <h2 class="section-title" style="margin-bottom:18px">${L ? 'お金以外の応援' : 'Other ways to help'}</h2>
+  <div class="support-goals three">${ways.map(([i, t, d]) => `<div class="support-goal"><span aria-hidden="true">${i}</span><div><strong>${t}</strong><p>${d}</p></div></div>`).join('')}</div>
+  <p style="margin-top:22px"><a class="pillar-link" href="${href(lang, '/about/')}">${L ? 'コラボ・お問い合わせはこちら →' : 'Collaboration & contact →'}</a></p>
+</div></section>`;
+  page({
+    lang, route: '/support/', current: 'support', main, graph: [ORG, bc.json],
+    title: L ? '開発を応援する' : 'Support development',
+    desc: L ? 'オリジナルカードゲーム『Dragon and Wizards: Arcana』の開発を応援する方法と、サポーター一覧のご案内です。' : 'Ways to support the development of the original card game Dragon and Wizards: Arcana, and our supporters list.',
+  });
 }
 
 function buildGames(lang) {
@@ -903,7 +968,7 @@ copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
 copyDir(path.join(ROOT, 'static'), OUT); // files served from the site root (e.g. Search Console verification)
 
 for (const lang of LANGS) {
-  buildHome(lang); buildGames(lang); buildCards(lang); buildDecks(lang); if (SHOW_MANGA) buildMangaIndex(lang); buildBlogIndex(lang);
+  buildHome(lang); buildGames(lang); buildCards(lang); buildDecks(lang); buildSupport(lang); if (SHOW_MANGA) buildMangaIndex(lang); buildBlogIndex(lang);
   buildAbout(lang); buildPrivacy(lang); buildFeed(lang);
   for (const p of postsOf(lang)) buildPost(p);
   for (const s of MANGA) buildMangaSeries(lang, s);
