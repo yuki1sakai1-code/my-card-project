@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Yu-ki STO Emblem">
+  <defs>
+    <linearGradient id="ysGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbe288"/>
+      <stop offset="50%" stop-color="#e3b341"/>
+      <stop offset="100%" stop-color="#b7791f"/>
+    </linearGradient>
+    <linearGradient id="ysCyan" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="ysBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161d2f"/>
+      <stop offset="100%" stop-color="#090c14"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded Crest Base -->
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#ysBg)" stroke="url(#ysGold)" stroke-width="2.5"/>
+  <!-- Back Tilted Card Silhouette (Cyan) -->
+  <rect x="21" y="11" width="25" height="35" rx="4" transform="rotate(13 33.5 28.5)" fill="none" stroke="url(#ysCyan)" stroke-width="2.4" opacity="0.9"/>
+  <!-- Front Tilted Card Silhouette (Gold) -->
+  <rect x="16" y="13" width="26" height="36" rx="4" transform="rotate(-8 29 31)" fill="#101626" stroke="url(#ysGold)" stroke-width="2.5"/>
+  <!-- Stylized Y + Arcane Star inside Front Card -->
+  <path d="M22.5 22 L28.5 30.5 L34.5 22 M28.5 30.5 L28.5 40" fill="none" stroke="#fbe288" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="28.5" cy="19" r="2" fill="#38bdf8"/>
+</svg>

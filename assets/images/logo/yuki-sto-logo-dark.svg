@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 356 72" width="356" height="72" role="img" aria-label="Yu-ki STO — Yu-ki studio TCG — Created by Yuki Sakai">
+  <defs>
+    <linearGradient id="logoGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbe288"/>
+      <stop offset="50%" stop-color="#e3b341"/>
+      <stop offset="100%" stop-color="#b7791f"/>
+    </linearGradient>
+    <linearGradient id="logoCyan" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="logoDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#172036"/>
+      <stop offset="100%" stop-color="#090c14"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left TCG Dual-Card Emblem -->
+  <g transform="translate(2, 4)">
+    <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#logoDark)" stroke="url(#logoGold)" stroke-width="2.2"/>
+    <rect x="22" y="11" width="25" height="35" rx="4" transform="rotate(13 34.5 28.5)" fill="none" stroke="url(#logoCyan)" stroke-width="2.3"/>
+    <rect x="16" y="13" width="26" height="36" rx="4" transform="rotate(-8 29 31)" fill="#0f1524" stroke="url(#logoGold)" stroke-width="2.4"/>
+    <path d="M22.5 22 L28.5 30.5 L34.5 22 M28.5 30.5 L28.5 40" fill="none" stroke="#fbe288" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="28.5" cy="19" r="2" fill="#38bdf8"/>
+  </g>
+
+  <!-- Wordmark: Yu-ki + [STO] Badge + Creator Credit -->
+  <g transform="translate(76, 0)">
+    <text x="0" y="33" font-family="'Inter', 'Segoe UI', sans-serif" font-size="27" font-weight="900" letter-spacing="-0.5" fill="#f4f6fb">Yu-ki</text>
+
+    <!-- STO Accent Capsule -->
+    <rect x="82" y="10" width="66" height="29" rx="7" fill="url(#logoGold)"/>
+    <text x="115" y="31" text-anchor="middle" font-family="'Inter', 'Segoe UI', sans-serif" font-size="19.5" font-weight="900" letter-spacing="1.5" fill="#090b10">STO</text>
+
+    <!-- Subtitle: YU-KI STUDIO TCG -->
+    <text x="1" y="50" font-family="'Inter', 'Segoe UI', sans-serif" font-size="10" font-weight="800" letter-spacing="2.4" fill="#38bdf8">YU-KI STUDIO TCG</text>
+
+    <!-- Creator Credit: Created by Yuki Sakai -->
+    <text x="1" y="64" font-family="'Inter', 'Segoe UI', sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6" fill="#fbe288">Created by Yuki Sakai</text>
+  </g>
+</svg>

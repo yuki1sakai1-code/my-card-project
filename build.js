@@ -1,0 +1,745 @@
+#!/usr/bin/env node
+/**
+ * Yu-ki Studio — static site generator (dependency-free, Node 18+)
+ *
+ *   node build.js            -> generates ./dist  (this folder is what you upload)
+ *
+ * Content you edit:
+ *   content/blog/<slug>/ja.md , en.md        blog posts (Markdown + front matter)
+ *   content/manga/<slug>/series.json + images  manga series
+ *   site.config.json                           public URL, contact link, etc.
+ *   assets/                                    css / js / images (copied as-is)
+ *
+ * Env (optional, mainly for testing): CONTENT_DIR, OUT_DIR
+ */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = __dirname;
+const CONTENT = path.resolve(process.env.CONTENT_DIR || path.join(ROOT, 'content'));
+const OUT = path.resolve(process.env.OUT_DIR || path.join(ROOT, 'dist'));
+const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8'));
+const BASE = cfg.baseUrl.replace(/\/+$/, '');
+const BUILD_DATE = new Date().toISOString().slice(0, 10);
+const YEAR = BUILD_DATE.slice(0, 4);
+const VER = Date.now().toString(36);
+const LANGS = ['ja', 'en'];
+const OTHER = { ja: 'en', en: 'ja' };
+
+/* ------------------------------------------------------------------ helpers */
+const prefix = (l) => (l === 'ja' ? '' : '/en');
+const href = (l, p) => prefix(l) + p;
+const abs = (l, p) => BASE + href(l, p);
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+const pick = (o, l) => (o && typeof o === 'object' ? o[l] || o[OTHER[l]] || '' : o || '');
+
+function write(rel, data) {
+  const f = path.join(OUT, rel);
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, data);
+}
+function copyDir(src, dst, skip = () => false) {
+  if (!fs.existsSync(src)) return;
+  fs.mkdirSync(dst, { recursive: true });
+  for (const e of fs.readdirSync(src, { withFileTypes: true })) {
+    if (skip(e.name)) continue;
+    const s = path.join(src, e.name), d = path.join(dst, e.name);
+    if (e.isDirectory()) copyDir(s, d, skip); else fs.copyFileSync(s, d);
+  }
+}
+
+/* ----------------------------------------------------------------- markdown */
+function inline(s) {
+  s = esc(s);
+  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, a, u) => `<img src="${u}" alt="${a}" loading="lazy">`);
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) =>
+    `<a href="${u}"${/^https?:/.test(u) ? ' rel="noopener" target="_blank"' : ''}>${t}</a>`);
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
+  return s;
+}
+function markdown(src) {
+  const lines = src.replace(/\r\n/g, '\n').split('\n');
+  const out = [];
+  let i = 0;
+  while (i < lines.length) {
+    const ln = lines[i];
+    if (!ln.trim()) { i++; continue; }
+    if (/^```/.test(ln)) {
+      const buf = []; i++;
+      while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]);
+      i++; out.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`); continue;
+    }
+    let m;
+    if ((m = ln.match(/^(#{2,4})\s+(.*)$/))) { out.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`); i++; continue; }
+    if (/^---+\s*$/.test(ln)) { out.push('<hr>'); i++; continue; }
+    if (/^>\s?/.test(ln)) {
+      const buf = [];
+      while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, ''));
+      out.push(`<blockquote><p>${inline(buf.join(' '))}</p></blockquote>`); continue;
+    }
+    if (/^[-*]\s+/.test(ln)) {
+      const buf = [];
+      while (i < lines.length && /^[-*]\s+/.test(lines[i])) buf.push(`<li>${inline(lines[i++].replace(/^[-*]\s+/, ''))}</li>`);
+      out.push(`<ul>${buf.join('')}</ul>`); continue;
+    }
+    if (/^\d+\.\s+/.test(ln)) {
+      const buf = [];
+      while (i < lines.length && /^\d+\.\s+/.test(lines[i])) buf.push(`<li>${inline(lines[i++].replace(/^\d+\.\s+/, ''))}</li>`);
+      out.push(`<ol>${buf.join('')}</ol>`); continue;
+    }
+    const buf = [];
+    while (i < lines.length && lines[i].trim() && !/^(#{2,4}\s|[-*]\s|\d+\.\s|>|```|---+\s*$)/.test(lines[i])) buf.push(lines[i++]);
+    out.push(`<p>${inline(buf.join(' '))}</p>`);
+  }
+  return out.join('\n');
+}
+function frontMatter(text) {
+  const m = text.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!m) return { meta: {}, body: text };
+  const meta = {};
+  for (const l of m[1].split('\n')) {
+    const k = l.match(/^([A-Za-z_]+):\s*(.*)$/);
+    if (k) meta[k[1]] = k[2].replace(/^["']|["']$/g, '').trim();
+  }
+  return { meta, body: m[2] };
+}
+
+/* ------------------------------------------------------------------ content */
+const warn = [];
+function loadPosts() {
+  const dir = path.join(CONTENT, 'blog');
+  const posts = [];
+  if (!fs.existsSync(dir)) return posts;
+  for (const slug of fs.readdirSync(dir)) {
+    const sd = path.join(dir, slug);
+    if (!fs.statSync(sd).isDirectory() || slug.startsWith('_')) continue;
+    for (const lang of LANGS) {
+      const f = path.join(sd, lang + '.md');
+      if (!fs.existsSync(f)) continue;
+      const { meta, body } = frontMatter(fs.readFileSync(f, 'utf8'));
+      if (meta.draft === 'true') continue;
+      for (const req of ['title', 'description', 'date']) if (!meta[req]) warn.push(`${slug}/${lang}.md: "${req}" がありません`);
+      posts.push({
+        slug, lang, dir: sd, title: meta.title || slug, description: meta.description || '',
+        date: meta.date || BUILD_DATE, updated: meta.updated || meta.date || BUILD_DATE,
+        category: meta.category || 'studio', image: meta.image || '', html: markdown(body),
+      });
+    }
+  }
+  return posts.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug < b.slug ? -1 : 1));
+}
+function loadManga() {
+  const dir = path.join(CONTENT, 'manga');
+  const list = [];
+  if (!fs.existsSync(dir)) return list;
+  for (const slug of fs.readdirSync(dir)) {
+    const sd = path.join(dir, slug);
+    const f = path.join(sd, 'series.json');
+    if (slug.startsWith('_') || !fs.existsSync(f)) continue;
+    list.push({ slug, dir: sd, ...JSON.parse(fs.readFileSync(f, 'utf8')) });
+  }
+  return list;
+}
+const POSTS = loadPosts();
+const MANGA = loadManga();
+const postsOf = (l) => POSTS.filter((p) => p.lang === l);
+
+/* --------------------------------------------------------------------- text */
+const T = {
+  ja: {
+    locale: 'ja_JP', skip: '本文へスキップ', menu: 'MENU',
+    nav: { games: 'Games', manga: 'Manga', blog: 'Blog', about: 'About' },
+    navLabel: 'メインナビゲーション', themeLabel: '背景カラー切替', langLabel: '言語切替',
+    dark: '☾ <span class="lbl">黒</span>', light: '☀ <span class="lbl">白</span>',
+    home: 'ホーム', readPost: '記事を読む', readSeries: '作品ページへ',
+    cat: { studio: 'スタジオ', game: 'ゲーム開発', manga: '漫画制作' }, all: 'すべて',
+    siteTitle: 'Yu-ki Studio｜オリジナルカードゲーム・漫画・制作ブログ',
+    siteDesc: 'Yu-ki Studio（ユーキスタジオ）公式サイト。オリジナル戦略カードゲーム『Dragon and Wizards: Arcana』、オリジナル漫画、制作ブログを日本語・英語で発信する個人クリエイティブスタジオ。企業コラボ受付中。',
+    footerNote: 'ゲーム・漫画・ブログを日本から世界へ。', privacy: 'プライバシーポリシー', rss: 'RSS',
+    breadcrumbHome: 'ホーム', updated: '更新',
+  },
+  en: {
+    locale: 'en_US', skip: 'Skip to content', menu: 'MENU',
+    nav: { games: 'Games', manga: 'Manga', blog: 'Blog', about: 'About' },
+    navLabel: 'Main navigation', themeLabel: 'Color theme', langLabel: 'Language',
+    dark: '☾ <span class="lbl">Dark</span>', light: '☀ <span class="lbl">Light</span>',
+    home: 'Home', readPost: 'Read post', readSeries: 'View series',
+    cat: { studio: 'Studio', game: 'Game Dev', manga: 'Manga' }, all: 'All',
+    siteTitle: 'Yu-ki Studio | Original Card Game, Manga & Dev Blog from Japan',
+    siteDesc: 'Yu-ki Studio is an independent studio from Japan making an original strategy card game, original manga and a dev blog, in English and Japanese. Open to collaborations.',
+    footerNote: 'Games, manga and stories from Japan to the world.', privacy: 'Privacy Policy', rss: 'RSS',
+    breadcrumbHome: 'Home', updated: 'Updated',
+  },
+};
+
+/* ------------------------------------------------------------------- layout */
+const REGISTRY = []; // for sitemap
+
+/**
+ * page(): wraps main HTML with head/header/footer and writes it.
+ * route : path without language prefix, e.g. '/blog/'
+ * alts  : languages in which this page exists (default both)
+ */
+function page({ lang, route, title, desc, main, graph = [], type = 'website', image, alts = LANGS, current = '', lastmod = BUILD_DATE, extraHead = '' }) {
+  const t = T[lang];
+  const canonical = abs(lang, route);
+  const full = route === '/' ? title : `${title} | Yu-ki Studio`;
+  const ogImg = BASE + (image || '/assets/images/og-default.png');
+  const hasBoth = alts.length === 2;
+  const hreflang = hasBoth
+    ? LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(l, route)}">`).join('\n  ') +
+      `\n  <link rel="alternate" hreflang="x-default" href="${abs('en', route)}">`
+    : '';
+  const other = OTHER[lang];
+  const switchHref = alts.includes(other) ? href(other, route) : href(other, '/');
+  const navItem = (k, p) => `<li><a href="${href(lang, p)}"${current === k ? ' aria-current="page"' : ''}>${t.nav[k]}</a></li>`;
+
+  REGISTRY.push({ lang, route, lastmod, alts });
+
+  const html = `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${esc(full)}</title>
+  <meta name="description" content="${esc(desc)}">
+  <meta name="author" content="${esc(cfg.author)}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#090b10">
+  <link rel="canonical" href="${canonical}">
+  ${hreflang}
+  <meta property="og:type" content="${type}">
+  <meta property="og:site_name" content="${esc(cfg.siteName)}">
+  <meta property="og:title" content="${esc(full)}">
+  <meta property="og:description" content="${esc(desc)}">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:image" content="${ogImg}">
+  <meta property="og:locale" content="${t.locale}">
+  ${hasBoth ? `<meta property="og:locale:alternate" content="${T[other].locale}">` : ''}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(full)}">
+  <meta name="twitter:description" content="${esc(desc)}">
+  <meta name="twitter:image" content="${ogImg}">
+  <link rel="alternate" type="application/rss+xml" title="Yu-ki Studio (${lang})" href="${href(lang, '/feed.xml')}">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=${VER}">
+  <script>(function(){try{var t=localStorage.getItem('yuki-studio-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+  ${graph.length ? ld({ '@context': 'https://schema.org', '@graph': graph }) : ''}
+  ${extraHead}
+</head>
+<body>
+  <a class="skip-link" href="#main">${t.skip}</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="${href(lang, '/')}" class="brand-logo" aria-label="Yu-ki Studio ${t.home}">
+        <img src="/assets/images/logo/yuki-sto-logo-dark.svg" alt="Yu-ki Studio" class="brand-logo-svg brand-logo-dark" width="356" height="72">
+        <img src="/assets/images/logo/yuki-sto-logo-light.svg" alt="Yu-ki Studio" class="brand-logo-svg brand-logo-light" width="356" height="72">
+        <img src="/assets/images/logo/favicon.svg" alt="Yu-ki Studio" class="brand-emblem" width="40" height="40">
+      </a>
+      <nav class="main-nav" aria-label="${t.navLabel}">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="navLinks">${t.menu}</button>
+        <ul class="nav-links" id="navLinks">
+          ${navItem('games', '/games/')}${navItem('manga', '/manga/')}${navItem('blog', '/blog/')}${navItem('about', '/about/')}
+        </ul>
+        <div class="header-controls">
+          <div class="theme-switch" role="tablist" aria-label="${t.themeLabel}">
+            <button type="button" class="theme-tab active" data-set-theme="dark" role="tab" aria-selected="true" aria-label="${lang === 'ja' ? '黒背景' : 'Dark'}">${t.dark}</button>
+            <button type="button" class="theme-tab" data-set-theme="light" role="tab" aria-selected="false" aria-label="${lang === 'ja' ? '白背景' : 'Light'}">${t.light}</button>
+          </div>
+          <div class="lang-switch" aria-label="${t.langLabel}">
+            ${LANGS.map((l) => l === lang
+              ? `<a href="${canonical.replace(BASE, '')}" class="active" lang="${l}" hreflang="${l}" aria-current="page">${l.toUpperCase().replace('JA', 'JP')}</a>`
+              : `<a href="${switchHref}" lang="${l}" hreflang="${l}">${l.toUpperCase().replace('JA', 'JP')}</a>`).join('')}
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+${main}
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© ${YEAR} Yu-ki Studio — <strong>${esc(cfg.author)}</strong><br><span class="footer-note">${t.footerNote}</span></div>
+      <div class="footer-links">
+        <a href="${href(lang, '/games/')}">${t.nav.games}</a>
+        <a href="${href(lang, '/manga/')}">${t.nav.manga}</a>
+        <a href="${href(lang, '/blog/')}">${t.nav.blog}</a>
+        <a href="${href(lang, '/about/')}">${t.nav.about}</a>
+        <a href="${href(lang, '/privacy/')}">${t.privacy}</a>
+        <a href="${href(lang, '/feed.xml')}">${t.rss}</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/main.js?v=${VER}"></script>
+</body>
+</html>
+`;
+  write(path.join(href(lang, route), 'index.html').replace(/^[\\/]/, ''), html);
+}
+
+const crumbs = (lang, items) => {
+  // items: [[label, route|null], ...] (home is prepended)
+  const all = [[T[lang].breadcrumbHome, '/'], ...items];
+  const nav = `<nav class="breadcrumb" aria-label="Breadcrumb"><ol>${all.map(([l, r], i) =>
+    r && i < all.length - 1 ? `<li><a href="${href(lang, r)}">${esc(l)}</a></li>` : `<li aria-current="page">${esc(l)}</li>`).join('')}</ol></nav>`;
+  const json = {
+    '@type': 'BreadcrumbList',
+    itemListElement: all.map(([l, r], i) => ({ '@type': 'ListItem', position: i + 1, name: l, ...(r ? { item: abs(lang, r) } : {}) })),
+  };
+  return { nav, json };
+};
+const ORG = { '@type': 'Organization', '@id': BASE + '/#organization', name: cfg.siteName, url: BASE + '/',
+  logo: BASE + '/assets/images/logo/favicon.svg', founder: { '@type': 'Person', name: cfg.author } };
+
+/* ------------------------------------------------------------ shared blocks */
+const postCard = (lang, p) => `<article class="content-card" data-cat="${esc(p.category)}">
+  <div class="card-body">
+    <div class="card-meta"><span class="blog-cat">${esc(T[lang].cat[p.category] || p.category)}</span><span>・</span><time datetime="${p.date}">${p.date.replace(/-/g, '.')}</time></div>
+    <h3><a class="card-title-link" href="${href(lang, `/blog/${p.slug}/`)}">${esc(p.title)}</a></h3>
+    <p>${esc(p.description)}</p>
+    <span class="blog-read-btn">${T[lang].readPost}</span>
+  </div>
+</article>`;
+
+const COMING = {
+  ja: { badge: '準備中', title: '最初の作品を準備しています', body: 'オリジナル漫画は準備ができ次第、ここで公開します。更新はRSSやブログでお知らせします。' },
+  en: { badge: 'Coming soon', title: 'The first series is in the works', body: 'Original manga will be published here as soon as it is ready. Updates will be announced on the blog and via RSS.' },
+};
+const comingCard = (lang) => `<article class="content-card coming-soon">
+  <div class="manga-thumb m-1"><span class="manga-ep-badge">${COMING[lang].badge}</span><div class="manga-panel-art">Manga<br><small>${lang === 'ja' ? '漫画' : 'Original Comics'}</small></div></div>
+  <div class="card-body"><h3>${COMING[lang].title}</h3><p>${COMING[lang].body}</p></div>
+</article>`;
+
+const seriesCard = (lang, s) => `<article class="content-card">
+  <div class="manga-thumb m-1">${s.cover ? `<img src="${href(lang, `/manga/${s.slug}/${s.cover}`)}" alt="${esc(pick(s.title, lang))}" loading="lazy">` : `<div class="manga-panel-art">${esc(pick(s.title, lang))}</div>`}
+  <span class="manga-ep-badge">${esc(pick(s.genre, lang) || 'Manga')}</span></div>
+  <div class="card-body">
+    <h3><a class="card-title-link" href="${href(lang, `/manga/${s.slug}/`)}">${esc(pick(s.title, lang))}</a></h3>
+    <p>${esc(pick(s.description, lang))}</p>
+    <span class="card-action-btn">${T[lang].readSeries}</span>
+  </div>
+</article>`;
+
+const mangaCards = (lang) => (MANGA.length ? MANGA.map((s) => seriesCard(lang, s)).join('\n') : comingCard(lang));
+
+function sectionHead(eyebrowCls, eyebrow, title, desc, more = '') {
+  return `<div class="section-header"><div><span class="section-eyebrow ${eyebrowCls}">${eyebrow}</span><h2 class="section-title">${title}</h2></div>${desc ? `<p class="section-desc">${desc}</p>` : ''}${more}</div>`;
+}
+
+/* ---------------------------------------------------------------- the game */
+const GAME = {
+  ja: {
+    name: 'Dragon and Wizards: Arcana',
+    tagline: '8属性の相性と、地形・天候が戦局を動かす戦略カードバトル。',
+    pills: ['Yu-ki Studio TCG 第1弾', 'ブラウザ体験版 公開中', 'スマホ・PCアプリ版 開発中'],
+    summary: '五行（火・水・木・金・土）と三極（光・闇・幻）、あわせて8つの属性相性が勝敗を直接決める、1人用の戦略カードバトル。手札の読み合いと、フィールドカードで書き換わる地形・天候が見どころです。',
+    features: [
+      '属性の相性が、バトル数やブロック値より先に勝敗を決めるルール',
+      'フィールドカードで地形と天候が変わり、得意なモンスターはコストが軽くなる',
+      '初めてでも遊べる通常ルールと、場に複数のモンスターを並べるアドバンスルール（開発中）',
+      'Webブラウザですぐ遊べる体験版。スマホ・PC向けアプリ版を開発中',
+    ],
+    play: '体験版をプレイ（Web）', more: 'ゲームの詳細を見る',
+  },
+  en: {
+    name: 'Dragon and Wizards: Arcana',
+    tagline: 'A strategy card battler where eight attributes, terrain and weather shape every fight.',
+    pills: ['Yu-ki Studio TCG Vol. 1', 'Browser demo available', 'Mobile & PC app in development'],
+    summary: 'A single-player strategy card battle where eight attributes — the Five Elements (Fire, Water, Wood, Metal, Earth) and the Three Poles (Light, Dark, Illusion) — decide fights directly. Hand-reading and field cards that rewrite terrain and weather are the heart of it.',
+    features: [
+      'Attribute matchups decide a battle before attack and block numbers do',
+      'Field cards change terrain and weather; monsters suited to them cost less',
+      'A beginner-friendly Normal rule and an Advanced rule (in development) with several monsters on the field',
+      'A demo you can play instantly in your browser, with mobile and PC apps in development',
+    ],
+    play: 'Play the demo (Web)', more: 'Game details',
+  },
+};
+/* Cards shown on the site: downsized + watermarked copies made by tools/make-card-previews.js
+   (the full-resolution art in game/images is never published here). [file, ja name, en name] */
+const CARDS = [
+  ['monster-griffon', 'グリフォン', 'Griffon'],
+  ['monster-red-dragon', 'レッドドラゴン', 'Red Dragon'],
+  ['monster-archangel', '祈りの大天使', 'Archangel of Prayer'],
+  ['monster-wizard', '星読みの大魔導師', 'Grand Stargazer'],
+  ['monster-king', '威厳の老王', 'Majestic Old King'],
+  ['monster-swift-swordswoman', '疾風の女剣士', 'Gale Swordswoman'],
+  ['monster-black-cat', '黒猫', 'Black Cat'],
+  ['monster-stone-golem', 'ストーンゴーレム', 'Stone Golem'],
+  ['monster-hydra', 'ヒュドラ', 'Hydra'],
+  ['monster-unicorn', '荒ぶるユニコーン', 'Raging Unicorn'],
+  ['item-thunder-strike', '雷撃', 'Thunder Strike'],
+  ['item-rune-sword', '古代のルーン大剣', 'Ancient Rune Greatsword'],
+];
+const cardName = (lang, c) => (lang === 'ja' ? c[1] : c[2]);
+const cardImg = (lang, c, eager) => `<img src="/assets/images/cards/${c[0]}.jpg" alt="${esc(cardName(lang, c))}" width="420" height="591" loading="${eager ? 'eager' : 'lazy'}" draggable="false">`;
+const holo = (lang, eager = false, keys = ['monster-griffon', 'monster-red-dragon', 'monster-archangel']) => {
+  const pick3 = keys.map((k) => CARDS.find((c) => c[0] === k));
+  return `<div class="card-fan">${pick3.map((c) => cardImg(lang, c, eager)).join('')}</div>`;
+};
+const galleryHtml = (lang) => `<div class="card-grid">${CARDS.map((c) => `<figure>${cardImg(lang, c)}<figcaption>${esc(cardName(lang, c))}</figcaption></figure>`).join('')}</div>
+<p class="gallery-note">${lang === 'ja' ? '※公式サイトの画像は、縮小・透かし入りの公開用です。' : 'Images on this site are reduced-size, watermarked previews.'}</p>`;
+
+const ATTR = {
+  ja: { fire: '火', metal: '金', wood: '木', earth: '土', water: '水', light: '光', dark: '闇', illusion: '幻' },
+  en: { fire: 'Fire', metal: 'Metal', wood: 'Wood', earth: 'Earth', water: 'Water', light: 'Light', dark: 'Dark', illusion: 'Illusion' },
+};
+const chain = (lang, keys) => `<div class="chain" role="img" aria-label="${keys.map((k) => ATTR[lang][k]).join(' → ')}">${keys
+  .map((k) => `<span class="attr attr-${k}">${ATTR[lang][k]}</span>`).join('<span class="arrow" aria-hidden="true">→</span>')}</div>`;
+
+function gameMain(lang) {
+  const g = GAME[lang];
+  const bc = crumbs(lang, [[T[lang].nav.games, null]]);
+  const L = lang === 'ja';
+  return {
+    bc,
+    html: `<section class="page-hero"><div class="container">${bc.nav}
+  <span class="section-eyebrow eyebrow-game">Yu-ki Studio TCG — ${L ? 'ゲーム' : 'Games'}</span>
+  <h1 class="page-title">${g.name}</h1>
+  <p class="page-lead">${g.tagline}</p>
+  <div class="badge-row">${g.pills.map((p, i) => `<span class="tag-pill${i === 0 ? ' highlight-cyan' : ''}">${p}</span>`).join('')}</div>
+  <div class="hero-actions"><a class="btn btn-primary" href="${cfg.gameUrl}" target="_blank" rel="noopener">${g.play}</a><a class="btn btn-secondary" href="${href(lang, '/blog/arcana-8-attributes/')}">${L ? '属性ルールの解説を読む' : 'Read the attribute rules'}</a></div>
+</div></section>
+<section class="section"><div class="container">
+  <article class="game-feature-card"><div class="game-visual">${holo(lang, false, ['monster-wizard', 'monster-king', 'monster-swift-swordswoman'])}<span class="game-visual-caption">${L ? '星読みの大魔導師 ・ 威厳の老王 ・ 疾風の女剣士' : 'Grand Stargazer · Majestic Old King · Gale Swordswoman'}</span></div>
+  <div class="game-info"><h2>${L ? 'どんなゲーム？' : 'What is it?'}</h2><p>${g.summary}</p><ul class="feature-list">${g.features.map((f) => `<li>${f}</li>`).join('')}</ul></div></article>
+</div></section>
+<section class="section"><div class="container">
+  ${sectionHead('eyebrow-game', 'Cards', L ? 'カードの一部' : 'A look at the cards', L ? 'ゲームに登場するモンスターとアイテムカードの一部です。' : 'A selection of the monster and item cards in the game.')}
+  ${galleryHtml(lang)}
+</div></section>
+<section class="section"><div class="container prose-wide">
+  <h2 class="section-title">${L ? '8属性の相性' : 'The 8 attributes'}</h2>
+  <p>${L ? '矢印の先の属性に強い、という意味です。五行と三極のあいだに相性はありません。' : 'An arrow means "is strong against". There is no matchup between the two groups.'}</p>
+  <h3>${L ? '五行' : 'Five Elements'}</h3>${chain(lang, ['fire', 'metal', 'wood', 'earth', 'water', 'fire'])}
+  <h3>${L ? '三極' : 'Three Poles'}</h3>${chain(lang, ['light', 'dark', 'illusion', 'light'])}
+  <p>${L
+    ? '属性で勝っているモンスターでバトルすると、相手のブロック値は0として扱われます。属性で負けているモンスターは、ブロックされた時点でダメージが通りません。詳しくは<a href="' + href(lang, '/blog/arcana-8-attributes/') + '">解説記事</a>をどうぞ。'
+    : 'An attacker that wins the matchup treats the blocker\'s block value as 0; an attacker that loses deals no damage once blocked. See the <a href="' + href(lang, '/blog/arcana-8-attributes/') + '">full explanation</a>.'}</p>
+</div></section>
+<section class="section"><div class="container prose-wide">
+  <h2 class="section-title">${L ? '1ターンの流れ' : 'How a turn works'}</h2>
+  <ol class="steps">
+    <li><strong>${L ? 'ドロー' : 'Draw'}</strong> — ${L ? 'ターン開始時に手札を補充します。' : 'Refill your hand at the start of your turn.'}</li>
+    <li><strong>${L ? 'メインフェイズ' : 'Main phase'}</strong> — ${L ? 'バトル・フィールド・アイテムのコマンドから行動します。' : 'Choose battle, field or item commands.'}</li>
+    <li><strong>${L ? 'ターンエンド' : 'End turn'}</strong> — ${L ? '手札の上限は7枚です。' : 'Your hand limit is 7 cards.'}</li>
+  </ol>
+  <p>${L ? '相手のHPを先に0にした側の勝ちです。バトルは、バトル数がブロック値を上回った差がそのままダメージになります。' : 'Reduce your opponent\'s HP to 0 first to win. When a battle breaks through a block, the difference between attack and block becomes damage.'}</p>
+  <p class="muted">${L ? '※開発中のため、ルールや数値は今後変更される場合があります。' : 'Rules and numbers may change during development.'}</p>
+</div></section>
+<section class="section"><div class="container">
+  <div class="collab-box"><div><h2 class="section-title" style="margin-bottom:14px">${L ? 'いますぐ遊ぶ' : 'Play now'}</h2>
+  <p class="section-desc">${L ? 'ブラウザ体験版は登録不要で、スマホでもPCでも遊べます。' : 'The browser demo needs no sign-up and runs on phones and PCs.'}</p>
+  <a class="btn btn-primary" href="${cfg.gameUrl}" target="_blank" rel="noopener">${g.play}</a></div>
+  <aside class="studio-spec"><dl><div><dt>${L ? 'ジャンル' : 'Genre'}</dt><dd>${L ? '戦略カードバトル（1人用）' : 'Strategy card battle (single-player)'}</dd></div>
+  <div><dt>${L ? 'プラットフォーム' : 'Platform'}</dt><dd>${L ? 'Webブラウザ（アプリ版は開発中）' : 'Web browser (apps in development)'}</dd></div>
+  <div><dt>${L ? '開発' : 'Developer'}</dt><dd>Yu-ki Studio / ${esc(cfg.author)}</dd></div></dl></aside></div>
+</div></section>`,
+  };
+}
+
+/* ------------------------------------------------------------------- pages */
+function buildHome(lang) {
+  const t = T[lang], L = lang === 'ja', g = GAME[lang];
+  const latest = postsOf(lang).slice(0, 3);
+  const main = `
+<section class="hero"><div class="container">
+  <div class="hero-grid"><div>
+  <div class="hero-badge">Yu-ki Studio — ${L ? 'Yuki Sakai 個人制作' : 'by Yuki Sakai'}</div>
+  <h1 class="hero-title">${L ? '世界観を創り、<br>遊びと物語を届ける。' : 'Building worlds.<br>Delivering play and stories.'}</h1>
+  <p class="hero-sub">Games / Manga / Journal</p>
+  <p class="hero-lead">${L
+    ? '<strong>Yu-ki Studio（ユーキスタジオ）</strong>は、オリジナルカードゲーム開発・オリジナル漫画・制作ブログの3つを軸に、日本から海外まで楽しめる作品を届けるクリエイティブスタジオです。'
+    : '<strong>Yu-ki Studio</strong> is an independent creative studio from Japan, creating an original card game, original manga and a development blog — in both English and Japanese.'}</p>
+  <div class="hero-actions"><a class="btn btn-primary" href="${cfg.gameUrl}" target="_blank" rel="noopener">${g.play}</a><a class="btn btn-secondary" href="${href(lang, '/about/')}">${L ? '企業コラボ・お問い合わせ' : 'Collaborations & contact'}</a></div>
+  </div>
+  <div>${holo(lang, true)}<p class="fan-note">Dragon and Wizards: Arcana</p></div></div>
+  <div class="pillars-grid">
+    <article class="pillar-card p-game"><div><span class="pillar-tag">01 / GAMES</span><h2>${L ? 'オリジナルゲーム' : 'Original games'}</h2><p>${L ? '戦略カードバトル『Dragon and Wizards: Arcana』を開発。スマホ・PCで遊べるアプリ化を目指しています。' : 'Developing the strategy card battler "Dragon and Wizards: Arcana", aiming for mobile and PC apps.'}</p></div><a href="${href(lang, '/games/')}" class="pillar-link">${L ? 'ゲームを見る →' : 'See the game →'}</a></article>
+    <article class="pillar-card p-manga"><div><span class="pillar-tag">02 / MANGA</span><h2>${L ? 'オリジナル漫画' : 'Original manga'}</h2><p>${L ? '個人制作の漫画を、日本語・英語で公開していきます。' : 'Self-made manga, published in Japanese and English.'}</p></div><a href="${href(lang, '/manga/')}" class="pillar-link">${L ? '漫画ページへ →' : 'Go to manga →'}</a></article>
+    <article class="pillar-card p-blog"><div><span class="pillar-tag">03 / BLOG</span><h2>${L ? '制作ブログ' : 'Studio blog'}</h2><p>${L ? 'ルール設計、制作の裏側、スタジオ運営のログを発信します。' : 'Rules design, behind-the-scenes development and studio notes.'}</p></div><a href="${href(lang, '/blog/')}" class="pillar-link">${L ? '記事を読む →' : 'Read the blog →'}</a></article>
+  </div>
+</div></section>
+<section class="section" id="games"><div class="container">
+  ${sectionHead('eyebrow-game', 'Pillar 01 — Games', 'GAMES', L ? '属性相性と地形・天候で戦局が動く、オリジナル戦略カードゲーム。' : 'An original strategy card game where attributes, terrain and weather shape the fight.')}
+  <article class="game-feature-card"><div class="game-visual">${holo(lang, false, ['monster-wizard', 'monster-king', 'monster-swift-swordswoman'])}<span class="game-visual-caption">${L ? '星読みの大魔導師 ・ 威厳の老王 ・ 疾風の女剣士' : 'Grand Stargazer · Majestic Old King · Gale Swordswoman'}</span></div>
+  <div class="game-info"><div class="badge-row">${g.pills.map((p, i) => `<span class="tag-pill${i === 0 ? ' highlight-cyan' : ''}">${p}</span>`).join('')}</div>
+  <h3>${g.name}</h3><p>${g.summary}</p><ul class="feature-list">${g.features.slice(0, 3).map((f) => `<li>${f}</li>`).join('')}</ul>
+  <div class="hero-actions" style="margin-bottom:0"><a class="btn btn-primary" href="${cfg.gameUrl}" target="_blank" rel="noopener">${g.play}</a><a class="btn btn-secondary" href="${href(lang, '/games/')}">${g.more}</a></div></div></article>
+</div></section>
+<section class="section" id="manga"><div class="container">
+  ${sectionHead('eyebrow-manga', 'Pillar 02 — Manga', 'MANGA', L ? 'オリジナル漫画。準備ができ次第、順次公開します。' : 'Original manga, published as it becomes ready.')}
+  <div class="cards-3col">${mangaCards(lang)}</div>
+</div></section>
+<section class="section" id="blog"><div class="container">
+  ${sectionHead('eyebrow-blog', 'Pillar 03 — Journal', 'BLOG', L ? 'ゲーム開発・漫画制作・スタジオ運営の記録。' : 'Notes on game development, manga making and running the studio.', `<a class="pillar-link" href="${href(lang, '/blog/')}">${L ? 'すべての記事 →' : 'All posts →'}</a>`)}
+  <div class="cards-3col">${latest.map((p) => postCard(lang, p)).join('\n')}</div>
+</div></section>
+<section class="section" id="about"><div class="container">${collabBox(lang)}</div></section>`;
+  const graph = [ORG,
+    { '@type': 'WebSite', '@id': BASE + '/#website', url: BASE + '/', name: cfg.siteName, inLanguage: LANGS, publisher: { '@id': ORG['@id'] } },
+    { '@type': 'WebPage', '@id': abs(lang, '/') + '#webpage', url: abs(lang, '/'), name: t.siteTitle, description: t.siteDesc, inLanguage: lang, isPartOf: { '@id': BASE + '/#website' } }];
+  page({ lang, route: '/', title: t.siteTitle, desc: t.siteDesc, main, graph, current: '' });
+}
+
+function collabBox(lang) {
+  const L = lang === 'ja';
+  return `<div class="collab-box"><div>
+  <span class="section-eyebrow eyebrow-studio">Collaboration &amp; Studio Info</span>
+  <h2 class="section-title" style="margin-bottom:14px">${L ? '企業コラボ・タイアップのご相談' : 'Collaborations & partnerships'}</h2>
+  <p class="section-desc">${L ? 'オリジナルカードゲームやオリジナル漫画を通じた、企業様・IPホルダー様・クリエイター様とのコラボレーションを募集しています。' : 'I welcome collaborations with companies, IP holders and fellow creators through the card game and original manga.'}</p>
+  <ul class="collab-points">
+    <li><span>✦</span> ${L ? 'ゲーム内コラボカード・限定フィールド・コラボイベント' : 'In-game collaboration cards, limited fields and events'}</li>
+    <li><span>✦</span> ${L ? 'PR漫画・コラボ読み切り・キャラクター世界観の制作' : 'Promotional manga, collaboration one-shots and character worldbuilding'}</li>
+    <li><span>✦</span> ${L ? '日英バイリンガルでの国内外向けプロモーション発信' : 'Bilingual promotion for audiences in Japan and abroad'}</li>
+  </ul>
+  <a class="btn btn-primary" href="${cfg.contactUrl}" target="_blank" rel="noopener">${L ? 'お問い合わせ' : 'Contact'}</a></div>
+  <aside class="studio-spec" aria-label="${L ? 'スタジオ概要' : 'Studio overview'}"><dl>
+    <div><dt>Studio</dt><dd>Yu-ki Studio${L ? '（ユーキスタジオ）' : ''}</dd></div>
+    <div><dt>${L ? '代表' : 'Founder'}</dt><dd>${esc(cfg.author)}</dd></div>
+    <div><dt>${L ? '活動内容' : 'Activities'}</dt><dd>${L ? 'デジタルカードゲーム開発 / オリジナル漫画制作 / ブログ運営' : 'Digital card game development / Original manga / Blog'}</dd></div>
+    <div><dt>${L ? '言語' : 'Languages'}</dt><dd>日本語 / English</dd></div>
+  </dl></aside></div>`;
+}
+
+function buildGames(lang) {
+  const { bc, html } = gameMain(lang);
+  const g = GAME[lang];
+  const graph = [ORG, bc.json, {
+    '@type': 'VideoGame', name: g.name, description: g.summary, genre: ['Trading card game', 'Strategy'],
+    applicationCategory: 'Game', playMode: 'SinglePlayer', gamePlatform: 'Web browser', url: cfg.gameUrl,
+    author: { '@id': ORG['@id'] }, publisher: { '@id': ORG['@id'] },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' },
+  }];
+  page({
+    lang, route: '/games/', current: 'games', main: html, graph,
+    title: lang === 'ja' ? 'Dragon and Wizards: Arcana｜ブラウザで遊べる戦略カードゲーム' : 'Dragon and Wizards: Arcana | Browser Strategy Card Game',
+    desc: lang === 'ja'
+      ? '8属性の相性と地形・天候が戦局を動かす、Yu-ki Studio制作のオリジナル戦略カードゲーム『Dragon and Wizards: Arcana』。ブラウザ体験版を公開中、スマホ・PCアプリ版を開発中。'
+      : 'Dragon and Wizards: Arcana, an original strategy card game by Yu-ki Studio where eight attributes, terrain and weather decide the fight. Browser demo available; mobile and PC apps in development.',
+  });
+}
+
+function buildMangaIndex(lang) {
+  const L = lang === 'ja', bc = crumbs(lang, [[T[lang].nav.manga, null]]);
+  const main = `<section class="page-hero"><div class="container">${bc.nav}
+  <span class="section-eyebrow eyebrow-manga">Original Manga</span><h1 class="page-title">${L ? '漫画 / Manga' : 'Manga'}</h1>
+  <p class="page-lead">${L ? 'オリジナル漫画を、日本語と英語で公開していきます。' : 'Original manga, published in Japanese and English.'}</p></div></section>
+<section class="section"><div class="container"><div class="cards-3col">${mangaCards(lang)}</div></div></section>`;
+  page({
+    lang, route: '/manga/', current: 'manga', main, graph: [ORG, bc.json],
+    title: L ? 'オリジナル漫画' : 'Original Manga',
+    desc: L ? 'Yu-ki Studioのオリジナル漫画一覧。個人制作の漫画を日本語・英語で、準備ができ次第スマホでも読みやすい形式で公開します。' : 'Original manga by Yu-ki Studio, published in Japanese and English.',
+  });
+}
+
+function buildMangaSeries(lang, s) {
+  const L = lang === 'ja', title = pick(s.title, lang);
+  const bc = crumbs(lang, [[T[lang].nav.manga, '/manga/'], [title, null]]);
+  const eps = (s.episodes || []).map((ep) => {
+    const et = pick(ep.title, lang);
+    return `<section class="episode" id="${esc(ep.id)}"><h2>${esc(et)}</h2>${ep.date ? `<p class="post-meta"><time datetime="${ep.date}">${ep.date.replace(/-/g, '.')}</time></p>` : ''}
+    <div class="manga-reader">${(ep.pages || []).map((f, i) => `<img src="${href(lang, `/manga/${s.slug}/${f}`)}" alt="${esc(title)} — ${esc(et)} (${i + 1}/${ep.pages.length})" loading="${i === 0 ? 'eager' : 'lazy'}">`).join('')}</div></section>`;
+  }).join('\n');
+  const main = `<section class="page-hero"><div class="container">${bc.nav}
+  <span class="section-eyebrow eyebrow-manga">${esc(pick(s.genre, lang) || 'Manga')}</span><h1 class="page-title">${esc(title)}</h1>
+  <p class="page-lead">${esc(pick(s.description, lang))}</p></div></section>
+<section class="section"><div class="container prose-wide">${eps || `<p>${COMING[lang].body}</p>`}</div></section>`;
+  const dates = (s.episodes || []).map((e) => e.date).filter(Boolean).sort();
+  page({
+    lang, route: `/manga/${s.slug}/`, current: 'manga', main, lastmod: dates.length ? dates[dates.length - 1] : BUILD_DATE,
+    image: s.cover ? `/manga/${s.slug}/${s.cover}` : undefined,
+    graph: [ORG, bc.json, { '@type': 'ComicSeries', name: title, description: pick(s.description, lang), inLanguage: lang,
+      author: { '@id': ORG['@id'] }, url: abs(lang, `/manga/${s.slug}/`) }],
+    title, desc: pick(s.description, lang) || title,
+  });
+}
+
+function buildBlogIndex(lang) {
+  const L = lang === 'ja', posts = postsOf(lang), bc = crumbs(lang, [[T[lang].nav.blog, null]]);
+  const cats = [...new Set(posts.map((p) => p.category))];
+  const main = `<section class="page-hero"><div class="container">${bc.nav}
+  <span class="section-eyebrow eyebrow-blog">Creator Journal &amp; Devlog</span><h1 class="page-title">${L ? 'ブログ / Blog' : 'Blog'}</h1>
+  <p class="page-lead">${L ? 'ゲーム開発・漫画制作・スタジオ運営の記録。' : 'Notes on game development, manga making and running a one-person studio.'}</p>
+  <div class="filter-bar" role="group" aria-label="${L ? 'カテゴリー' : 'Categories'}"><button type="button" class="filter-btn active" data-filter="all">${T[lang].all}</button>${cats.map((c) => `<button type="button" class="filter-btn" data-filter="${esc(c)}">${esc(T[lang].cat[c] || c)}</button>`).join('')}</div></div></section>
+<section class="section"><div class="container"><div class="cards-3col">${posts.map((p) => postCard(lang, p)).join('\n')}</div></div></section>`;
+  page({
+    lang, route: '/blog/', current: 'blog', main, graph: [ORG, bc.json],
+    title: L ? 'ブログ｜ゲーム開発・漫画制作・スタジオ運営' : 'Blog | Game Development, Manga & Studio Notes',
+    desc: L ? 'Yu-ki Studioの制作ブログ。オリジナルカードゲームのルール設計、漫画制作の裏側、個人スタジオ運営の記録を日英で発信しています。' : 'The Yu-ki Studio blog: card game rules design, manga making and running a one-person creative studio.',
+  });
+}
+
+function buildPost(p) {
+  const lang = p.lang, L = lang === 'ja', t = T[lang];
+  const bc = crumbs(lang, [[t.nav.blog, '/blog/'], [p.title, null]]);
+  const alts = POSTS.filter((q) => q.slug === p.slug).map((q) => q.lang);
+  const others = postsOf(lang).filter((q) => q.slug !== p.slug).slice(0, 3);
+  const img = p.image ? `/blog/${p.slug}/${p.image}` : undefined;
+  const main = `<article class="post"><header class="page-hero"><div class="container">${bc.nav}
+  <div class="card-meta"><span class="blog-cat">${esc(t.cat[p.category] || p.category)}</span><span>・</span><time datetime="${p.date}">${p.date.replace(/-/g, '.')}</time>${p.updated !== p.date ? `<span>・</span><span>${t.updated} <time datetime="${p.updated}">${p.updated.replace(/-/g, '.')}</time></span>` : ''}</div>
+  <h1 class="page-title">${esc(p.title)}</h1><p class="page-lead">${esc(p.description)}</p></div></header>
+  <div class="container"><div class="prose">${p.html}</div></div></article>
+${others.length ? `<section class="section"><div class="container">${sectionHead('eyebrow-blog', 'More', L ? 'ほかの記事' : 'More posts', '')}<div class="cards-3col">${others.map((q) => postCard(lang, q)).join('\n')}</div></div></section>` : ''}`;
+  page({
+    lang, route: `/blog/${p.slug}/`, current: 'blog', main, alts, type: 'article', image: img, lastmod: p.updated,
+    graph: [ORG, bc.json, { '@type': 'BlogPosting', headline: p.title, description: p.description, inLanguage: lang,
+      datePublished: p.date, dateModified: p.updated, mainEntityOfPage: abs(lang, `/blog/${p.slug}/`),
+      image: BASE + (img || '/assets/images/og-default.png'),
+      author: { '@type': 'Person', name: cfg.author }, publisher: { '@id': ORG['@id'] } }],
+    title: p.title, desc: p.description,
+  });
+}
+
+function buildAbout(lang) {
+  const L = lang === 'ja', bc = crumbs(lang, [[T[lang].nav.about, null]]);
+  const main = `<section class="page-hero"><div class="container">${bc.nav}
+  <span class="section-eyebrow eyebrow-studio">About</span><h1 class="page-title">${L ? 'Yu-ki Studio について' : 'About Yu-ki Studio'}</h1>
+  <p class="page-lead">${L ? '個人で、ゲーム・漫画・ブログを作っている小さなクリエイティブスタジオです。' : 'A small, independent creative studio making games, manga and a blog on its own.'}</p></div></section>
+<section class="section"><div class="container prose-wide">
+  <h2>${L ? '活動内容' : 'What we do'}</h2>
+  <p>${L ? 'オリジナルの戦略カードゲーム『Dragon and Wizards: Arcana』の開発、オリジナル漫画の制作、そしてその過程を記録するブログの運営を行っています。サイトは日本語と英語の両方で公開しています。' : 'We develop the original strategy card game "Dragon and Wizards: Arcana", create original manga, and document the process on a blog. The site is published in both Japanese and English.'}</p>
+</div></section>
+<section class="section"><div class="container">${collabBox(lang)}</div></section>`;
+  page({
+    lang, route: '/about/', current: 'about', main, graph: [ORG, bc.json, { '@type': 'AboutPage', url: abs(lang, '/about/'), name: L ? 'Yu-ki Studio について' : 'About Yu-ki Studio' }],
+    title: L ? 'About｜Yu-ki Studio とコラボのご相談' : 'About | Yu-ki Studio & Collaborations',
+    desc: L ? '個人クリエイティブスタジオ Yu-ki Studio の活動内容と、企業コラボ・タイアップ・お仕事のご相談窓口のご案内です。' : 'What Yu-ki Studio does, and how to get in touch about collaborations, partnerships and projects.',
+  });
+}
+
+function buildPrivacy(lang) {
+  const L = lang === 'ja', bc = crumbs(lang, [[T[lang].privacy, null]]);
+  const body = L ? `
+<p>Yu-ki Studio（以下「当サイト」）は、訪問者のプライバシーを尊重します。</p>
+<h2>収集する情報</h2>
+<p>当サイトは、現時点でアクセス解析ツールや広告配信サービスを使用しておらず、会員登録機能もありません。氏名やメールアドレスなどの個人情報を当サイトが収集することはありません。</p>
+<h2>ブラウザに保存される情報</h2>
+<p>背景カラー（黒／白）の設定を、お使いのブラウザのローカルストレージに保存します。この情報はお使いの端末内にのみ保存され、サーバーには送信されません。</p>
+<h2>外部サービス</h2>
+<ul><li>フォントの表示にGoogle Fontsを利用しています。その際、お使いの端末のIPアドレス等がGoogleに送信されます。</li>
+<li>当サイトのホスティング事業者が、サーバーの運用上アクセスログを記録する場合があります。</li>
+<li>ゲームの体験版や、お問い合わせ先として外部サイトへのリンクがあります。リンク先でのデータの取り扱いは、各サイトのポリシーに従います。</li></ul>
+<h2>今後の変更について</h2>
+<p>将来、アクセス解析や広告配信を導入する場合は、使用するサービス、取得する情報、Cookieの利用目的、無効化の方法を本ページに明記したうえで導入します。</p>
+<h2>お問い合わせ</h2>
+<p>本ポリシーに関するお問い合わせは、<a href="${cfg.contactUrl}" target="_blank" rel="noopener">お問い合わせ窓口</a>までご連絡ください。</p>
+<p class="muted">最終更新日：${cfg.privacyUpdated}</p>` : `
+<p>Yu-ki Studio ("this site") respects your privacy.</p>
+<h2>Information we collect</h2>
+<p>This site currently uses no analytics tools or advertising services and has no sign-up feature. We do not collect personal information such as your name or email address.</p>
+<h2>Information stored in your browser</h2>
+<p>Your background color preference (dark / light) is saved in your browser's local storage. It stays on your device and is not sent to any server.</p>
+<h2>External services</h2>
+<ul><li>This site uses Google Fonts to display fonts. Your device's IP address and similar technical data are sent to Google when fonts are loaded.</li>
+<li>The hosting provider may record access logs as part of operating the servers.</li>
+<li>The site links to external pages, such as the game demo and the contact page. Those sites handle data according to their own policies.</li></ul>
+<h2>Future changes</h2>
+<p>If we introduce analytics or advertising in the future, we will state the services used, the information collected, the purpose of any cookies and how to opt out on this page before doing so.</p>
+<h2>Contact</h2>
+<p>For questions about this policy, please use the <a href="${cfg.contactUrl}" target="_blank" rel="noopener">contact page</a>.</p>
+<p class="muted">Last updated: ${cfg.privacyUpdated}</p>`;
+  const main = `<section class="page-hero"><div class="container">${bc.nav}<h1 class="page-title">${T[lang].privacy}</h1></div></section>
+<section class="section"><div class="container"><div class="prose">${body}</div></div></section>`;
+  page({
+    lang, route: '/privacy/', main, graph: [ORG, bc.json], lastmod: cfg.privacyUpdated,
+    title: T[lang].privacy, desc: L ? 'Yu-ki Studio公式サイトのプライバシーポリシー。取得する情報、外部サービスの利用、今後の変更についてご案内します。' : 'Privacy policy of the Yu-ki Studio official website.',
+  });
+}
+
+/* ------------------------------------------------------------ feeds & files */
+function buildFeed(lang) {
+  const items = postsOf(lang).slice(0, 20).map((p) => `<item><title>${esc(p.title)}</title><link>${abs(lang, `/blog/${p.slug}/`)}</link><guid>${abs(lang, `/blog/${p.slug}/`)}</guid><pubDate>${new Date(p.date).toUTCString()}</pubDate><description>${esc(p.description)}</description></item>`).join('\n');
+  write(path.join(prefix(lang), 'feed.xml').replace(/^[\\/]/, ''), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Yu-ki Studio</title><link>${abs(lang, '/')}</link><description>${esc(T[lang].siteDesc)}</description><language>${lang}</language>
+${items}
+</channel></rss>
+`);
+}
+function buildSitemap() {
+  const urls = REGISTRY.map((r) => {
+    const alt = r.alts.length === 2
+      ? LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${abs(l, r.route)}"/>`).join('') +
+        `<xhtml:link rel="alternate" hreflang="x-default" href="${abs('en', r.route)}"/>` : '';
+    return `<url><loc>${abs(r.lang, r.route)}</loc><lastmod>${r.lastmod}</lastmod>${alt}</url>`;
+  }).join('\n');
+  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls}
+</urlset>
+`);
+}
+function build404() {
+  write('404.html', `<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex"><title>404 | Yu-ki Studio</title><link rel="stylesheet" href="/assets/css/style.css?v=${VER}"></head>
+<body><main class="container" style="padding:120px 24px;text-align:center">
+<h1 class="page-title">404</h1><p class="page-lead" style="margin:0 auto 28px">ページが見つかりません。 / Page not found.</p>
+<div class="hero-actions" style="justify-content:center"><a class="btn btn-primary" href="/">日本語トップへ</a><a class="btn btn-secondary" href="/en/">English top</a></div></main></body></html>
+`);
+}
+
+/* --------------------------------------------------------------------- run */
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
+
+for (const lang of LANGS) {
+  buildHome(lang); buildGames(lang); buildMangaIndex(lang); buildBlogIndex(lang);
+  buildAbout(lang); buildPrivacy(lang); buildFeed(lang);
+  for (const p of postsOf(lang)) buildPost(p);
+  for (const s of MANGA) buildMangaSeries(lang, s);
+}
+// co-located files (images next to posts / manga)
+const keep = (n) => /\.(md|json)$/i.test(n);
+for (const p of POSTS) for (const l of LANGS) copyDir(p.dir, path.join(OUT, prefix(l), 'blog', p.slug), keep);
+for (const s of MANGA) for (const l of LANGS) copyDir(s.dir, path.join(OUT, prefix(l), 'manga', s.slug), keep);
+
+buildSitemap(); build404();
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
+write('_headers', `/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/assets/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/images/*
+  Cache-Control: public, max-age=86400
+`);
+
+/* ------------------------------------------------------------- link checker */
+function walk(d, acc = []) {
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const f = path.join(d, e.name);
+    e.isDirectory() ? walk(f, acc) : acc.push(f);
+  }
+  return acc;
+}
+let broken = 0, pages = 0;
+for (const f of walk(OUT).filter((x) => x.endsWith('.html'))) {
+  pages++;
+  const html = fs.readFileSync(f, 'utf8');
+  for (const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)(?:[#?][^"]*)?"/g)) {
+    const u = decodeURIComponent(m[1]);
+    const p = path.join(OUT, u);
+    const ok = fs.existsSync(p) && (fs.statSync(p).isFile() || fs.existsSync(path.join(p, 'index.html')));
+    if (!ok) { broken++; console.error(`  ✗ broken link in ${path.relative(OUT, f)}: ${u}`); }
+  }
+}
+warn.forEach((w) => console.warn('  ! ' + w));
+console.log(`✔ built ${pages} pages (${POSTS.length} post files, ${MANGA.length} manga series) -> ${path.relative(process.cwd(), OUT) || '.'}`);
+console.log(`  base URL: ${BASE}${broken ? `\n  ✗ ${broken} broken internal link(s)` : '  | 0 broken internal links'}`);
+if (broken) process.exit(1);
