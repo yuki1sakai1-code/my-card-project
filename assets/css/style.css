@@ -1826,3 +1826,37 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
 .support-box.compact { padding: 26px; }
 [data-theme="light"] .support-box, [data-theme="light"] .support-goal, [data-theme="light"] .supporters-board { background: #ffffff; }
 @media (max-width: 860px) { .support-box { grid-template-columns: 1fr; padding: 20px; } }
+
+/* ==========================================================================
+   Attribute affinity explainer
+   ========================================================================== */
+.affinity-wrap { display: grid; gap: 20px; }
+.affinity-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.affinity-card {
+  background: var(--bg-surface); border: 1.5px solid var(--border-subtle); border-radius: var(--radius-lg);
+  padding: 22px; text-align: center; color: var(--accent-brand);
+}
+.affinity-card h3 { color: var(--text-primary); font-size: 1.15rem; }
+.affinity-sub { color: var(--text-secondary); font-size: 0.86rem; margin-bottom: 4px; }
+.cycle-svg { width: 100%; max-width: 280px; height: auto; margin: 6px auto; display: block; color: var(--text-secondary); }
+.affinity-seq { color: var(--text-primary); font-weight: 800; letter-spacing: 0.04em; }
+.affinity-rule { color: var(--text-secondary); text-align: center; }
+.affinity-rule strong { color: var(--text-primary); }
+.affinity-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.affinity-result {
+  display: flex; gap: 12px; align-items: flex-start; border-radius: var(--radius-md); padding: 14px 16px;
+  background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+}
+.affinity-result > span { font-size: 1.5rem; line-height: 1.2; }
+.affinity-result strong { display: block; margin-bottom: 2px; }
+.affinity-result p { font-size: 0.86rem; color: var(--text-secondary); }
+.affinity-result.win { border-left: 4px solid #22c55e; }
+.affinity-result.lose { border-left: 4px solid #ef4444; }
+.affinity-result.even { border-left: 4px solid #94a3b8; }
+.affinity-tip {
+  background: var(--bg-surface); border: 1px dashed var(--border-highlight); border-radius: var(--radius-md);
+  padding: 14px 18px; font-size: 0.9rem; color: var(--text-secondary);
+}
+.affinity-tip strong { color: var(--accent-brand); margin-right: 6px; }
+[data-theme="light"] .affinity-card, [data-theme="light"] .affinity-tip { background: #ffffff; }
+[data-theme="light"] .affinity-card { color: #b7791f; }

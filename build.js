@@ -430,6 +430,46 @@ const ATTR = {
 const chain = (lang, keys) => `<div class="chain" role="img" aria-label="${keys.map((k) => ATTR[lang][k]).join(' → ')}">${keys
   .map((k) => `<span class="attr attr-${k}">${ATTR[lang][k]}</span>`).join('<span class="arrow" aria-hidden="true">→</span>')}</div>`;
 
+/* ------------------------------------------------------- attribute affinity explainer */
+const ATTR_COLOR = { fire: '#dc2626', metal: '#64748b', wood: '#16a34a', earth: '#a16207', water: '#2563eb', light: '#ca8a04', dark: '#6d28d9', illusion: '#db2777' };
+// A ring of attributes with arrows pointing at the attribute each one is strong against.
+function cycleSvg(lang, keys, size, rad, nodeR) {
+  const cx = size / 2, cy = size / 2, n = keys.length, id = 'ah' + keys[0];
+  const pt = (i) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / n; return [cx + rad * Math.cos(a), cy + rad * Math.sin(a)]; };
+  const arrows = keys.map((k, i) => {
+    const [x1, y1] = pt(i), [x2, y2] = pt((i + 1) % n);
+    const d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d, pad = nodeR + 5;
+    return `<line x1="${(x1 + ux * pad).toFixed(1)}" y1="${(y1 + uy * pad).toFixed(1)}" x2="${(x2 - ux * (pad + 3)).toFixed(1)}" y2="${(y2 - uy * (pad + 3)).toFixed(1)}" stroke="currentColor" stroke-width="2.4" marker-end="url(#${id})"/>`;
+  }).join('');
+  const nodes = keys.map((k, i) => {
+    const [x, y] = pt(i);
+    return `<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${nodeR}" fill="${ATTR_COLOR[k]}"/><text x="${x.toFixed(1)}" y="${(y + (lang === 'ja' ? 7 : 4)).toFixed(1)}" text-anchor="middle" font-size="${lang === 'ja' ? 20 : 11}" font-weight="800" fill="#fff">${ATTR[lang][k]}</text></g>`;
+  }).join('');
+  const label = keys.map((k) => ATTR[lang][k]).join(' → ') + ' → ' + ATTR[lang][keys[0]];
+  return `<svg class="cycle-svg" viewBox="0 0 ${size} ${size}" role="img" aria-label="${label}"><defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>${arrows}${nodes}</svg>`;
+}
+function affinityBox(lang, compact = false) {
+  const L = lang === 'ja';
+  const group = (title, sub, keys, size, rad, r) => `<div class="affinity-card">
+    <h3>${title}</h3><p class="affinity-sub">${sub}</p>
+    ${cycleSvg(lang, keys, size, rad, r)}
+    <p class="affinity-seq">${keys.map((k) => ATTR[lang][k]).join(' → ')} → ${ATTR[lang][keys[0]]}</p></div>`;
+  const result = (cls, icon, title, text) => `<div class="affinity-result ${cls}"><span aria-hidden="true">${icon}</span><div><strong>${title}</strong><p>${text}</p></div></div>`;
+  return `<div class="affinity-wrap${compact ? ' compact' : ''}">
+  <div class="affinity-cards">
+    ${group(L ? '五行の相剋' : 'Five Elements', L ? '火・金・木・土・水の5属性' : 'Fire, Metal, Wood, Earth, Water', ['fire', 'metal', 'wood', 'earth', 'water'], 260, 88, 24)}
+    ${group(L ? '三極の相剋' : 'Three Poles', L ? '光・闇・幻の3属性' : 'Light, Dark, Illusion', ['light', 'dark', 'illusion'], 260, 82, 26)}
+  </div>
+  <p class="affinity-rule">${L ? '矢印の先の属性に強い、という意味です。<strong>五行のグループと三極のグループのあいだには相性がありません。</strong>' : 'An arrow points at the attribute that attribute is strong against. <strong>There is no matchup between the two groups.</strong>'}</p>
+  <div class="affinity-results">
+    ${result('win', '⚔️', L ? '属性で勝っているとき' : 'When you win the matchup', L ? '相手のブロック値は0として扱われ、そのまま突破できます。' : "The blocker's block value counts as 0, so you break straight through.")}
+    ${result('lose', '🛡️', L ? '属性で負けているとき' : 'When you lose the matchup', L ? 'ブロックされるとダメージが通らず、攻撃したモンスターは墓地へ行きます。' : 'If you are blocked, no damage goes through and your attacker is sent to the graveyard.')}
+    ${result('even', '⚖️', L ? '相性がないとき' : 'When there is no matchup', L ? 'いつもどおり、バトル数とブロック値の勝負です。' : 'It comes down to battle value versus block value, as usual.')}
+  </div>
+  <p class="affinity-tip"><strong>${L ? '例' : 'Example'}</strong> ${L ? '火のモンスターで、金のモンスターにブロックされたとき：火は金に強いので、金のブロック値がいくつでも突破できます。反対に、水のモンスターにブロックされると、火は水に負けるので、攻撃したモンスターが倒されます。' : 'A Fire attacker blocked by a Metal monster wins the matchup, so it breaks through no matter how high the block is. Blocked by a Water monster, Fire loses the matchup and the attacker is knocked out.'}</p>
+</div>`;
+}
+
 function gameMain(lang) {
   const g = GAME[lang];
   const bc = crumbs(lang, [[T[lang].nav.games, null]]);
@@ -451,14 +491,10 @@ function gameMain(lang) {
   ${sectionHead('eyebrow-game', 'Cards', L ? 'カードの一部' : 'A look at the cards', L ? 'ゲームに登場するモンスターとアイテムカードの一部です。' : 'A selection of the monster and item cards in the game.', `<a class="pillar-link" href="${href(lang, '/cards/')}">${L ? `全${CARDLIST.length}枚の図鑑を見る →` : `All ${CARDLIST.length} cards →`}</a>`)}
   ${galleryHtml(lang)}
 </div></section>
-<section class="section"><div class="container prose-wide">
-  <h2 class="section-title">${L ? '8属性の相性' : 'The 8 attributes'}</h2>
-  <p>${L ? '矢印の先の属性に強い、という意味です。五行と三極のあいだに相性はありません。' : 'An arrow means "is strong against". There is no matchup between the two groups.'}</p>
-  <h3>${L ? '五行' : 'Five Elements'}</h3>${chain(lang, ['fire', 'metal', 'wood', 'earth', 'water', 'fire'])}
-  <h3>${L ? '三極' : 'Three Poles'}</h3>${chain(lang, ['light', 'dark', 'illusion', 'light'])}
-  <p>${L
-    ? '属性で勝っているモンスターでバトルすると、相手のブロック値は0として扱われます。属性で負けているモンスターは、ブロックされた時点でダメージが通りません。詳しくは<a href="' + href(lang, '/blog/arcana-8-attributes/') + '">解説記事</a>をどうぞ。'
-    : 'An attacker that wins the matchup treats the blocker\'s block value as 0; an attacker that loses deals no damage once blocked. See the <a href="' + href(lang, '/blog/arcana-8-attributes/') + '">full explanation</a>.'}</p>
+<section class="section" id="affinity"><div class="container">
+  ${sectionHead('eyebrow-game', 'Attributes', L ? '8属性の相性' : 'The 8 attributes', L ? '属性の相性は、バトル数やブロック値よりも先に勝敗を決めます。' : 'The attribute matchup decides a battle before battle value or block value does.')}
+  ${affinityBox(lang)}
+  <p style="margin-top:18px">${L ? '詳しくは<a class="pillar-link" href="' + href(lang, '/blog/arcana-8-attributes/') + '">解説記事 →</a>' : 'More in the <a class="pillar-link" href="' + href(lang, '/blog/arcana-8-attributes/') + '">full explanation →</a>'}</p>
 </div></section>
 <section class="section"><div class="container prose-wide">
   <h2 class="section-title">${L ? '1ターンの流れ' : 'How a turn works'}</h2>
@@ -510,6 +546,10 @@ function buildHome(lang) {
   <div class="game-info"><div class="badge-row">${g.pills.map((p, i) => `<span class="tag-pill${i === 0 ? ' highlight-cyan' : ''}">${p}</span>`).join('')}</div>
   <h3>${g.name}</h3><p>${g.summary}</p><ul class="feature-list">${g.features.slice(0, 3).map((f) => `<li>${f}</li>`).join('')}</ul>
   <div class="hero-actions" style="margin-bottom:0"><a class="btn btn-primary" href="${cfg.gameUrl}" target="_blank" rel="noopener">${g.play}</a><a class="btn btn-secondary" href="${href(lang, '/games/')}">${g.more}</a></div></div></article>
+</div></section>
+<section class="section" id="affinity"><div class="container">
+  ${sectionHead('eyebrow-game', 'Attributes', L ? '8属性の相性' : 'The 8 attributes', L ? '属性の相性が、バトル数よりも先に勝敗を決めます。' : 'The attribute matchup decides a battle before the numbers do.')}
+  ${affinityBox(lang, true)}
 </div></section>
 <section class="section" id="cards"><div class="container">
   ${sectionHead('eyebrow-game', 'Cards', L ? 'カード一覧' : 'Cards', L ? `ゲームに登場するカードの一部です。全${CARDLIST.length}枚は図鑑で見られます。` : `A selection of the cards in the game. See all ${CARDLIST.length} in the card database.`, `<a class="pillar-link" href="${href(lang, '/cards/')}">${L ? `全${CARDLIST.length}枚の図鑑を見る →` : `All ${CARDLIST.length} cards →`}</a>`)}
