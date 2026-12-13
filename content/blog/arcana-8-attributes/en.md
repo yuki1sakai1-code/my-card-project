@@ -42,6 +42,6 @@ So even a monster with a huge block value can be beaten by an attacker with the 
 
 Only monsters in your hand can block. You have to think about whether your opponent is likely holding an attribute-advantaged monster and whether your blockers hold up, then decide whether to attack or hold back.
 
-Next time I plan to write about how terrain and weather change monster costs.
+Next, read how terrain and weather change monster costs: [How Terrain and Weather Change Costs](/en/blog/terrain-weather-favored/)
 
 You can try the demo from the [Games page](/en/games/).

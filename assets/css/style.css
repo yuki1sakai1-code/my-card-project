@@ -1274,3 +1274,10 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
 .game-visual .card-fan img:nth-child(2) { transform: translate(-50%, -58%); }
 .game-visual .card-fan img:nth-child(3) { transform: translate(18%, -52%) rotate(9deg); }
 .game-visual-caption { position: relative; z-index: 3; }
+
+/* Markdown tables in posts */
+.table-wrap { overflow-x: auto; margin: 18px 0 26px; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.prose th, .prose td { padding: 10px 14px; border: 1px solid var(--border-subtle); text-align: left; }
+.prose th { background: rgba(56, 189, 248, 0.08); color: var(--text-primary); font-weight: 700; white-space: nowrap; }
+.prose td { color: var(--text-secondary); }

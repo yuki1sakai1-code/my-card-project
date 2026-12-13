@@ -81,6 +81,14 @@ function markdown(src) {
       while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, ''));
       out.push(`<blockquote><p>${inline(buf.join(' '))}</p></blockquote>`); continue;
     }
+    if (/^\|.*\|\s*$/.test(ln) && i + 1 < lines.length && /^\|[\s:|-]+\|\s*$/.test(lines[i + 1])) {
+      const cells = (l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+      const head = cells(lines[i]); i += 2;
+      const rows = [];
+      while (i < lines.length && /^\|.*\|\s*$/.test(lines[i])) rows.push(cells(lines[i++]));
+      out.push('<div class="table-wrap"><table><thead><tr>' + head.map((c) => '<th>' + inline(c) + '</th>').join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + r.map((c) => '<td>' + inline(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>');
+      continue;
+    }
     if (/^[-*]\s+/.test(ln)) {
       const buf = [];
       while (i < lines.length && /^[-*]\s+/.test(lines[i])) buf.push(`<li>${inline(lines[i++].replace(/^[-*]\s+/, ''))}</li>`);
@@ -92,7 +100,7 @@ function markdown(src) {
       out.push(`<ol>${buf.join('')}</ol>`); continue;
     }
     const buf = [];
-    while (i < lines.length && lines[i].trim() && !/^(#{2,4}\s|[-*]\s|\d+\.\s|>|```|---+\s*$)/.test(lines[i])) buf.push(lines[i++]);
+    while (i < lines.length && lines[i].trim() && !/^(#{2,4}\s|[-*]\s|\d+\.\s|>|```|\||---+\s*$)/.test(lines[i])) buf.push(lines[i++]);
     out.push(`<p>${inline(buf.join(' '))}</p>`);
   }
   return out.join('\n');
