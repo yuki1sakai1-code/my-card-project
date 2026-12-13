@@ -81,6 +81,11 @@ function markdown(src) {
       while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, ''));
       out.push(`<blockquote><p>${inline(buf.join(' '))}</p></blockquote>`); continue;
     }
+    if (/^(!\[[^\]]*\]\([^)\s]+\)\s*)+$/.test(ln)) {
+      const figs = [...ln.matchAll(/!\[([^\]]*)\]\(([^)\s]+)\)/g)].map((m) =>
+        '<figure><img src="' + m[2] + '" alt="' + esc(m[1]) + '" loading="lazy"><figcaption>' + esc(m[1]) + '</figcaption></figure>');
+      out.push('<div class="img-row">' + figs.join('') + '</div>'); i++; continue;
+    }
     if (/^\|.*\|\s*$/.test(ln) && i + 1 < lines.length && /^\|[\s:|-]+\|\s*$/.test(lines[i + 1])) {
       const cells = (l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
       const head = cells(lines[i]); i += 2;

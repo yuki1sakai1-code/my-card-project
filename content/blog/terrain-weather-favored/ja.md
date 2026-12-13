@@ -29,6 +29,8 @@ category: game
 | レッドドラゴン | 3 | 火山・嵐 |
 | 星読みの大魔導師 | 3 | 古城・曇天 |
 
+![グリフォン](/assets/images/cards/monster-griffon.jpg) ![ストーンゴーレム](/assets/images/cards/monster-stone-golem.jpg) ![レッドドラゴン](/assets/images/cards/monster-red-dragon.jpg) ![星読みの大魔導師](/assets/images/cards/monster-wizard.jpg)
+
 いまのフィールドの地形か天候の**どちらか一方**が、得意と一致していれば、そのモンスターのコストは**エナジー1枚ぶん少なく**なります。ただし、最低1枚は必要です。コストがもともと1のグリフォンは、得意が合っても1枚のままです。
 
 たとえば、フィールドが「火山・快晴」のとき、レッドドラゴン(得意は火山・嵐)は、地形だけが合うのでコスト3が2になります。両方が合う必要はありません。
@@ -43,6 +45,8 @@ category: game
 | 荒波の断崖 | 断崖・嵐 | 相手に2ダメージ |
 | 曇天の荒野 | 荒野・曇天 | カードを1枚引く |
 | 沈みし古代神殿 | 海底・快晴 | 墓地のエナジーを1枚手札に戻す |
+
+![陽光の草原](/assets/images/cards/situation-meadow.jpg) ![荒波の断崖](/assets/images/cards/situation-storm-cliff.jpg) ![曇天の荒野](/assets/images/cards/situation-wasteland.jpg) ![沈みし古代神殿](/assets/images/cards/situation-seabed.jpg)
 
 ボーナスは、手札から使って張り替えたときにだけ発動します。なお、「草原」と「海底」は、得意に持つモンスターがいまのところいないので、この2枚で割引になるのは天候だけです。
 

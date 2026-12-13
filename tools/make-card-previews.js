@@ -18,6 +18,7 @@ const NAMES = [
   'monster-griffon', 'monster-archangel', 'monster-red-dragon', 'monster-wizard', 'monster-king',
   'monster-black-cat', 'monster-swift-swordswoman', 'monster-stone-golem', 'monster-hydra',
   'monster-unicorn', 'item-thunder-strike', 'item-rune-sword',
+  'situation-meadow', 'situation-storm-cliff', 'situation-wasteland', 'situation-seabed',
 ];
 const WIDTH = 420;      // 公開用の幅(元は864px)。小さいほど転用されにくい
 const QUALITY = 0.7;

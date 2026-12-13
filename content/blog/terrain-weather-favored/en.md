@@ -29,6 +29,8 @@ Every monster has a favored terrain and weather. For example:
 | Red Dragon | 3 | Volcano / Storm |
 | Grand Stargazer | 3 | Old Castle / Cloudy |
 
+![Griffon](/assets/images/cards/monster-griffon.jpg) ![Stone Golem](/assets/images/cards/monster-stone-golem.jpg) ![Red Dragon](/assets/images/cards/monster-red-dragon.jpg) ![Grand Stargazer](/assets/images/cards/monster-wizard.jpg)
+
 If **either** the field's terrain **or** its weather matches the monster's favored condition, the monster costs **one less energy** (never below 1). The Griffon already costs 1, so it stays at 1 even when it matches.
 
 For example, on a "Volcano / Clear" field, the Red Dragon (favored: Volcano / Storm) matches only on terrain, so its cost drops from 3 to 2. Both do not have to match.
@@ -43,6 +45,8 @@ The deck contains four field cards. Playing one from your hand rewrites the terr
 | Stormy Cliff | Cliff / Storm | Deal 2 damage to the opponent |
 | Overcast Wasteland | Wasteland / Cloudy | Draw 1 card |
 | Sunken Ancient Temple | Seabed / Clear | Return 1 energy from your graveyard to your hand |
+
+![Sunlit Meadow](/assets/images/cards/situation-meadow.jpg) ![Stormy Cliff](/assets/images/cards/situation-storm-cliff.jpg) ![Overcast Wasteland](/assets/images/cards/situation-wasteland.jpg) ![Sunken Ancient Temple](/assets/images/cards/situation-seabed.jpg)
 
 The bonus triggers only when you play the card from your hand to swap the field. Note that no monster currently favors Meadow or Seabed, so with those two cards only the weather can give a discount.
 
