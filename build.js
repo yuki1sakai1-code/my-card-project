@@ -145,7 +145,8 @@ function loadManga() {
   return list;
 }
 const POSTS = loadPosts();
-const MANGA = loadManga();
+const SHOW_MANGA = cfg.showManga === true; // site.config.json: set "showManga": true to bring the manga section back
+const MANGA = SHOW_MANGA ? loadManga() : [];
 const postsOf = (l) => POSTS.filter((p) => p.lang === l);
 
 /* --------------------------------------------------------------------- text */
@@ -175,6 +176,20 @@ const T = {
     breadcrumbHome: 'Home', updated: 'Updated',
   },
 };
+
+if (!SHOW_MANGA) {
+  Object.assign(T.ja, {
+    siteTitle: 'Yu-ki Studio｜オリジナルカードゲーム・制作ブログ',
+    siteDesc: 'Yu-ki Studio（ユーキスタジオ）公式サイト。オリジナル戦略カードゲーム『Dragon and Wizards: Arcana』と制作ブログを日本語・英語で発信する個人クリエイティブスタジオ。企業コラボ受付中。',
+    footerNote: 'ゲームと制作の記録を日本から世界へ。',
+  });
+  Object.assign(T.en, {
+    siteTitle: 'Yu-ki Studio | Original Card Game & Dev Blog from Japan',
+    siteDesc: 'Yu-ki Studio is an independent studio from Japan making an original strategy card game and a dev blog, in English and Japanese. Open to collaborations.',
+    footerNote: 'Games and the making of them, from Japan to the world.',
+  });
+}
+const mg = (on, off) => (SHOW_MANGA ? on : off);
 
 /* ------------------------------------------------------------------- layout */
 const REGISTRY = []; // for sitemap
@@ -235,6 +250,7 @@ function page({ lang, route, title, desc, main, graph = [], type = 'website', im
   ${extraHead}
 </head>
 <body>
+  <div class="ambient-glow" aria-hidden="true"></div>
   <a class="skip-link" href="#main">${t.skip}</a>
   <header class="site-header">
     <div class="container header-inner">
@@ -246,7 +262,7 @@ function page({ lang, route, title, desc, main, graph = [], type = 'website', im
       <nav class="main-nav" aria-label="${t.navLabel}">
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="navLinks">${t.menu}</button>
         <ul class="nav-links" id="navLinks">
-          ${navItem('games', '/games/')}${navItem('manga', '/manga/')}${navItem('blog', '/blog/')}${navItem('about', '/about/')}
+          ${navItem('games', '/games/')}${SHOW_MANGA ? navItem('manga', '/manga/') : ''}${navItem('blog', '/blog/')}${navItem('about', '/about/')}
         </ul>
         <div class="header-controls">
           <div class="theme-switch" role="tablist" aria-label="${t.themeLabel}">
@@ -270,7 +286,7 @@ ${main}
       <div>© ${YEAR} Yu-ki Studio — <strong>${esc(cfg.author)}</strong><br><span class="footer-note">${t.footerNote}</span></div>
       <div class="footer-links">
         <a href="${href(lang, '/games/')}">${t.nav.games}</a>
-        <a href="${href(lang, '/manga/')}">${t.nav.manga}</a>
+        ${SHOW_MANGA ? `<a href="${href(lang, '/manga/')}">${t.nav.manga}</a>` : ''}
         <a href="${href(lang, '/blog/')}">${t.nav.blog}</a>
         <a href="${href(lang, '/about/')}">${t.nav.about}</a>
         <a href="${href(lang, '/privacy/')}">${t.privacy}</a>
@@ -454,18 +470,19 @@ function buildHome(lang) {
 <section class="hero"><div class="container">
   <div class="hero-grid"><div>
   <div class="hero-badge">Yu-ki Studio — ${L ? 'Yuki Sakai 個人制作' : 'by Yuki Sakai'}</div>
-  <h1 class="hero-title">${L ? '世界観を創り、<br>遊びと物語を届ける。' : 'Building worlds.<br>Delivering play and stories.'}</h1>
-  <p class="hero-sub">Games / Manga / Journal</p>
+  <h1 class="hero-title">${L ? '世界観を創り、<br>遊びと物語を届ける。' : 'Building worlds.<br>Delivering play and stories.'}<br><span class="gradient-text">${mg('Games × Manga × Journal', 'Games × Journal')}</span></h1>
   <p class="hero-lead">${L
-    ? '<strong>Yu-ki Studio（ユーキスタジオ）</strong>は、オリジナルカードゲーム開発・オリジナル漫画・制作ブログの3つを軸に、日本から海外まで楽しめる作品を届けるクリエイティブスタジオです。'
-    : '<strong>Yu-ki Studio</strong> is an independent creative studio from Japan, creating an original card game, original manga and a development blog — in both English and Japanese.'}</p>
+    ? mg('<strong>Yu-ki Studio（ユーキスタジオ）</strong>は、オリジナルカードゲーム開発・オリジナル漫画・制作ブログの3つを軸に、日本から海外まで楽しめる作品を届けるクリエイティブスタジオです。',
+        '<strong>Yu-ki Studio（ユーキスタジオ）</strong>は、オリジナルカードゲームの開発と制作ブログを軸に、日本から海外まで楽しめる作品を届けるクリエイティブスタジオです。')
+    : mg('<strong>Yu-ki Studio</strong> is an independent creative studio from Japan, creating an original card game, original manga and a development blog — in both English and Japanese.',
+        '<strong>Yu-ki Studio</strong> is an independent creative studio from Japan, creating an original card game and a development blog — in both English and Japanese.')}</p>
   <div class="hero-actions"><a class="btn btn-primary" href="${cfg.gameUrl}" target="_blank" rel="noopener">${g.play}</a><a class="btn btn-secondary" href="${href(lang, '/about/')}">${L ? '企業コラボ・お問い合わせ' : 'Collaborations & contact'}</a></div>
   </div>
   <div>${holo(lang, true)}<p class="fan-note">Dragon and Wizards: Arcana</p></div></div>
-  <div class="pillars-grid">
+  <div class="pillars-grid${SHOW_MANGA ? '' : ' two-up'}">
     <article class="pillar-card p-game"><div><span class="pillar-tag">01 / GAMES</span><h2>${L ? 'オリジナルゲーム' : 'Original games'}</h2><p>${L ? '戦略カードバトル『Dragon and Wizards: Arcana』を開発。スマホ・PCで遊べるアプリ化を目指しています。' : 'Developing the strategy card battler "Dragon and Wizards: Arcana", aiming for mobile and PC apps.'}</p></div><a href="${href(lang, '/games/')}" class="pillar-link">${L ? 'ゲームを見る →' : 'See the game →'}</a></article>
-    <article class="pillar-card p-manga"><div><span class="pillar-tag">02 / MANGA</span><h2>${L ? 'オリジナル漫画' : 'Original manga'}</h2><p>${L ? '個人制作の漫画を、日本語・英語で公開していきます。' : 'Self-made manga, published in Japanese and English.'}</p></div><a href="${href(lang, '/manga/')}" class="pillar-link">${L ? '漫画ページへ →' : 'Go to manga →'}</a></article>
-    <article class="pillar-card p-blog"><div><span class="pillar-tag">03 / BLOG</span><h2>${L ? '制作ブログ' : 'Studio blog'}</h2><p>${L ? 'ルール設計、制作の裏側、スタジオ運営のログを発信します。' : 'Rules design, behind-the-scenes development and studio notes.'}</p></div><a href="${href(lang, '/blog/')}" class="pillar-link">${L ? '記事を読む →' : 'Read the blog →'}</a></article>
+    ${SHOW_MANGA ? `<article class="pillar-card p-manga"><div><span class="pillar-tag">02 / MANGA</span><h2>${L ? 'オリジナル漫画' : 'Original manga'}</h2><p>${L ? '個人制作の漫画を、日本語・英語で公開していきます。' : 'Self-made manga, published in Japanese and English.'}</p></div><a href="${href(lang, '/manga/')}" class="pillar-link">${L ? '漫画ページへ →' : 'Go to manga →'}</a></article>` : ''}
+    <article class="pillar-card p-blog"><div><span class="pillar-tag">${SHOW_MANGA ? '03' : '02'} / BLOG</span><h2>${L ? '制作ブログ' : 'Studio blog'}</h2><p>${L ? 'ルール設計、制作の裏側、スタジオ運営のログを発信します。' : 'Rules design, behind-the-scenes development and studio notes.'}</p></div><a href="${href(lang, '/blog/')}" class="pillar-link">${L ? '記事を読む →' : 'Read the blog →'}</a></article>
   </div>
 </div></section>
 <section class="section" id="games"><div class="container">
@@ -475,12 +492,12 @@ function buildHome(lang) {
   <h3>${g.name}</h3><p>${g.summary}</p><ul class="feature-list">${g.features.slice(0, 3).map((f) => `<li>${f}</li>`).join('')}</ul>
   <div class="hero-actions" style="margin-bottom:0"><a class="btn btn-primary" href="${cfg.gameUrl}" target="_blank" rel="noopener">${g.play}</a><a class="btn btn-secondary" href="${href(lang, '/games/')}">${g.more}</a></div></div></article>
 </div></section>
-<section class="section" id="manga"><div class="container">
+${SHOW_MANGA ? `<section class="section" id="manga"><div class="container">
   ${sectionHead('eyebrow-manga', 'Pillar 02 — Manga', 'MANGA', L ? 'オリジナル漫画。準備ができ次第、順次公開します。' : 'Original manga, published as it becomes ready.')}
   <div class="cards-3col">${mangaCards(lang)}</div>
-</div></section>
+</div></section>` : ''}
 <section class="section" id="blog"><div class="container">
-  ${sectionHead('eyebrow-blog', 'Pillar 03 — Journal', 'BLOG', L ? 'ゲーム開発・漫画制作・スタジオ運営の記録。' : 'Notes on game development, manga making and running the studio.', `<a class="pillar-link" href="${href(lang, '/blog/')}">${L ? 'すべての記事 →' : 'All posts →'}</a>`)}
+  ${sectionHead('eyebrow-blog', mg('Pillar 03 — Journal', 'Pillar 02 — Journal'), 'BLOG', L ? mg('ゲーム開発・漫画制作・スタジオ運営の記録。', 'ゲーム開発・スタジオ運営の記録。') : mg('Notes on game development, manga making and running the studio.', 'Notes on game development and running the studio.'), `<a class="pillar-link" href="${href(lang, '/blog/')}">${L ? 'すべての記事 →' : 'All posts →'}</a>`)}
   <div class="cards-3col">${latest.map((p) => postCard(lang, p)).join('\n')}</div>
 </div></section>
 <section class="section" id="about"><div class="container">${collabBox(lang)}</div></section>`;
@@ -495,17 +512,17 @@ function collabBox(lang) {
   return `<div class="collab-box"><div>
   <span class="section-eyebrow eyebrow-studio">Collaboration &amp; Studio Info</span>
   <h2 class="section-title" style="margin-bottom:14px">${L ? '企業コラボ・タイアップのご相談' : 'Collaborations & partnerships'}</h2>
-  <p class="section-desc">${L ? 'オリジナルカードゲームやオリジナル漫画を通じた、企業様・IPホルダー様・クリエイター様とのコラボレーションを募集しています。' : 'I welcome collaborations with companies, IP holders and fellow creators through the card game and original manga.'}</p>
+  <p class="section-desc">${L ? mg('オリジナルカードゲームやオリジナル漫画を通じた、企業様・IPホルダー様・クリエイター様とのコラボレーションを募集しています。', 'オリジナルカードゲームを通じた、企業様・IPホルダー様・クリエイター様とのコラボレーションを募集しています。') : mg('I welcome collaborations with companies, IP holders and fellow creators through the card game and original manga.', 'I welcome collaborations with companies, IP holders and fellow creators through the card game.')}</p>
   <ul class="collab-points">
     <li><span>✦</span> ${L ? 'ゲーム内コラボカード・限定フィールド・コラボイベント' : 'In-game collaboration cards, limited fields and events'}</li>
-    <li><span>✦</span> ${L ? 'PR漫画・コラボ読み切り・キャラクター世界観の制作' : 'Promotional manga, collaboration one-shots and character worldbuilding'}</li>
+    <li><span>✦</span> ${L ? mg('PR漫画・コラボ読み切り・キャラクター世界観の制作', 'キャラクター・世界観を活かしたPR企画の制作') : mg('Promotional manga, collaboration one-shots and character worldbuilding', 'Promotional projects built on the game\'s characters and world')}</li>
     <li><span>✦</span> ${L ? '日英バイリンガルでの国内外向けプロモーション発信' : 'Bilingual promotion for audiences in Japan and abroad'}</li>
   </ul>
   <a class="btn btn-primary" href="${cfg.contactUrl}" target="_blank" rel="noopener">${L ? 'お問い合わせ' : 'Contact'}</a></div>
   <aside class="studio-spec" aria-label="${L ? 'スタジオ概要' : 'Studio overview'}"><dl>
     <div><dt>Studio</dt><dd>Yu-ki Studio${L ? '（ユーキスタジオ）' : ''}</dd></div>
     <div><dt>${L ? '代表' : 'Founder'}</dt><dd>${esc(cfg.author)}</dd></div>
-    <div><dt>${L ? '活動内容' : 'Activities'}</dt><dd>${L ? 'デジタルカードゲーム開発 / オリジナル漫画制作 / ブログ運営' : 'Digital card game development / Original manga / Blog'}</dd></div>
+    <div><dt>${L ? '活動内容' : 'Activities'}</dt><dd>${L ? mg('デジタルカードゲーム開発 / オリジナル漫画制作 / ブログ運営', 'デジタルカードゲーム開発 / ブログ運営') : mg('Digital card game development / Original manga / Blog', 'Digital card game development / Blog')}</dd></div>
     <div><dt>${L ? '言語' : 'Languages'}</dt><dd>日本語 / English</dd></div>
   </dl></aside></div>`;
 }
@@ -568,13 +585,13 @@ function buildBlogIndex(lang) {
   const cats = [...new Set(posts.map((p) => p.category))];
   const main = `<section class="page-hero"><div class="container">${bc.nav}
   <span class="section-eyebrow eyebrow-blog">Creator Journal &amp; Devlog</span><h1 class="page-title">${L ? 'ブログ / Blog' : 'Blog'}</h1>
-  <p class="page-lead">${L ? 'ゲーム開発・漫画制作・スタジオ運営の記録。' : 'Notes on game development, manga making and running a one-person studio.'}</p>
+  <p class="page-lead">${L ? mg('ゲーム開発・漫画制作・スタジオ運営の記録。', 'ゲーム開発・スタジオ運営の記録。') : mg('Notes on game development, manga making and running a one-person studio.', 'Notes on game development and running a one-person studio.')}</p>
   <div class="filter-bar" role="group" aria-label="${L ? 'カテゴリー' : 'Categories'}"><button type="button" class="filter-btn active" data-filter="all">${T[lang].all}</button>${cats.map((c) => `<button type="button" class="filter-btn" data-filter="${esc(c)}">${esc(T[lang].cat[c] || c)}</button>`).join('')}</div></div></section>
 <section class="section"><div class="container"><div class="cards-3col">${posts.map((p) => postCard(lang, p)).join('\n')}</div></div></section>`;
   page({
     lang, route: '/blog/', current: 'blog', main, graph: [ORG, bc.json],
-    title: L ? 'ブログ｜ゲーム開発・漫画制作・スタジオ運営' : 'Blog | Game Development, Manga & Studio Notes',
-    desc: L ? 'Yu-ki Studioの制作ブログ。オリジナルカードゲームのルール設計、漫画制作の裏側、個人スタジオ運営の記録を日英で発信しています。' : 'The Yu-ki Studio blog: card game rules design, manga making and running a one-person creative studio.',
+    title: L ? mg('ブログ｜ゲーム開発・漫画制作・スタジオ運営', 'ブログ｜ゲーム開発・スタジオ運営') : mg('Blog | Game Development, Manga & Studio Notes', 'Blog | Game Development & Studio Notes'),
+    desc: L ? mg('Yu-ki Studioの制作ブログ。オリジナルカードゲームのルール設計、漫画制作の裏側、個人スタジオ運営の記録を日英で発信しています。', 'Yu-ki Studioの制作ブログ。オリジナルカードゲームのルール設計や個人スタジオ運営の記録を日英で発信しています。') : mg('The Yu-ki Studio blog: card game rules design, manga making and running a one-person creative studio.', 'The Yu-ki Studio blog: card game rules design and running a one-person creative studio.'),
   });
 }
 
@@ -603,10 +620,10 @@ function buildAbout(lang) {
   const L = lang === 'ja', bc = crumbs(lang, [[T[lang].nav.about, null]]);
   const main = `<section class="page-hero"><div class="container">${bc.nav}
   <span class="section-eyebrow eyebrow-studio">About</span><h1 class="page-title">${L ? 'Yu-ki Studio について' : 'About Yu-ki Studio'}</h1>
-  <p class="page-lead">${L ? '個人で、ゲーム・漫画・ブログを作っている小さなクリエイティブスタジオです。' : 'A small, independent creative studio making games, manga and a blog on its own.'}</p></div></section>
+  <p class="page-lead">${L ? mg('個人で、ゲーム・漫画・ブログを作っている小さなクリエイティブスタジオです。', '個人で、ゲームとブログを作っている小さなクリエイティブスタジオです。') : mg('A small, independent creative studio making games, manga and a blog on its own.', 'A small, independent creative studio making games and a blog on its own.')}</p></div></section>
 <section class="section"><div class="container prose-wide">
   <h2>${L ? '活動内容' : 'What we do'}</h2>
-  <p>${L ? 'オリジナルの戦略カードゲーム『Dragon and Wizards: Arcana』の開発、オリジナル漫画の制作、そしてその過程を記録するブログの運営を行っています。サイトは日本語と英語の両方で公開しています。' : 'We develop the original strategy card game "Dragon and Wizards: Arcana", create original manga, and document the process on a blog. The site is published in both Japanese and English.'}</p>
+  <p>${L ? mg('オリジナルの戦略カードゲーム『Dragon and Wizards: Arcana』の開発、オリジナル漫画の制作、そしてその過程を記録するブログの運営を行っています。サイトは日本語と英語の両方で公開しています。', 'オリジナルの戦略カードゲーム『Dragon and Wizards: Arcana』の開発と、その過程を記録するブログの運営を行っています。サイトは日本語と英語の両方で公開しています。') : mg('We develop the original strategy card game "Dragon and Wizards: Arcana", create original manga, and document the process on a blog. The site is published in both Japanese and English.', 'We develop the original strategy card game "Dragon and Wizards: Arcana" and document the process on a blog. The site is published in both Japanese and English.')}</p>
 </div></section>
 <section class="section"><div class="container">${collabBox(lang)}</div></section>`;
   page({
@@ -692,7 +709,7 @@ fs.mkdirSync(OUT, { recursive: true });
 copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
 
 for (const lang of LANGS) {
-  buildHome(lang); buildGames(lang); buildMangaIndex(lang); buildBlogIndex(lang);
+  buildHome(lang); buildGames(lang); if (SHOW_MANGA) buildMangaIndex(lang); buildBlogIndex(lang);
   buildAbout(lang); buildPrivacy(lang); buildFeed(lang);
   for (const p of postsOf(lang)) buildPost(p);
   for (const s of MANGA) buildMangaSeries(lang, s);

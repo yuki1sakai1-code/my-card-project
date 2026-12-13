@@ -9,7 +9,7 @@ My goal for this site was simple: no running costs, Japanese and English from da
 
 ## Why a static site
 
-Neither the blog nor the manga updates very often. A plain **static site** made of HTML files is cheaper, faster and harder to break than a CMS with a database and an admin panel. It can sit on free hosting such as Cloudflare Pages, so there is no server bill.
+The blog does not update very often. A plain **static site** made of HTML files is cheaper, faster and harder to break than a CMS with a database and an admin panel. It can sit on free hosting such as Cloudflare Pages, so there is no server bill.
 
 ## Posts are written in Markdown
 
@@ -17,7 +17,7 @@ Posts live under `content/blog/` as Markdown files, one file per language. Runni
 
 ## Search engine setup
 
-- **Every post and manga series gets its own URL**, because content hidden inside a pop-up can't be indexed properly
+- **Every post gets its own URL**, because content hidden inside a pop-up can't be indexed properly
 - Japanese and English pages are linked with `hreflang`
 - `sitemap.xml` and `robots.txt` are generated automatically
 - Posts carry structured data (JSON-LD)
