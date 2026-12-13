@@ -191,6 +191,7 @@ const T = {
 };
 
 T.ja.nav.cards = 'Cards'; T.en.nav.cards = 'Cards';
+T.ja.nav.decks = 'Decks'; T.en.nav.decks = 'Decks';
 if (!SHOW_MANGA) {
   Object.assign(T.ja, {
     siteTitle: 'Yu-ki Studio｜オリジナルカードゲーム・制作ブログ',
@@ -276,7 +277,7 @@ function page({ lang, route, title, desc, main, graph = [], type = 'website', im
       <nav class="main-nav" aria-label="${t.navLabel}">
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="navLinks">${t.menu}</button>
         <ul class="nav-links" id="navLinks">
-          ${navItem('games', '/games/')}${navItem('cards', '/cards/')}${SHOW_MANGA ? navItem('manga', '/manga/') : ''}${navItem('blog', '/blog/')}${navItem('about', '/about/')}
+          ${navItem('games', '/games/')}${navItem('cards', '/cards/')}${navItem('decks', '/decks/')}${SHOW_MANGA ? navItem('manga', '/manga/') : ''}${navItem('blog', '/blog/')}${navItem('about', '/about/')}
         </ul>
         <div class="header-controls">
           <div class="theme-switch" role="tablist" aria-label="${t.themeLabel}">
@@ -301,6 +302,7 @@ ${main}
       <div class="footer-links">
         <a href="${href(lang, '/games/')}">${t.nav.games}</a>
         <a href="${href(lang, '/cards/')}">${t.nav.cards}</a>
+        <a href="${href(lang, '/decks/')}">${t.nav.decks}</a>
         ${SHOW_MANGA ? `<a href="${href(lang, '/manga/')}">${t.nav.manga}</a>` : ''}
         <a href="${href(lang, '/blog/')}">${t.nav.blog}</a>
         <a href="${href(lang, '/about/')}">${t.nav.about}</a>
@@ -689,6 +691,88 @@ ${CARDLIST.map((c, i) => cardTile(lang, c, i)).join('\n')}
   });
 }
 
+/* ------------------------------------------------------------ deck recipes */
+const DECKS = JSON.parse(fs.readFileSync(path.join(CONTENT, 'decks.json'), 'utf8'));
+const CARD_BY_ID = Object.fromEntries(CARDLIST.map((c) => [c.id, c]));
+function deckStats(d) {
+  const mon = d.list.filter(([id]) => CARD_BY_ID[id].type === 'monster');
+  const monN = mon.reduce((s, [, n]) => s + n, 0);
+  const avg = mon.reduce((s, [id, n]) => s + CARD_BY_ID[id].cost * n, 0) / monN;
+  const energy = d.list.filter(([id]) => id === 'e01').reduce((s, [, n]) => s + n, 0);
+  const field = d.list.filter(([id]) => CARD_BY_ID[id].attr === 'field' && id !== 'e01').reduce((s, [, n]) => s + n, 0);
+  const item = d.list.filter(([id]) => CARD_BY_ID[id].type === 'item').reduce((s, [, n]) => s + n, 0);
+  const curve = [1, 2, 3].map((k) => mon.filter(([id]) => CARD_BY_ID[id].cost === k).reduce((s, [, n]) => s + n, 0));
+  return { monN, avg, energy, field, item, curve };
+}
+function deckCard(lang, d) {
+  const L = lang === 'ja', t = d[lang], st = deckStats(d);
+  const row = ([id, n]) => {
+    const c = CARD_BY_ID[id], info = ATTR_INFO[c.attr] || ATTR_INFO.item;
+    const meta = c.type === 'monster' ? `<span class="deck-cost">${L ? 'コスト' : 'Cost'} ${c.cost}</span>` : '';
+    return `<li><span class="deck-n">×${n}</span><span class="attr-dot ${info.cls}" aria-hidden="true">${info.icon}</span><span class="deck-name">${esc(c[lang].name)}</span>${meta}</li>`;
+  };
+  const groups = [
+    [L ? 'モンスター' : 'Monsters', (c) => c.type === 'monster'],
+    [L ? 'アイテム' : 'Items', (c) => c.type === 'item'],
+    [L ? 'フィールド' : 'Field cards', (c) => c.attr === 'field' && c.id !== 'e01'],
+    [L ? 'エナジー' : 'Energy', (c) => c.id === 'e01'],
+  ].map(([label, f]) => {
+    const rows = d.list.filter(([id]) => f(CARD_BY_ID[id]));
+    const num = rows.reduce((s, [, n]) => s + n, 0);
+    return `<div class="deck-group"><h4>${label} <span>${num}</span></h4><ul>${rows.map(row).join('')}</ul></div>`;
+  }).join('');
+  const copy = d.list.map(([id, n]) => `${n} ${CARD_BY_ID[id][lang].name}`).join('\n');
+  const level = ['', L ? '入門' : 'Beginner', L ? '中級' : 'Intermediate', L ? '上級' : 'Advanced'][d.level];
+  const keys = d.key.map((id) => `<img src="/assets/images/cards/${CARD_BY_ID[id].img}" alt="${esc(CARD_BY_ID[id][lang].name)}" width="420" height="591" loading="lazy" draggable="false">`).join('');
+  return `<article class="deck-card" id="${d.id}">
+  <div class="deck-head">
+    <div class="deck-keys" aria-hidden="false">${keys}</div>
+    <div>
+      <span class="tag-pill deck-level-${d.level}">${L ? '難易度' : 'Level'}：${level}</span>
+      <h2 class="deck-title">${esc(t.name)}</h2>
+      <p class="deck-tag">${esc(t.tag)}</p>
+      <div class="deck-stats">
+        <span><strong>50</strong> ${L ? '枚' : 'cards'}</span>
+        <span>${L ? 'モンスター' : 'Monsters'} <strong>${st.monN}</strong></span>
+        <span>${L ? 'アイテム' : 'Items'} <strong>${st.item}</strong></span>
+        <span>${L ? 'フィールド' : 'Fields'} <strong>${st.field}</strong></span>
+        <span>${L ? 'エナジー' : 'Energy'} <strong>${st.energy}</strong></span>
+        <span>${L ? '平均コスト' : 'Avg. cost'} <strong>${st.avg.toFixed(1)}</strong></span>
+        <span>${L ? 'コスト1/2/3' : 'Cost 1/2/3'} <strong>${st.curve.join(' / ')}</strong></span>
+      </div>
+      <p class="deck-how">${esc(t.how)}</p>
+      <div class="deck-pc">
+        <div><h4>${L ? '強み' : 'Strengths'}</h4><ul>${t.pros.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div><h4>${L ? '弱み' : 'Weaknesses'}</h4><ul>${t.cons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="deck-list">${groups}</div>
+  <div class="deck-actions"><button type="button" class="btn btn-secondary" data-copy-deck="${esc(copy)}" data-copied="${L ? 'コピーしました' : 'Copied!'}" data-label="${L ? 'デッキリストをコピー' : 'Copy deck list'}">${L ? 'デッキリストをコピー' : 'Copy deck list'}</button></div>
+</article>`;
+}
+function buildDecks(lang) {
+  const L = lang === 'ja', bc = crumbs(lang, [[T[lang].nav.decks, null]]);
+  const main = `<section class="page-hero"><div class="container">${bc.nav}
+  <span class="section-eyebrow eyebrow-game">Deck Recipes</span><h1 class="page-title">${L ? 'デッキレシピ' : 'Deck Recipes'}</h1>
+  <p class="page-lead">${L ? '現在のカードプールから組んだ、50枚のデッキレシピです。遊び方のタイプ別に5つ用意しました。' : 'Five 50-card recipes built from the current card pool, one for each style of play.'}</p></div></section>
+<section class="section"><div class="container">
+  <div class="deck-note"><strong>${L ? 'ご注意' : 'Please note'}</strong>${L
+    ? 'いまのWeb体験版では、山札は自動で組まれ、自分でデッキを作る機能はまだありません。このレシピは、遊び方の参考と、今後のデッキ構築機能に向けた案です（同じ名前のカードは2枚まで、エナジーは12〜13枚を目安にしています）。数値や効果は開発中のため、変わる場合があります。'
+    : 'In the current web demo your deck is built automatically; deck building is not available yet. These recipes are play suggestions and a preview of what deck building will support (up to 2 copies of a card, about 12–13 Energy). Numbers and effects may change during development.'}</div>
+  <nav class="deck-index" aria-label="${L ? 'レシピ一覧' : 'Recipes'}">${DECKS.map((d) => `<a href="#${d.id}">${esc(d[lang].name)}</a>`).join('')}</nav>
+  <div class="deck-stack">${DECKS.map((d) => deckCard(lang, d)).join('\n')}</div>
+  <p class="gallery-note">${L ? '※画像は縮小・透かし入りの公開用です。' : 'Images are reduced-size, watermarked previews.'}</p>
+  <p class="deck-more"><a class="pillar-link" href="${href(lang, '/cards/')}">${L ? 'カード一覧を見る →' : 'Browse all cards →'}</a></p>
+</div></section>`;
+  page({
+    lang, route: '/decks/', current: 'decks', main, graph: [ORG, bc.json],
+    title: L ? 'デッキレシピ｜Dragon and Wizards: Arcana' : 'Deck Recipes | Dragon and Wizards: Arcana',
+    desc: L ? `『Dragon and Wizards: Arcana』のデッキレシピ${DECKS.length}種。ドラゴン速攻・鉄壁カウンター・知略コンボ・猛毒妨害・初心者向けバランスの50枚デッキリストを公開。`
+            : `${DECKS.length} deck recipes for Dragon and Wizards: Arcana: dragon aggro, iron-wall counter, tactics engine, venom disruption and a starter balance deck — 50-card lists.`,
+  });
+}
+
 function buildBlogIndex(lang) {
   const L = lang === 'ja', posts = postsOf(lang), bc = crumbs(lang, [[T[lang].nav.blog, null]]);
   const cats = [...new Set(posts.map((p) => p.category))];
@@ -819,7 +903,7 @@ copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
 copyDir(path.join(ROOT, 'static'), OUT); // files served from the site root (e.g. Search Console verification)
 
 for (const lang of LANGS) {
-  buildHome(lang); buildGames(lang); buildCards(lang); if (SHOW_MANGA) buildMangaIndex(lang); buildBlogIndex(lang);
+  buildHome(lang); buildGames(lang); buildCards(lang); buildDecks(lang); if (SHOW_MANGA) buildMangaIndex(lang); buildBlogIndex(lang);
   buildAbout(lang); buildPrivacy(lang); buildFeed(lang);
   for (const p of postsOf(lang)) buildPost(p);
   for (const s of MANGA) buildMangaSeries(lang, s);

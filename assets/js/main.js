@@ -90,3 +90,18 @@
   if (input) input.addEventListener('input', function () { state.q = input.value; render(); });
   if (sortSel) sortSel.addEventListener('change', function () { state.sort = sortSel.value; render(); });
 })();
+
+/* Deck recipes: copy the deck list to the clipboard */
+(function () {
+  document.querySelectorAll('[data-copy-deck]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy-deck');
+      function done() {
+        btn.textContent = btn.getAttribute('data-copied');
+        setTimeout(function () { btn.textContent = btn.getAttribute('data-label'); }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
+      else done();
+    });
+  });
+})();

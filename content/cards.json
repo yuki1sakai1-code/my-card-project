@@ -792,6 +792,292 @@
   }
  },
  {
+  "id": "m37",
+  "img": "monster-jellyfish.jpg",
+  "type": "monster",
+  "attr": "phantom",
+  "rarity": "",
+  "cost": 1,
+  "atk": 3,
+  "def": 2,
+  "ja": {
+   "name": "幽玄のクラゲ",
+   "race": "海獣",
+   "terrain": "海底・曇天",
+   "ability": "【猛毒】勝利時、相手の手札をランダムに1枚捨てさせる"
+  },
+  "en": {
+   "name": "Ethereal Jellyfish",
+   "race": "Sea Beast",
+   "terrain": "Seabed / Cloudy",
+   "ability": "[Venom] On victory, discard 1 random card from opponent hand"
+  }
+ },
+ {
+  "id": "m38",
+  "img": "monster-blue-knight.jpg",
+  "type": "monster",
+  "attr": "phantom",
+  "rarity": "",
+  "cost": 2,
+  "atk": 3,
+  "def": 3,
+  "ja": {
+   "name": "蒼き外套の騎士",
+   "race": "人間",
+   "terrain": "断崖・曇天",
+   "ability": "【知略】勝利時、カードを1枚引く"
+  },
+  "en": {
+   "name": "Blue Cloak Knight",
+   "race": "Human",
+   "terrain": "Cliff / Cloudy",
+   "ability": "[Tactics] On victory, draw 1 card"
+  }
+ },
+ {
+  "id": "m39",
+  "img": "monster-lizardman.jpg",
+  "type": "monster",
+  "attr": "wood",
+  "rarity": "",
+  "cost": 2,
+  "atk": 5,
+  "def": 2,
+  "ja": {
+   "name": "沼地のリザードマン",
+   "race": "獣人",
+   "terrain": "草原・曇天",
+   "ability": "攻撃特化。バトル5の力押しで、守りは薄い"
+  },
+  "en": {
+   "name": "Swamp Lizardman",
+   "race": "Beastfolk",
+   "terrain": "Grassland / Cloudy",
+   "ability": "An all-out attacker: Battle 5, thin defense"
+  }
+ },
+ {
+  "id": "m40",
+  "img": "monster-giraffe.jpg",
+  "type": "monster",
+  "attr": "earth",
+  "rarity": "",
+  "cost": 1,
+  "atk": 2,
+  "def": 4,
+  "ja": {
+   "name": "草原のキリン",
+   "race": "獣",
+   "terrain": "草原・快晴",
+   "ability": "コスト1で最大のブロック値4を持つ守り役"
+  },
+  "en": {
+   "name": "Savanna Giraffe",
+   "race": "Beast",
+   "terrain": "Grassland / Clear",
+   "ability": "A cost-1 wall with the highest Block (4) at that cost"
+  }
+ },
+ {
+  "id": "m41",
+  "img": "monster-cherub.jpg",
+  "type": "monster",
+  "attr": "light",
+  "rarity": "",
+  "cost": 1,
+  "atk": 2,
+  "def": 3,
+  "ja": {
+   "name": "小さな守護天使",
+   "race": "天使",
+   "terrain": "天空・快晴",
+   "ability": "【癒やし】勝利時、自分のHPを2回復"
+  },
+  "en": {
+   "name": "Guardian Cherub",
+   "race": "Angel",
+   "terrain": "Sky / Clear",
+   "ability": "[Heal] On victory, restore 2 HP"
+  }
+ },
+ {
+  "id": "m42",
+  "img": "monster-gargoyle.jpg",
+  "type": "monster",
+  "attr": "dark",
+  "rarity": "",
+  "cost": 2,
+  "atk": 3,
+  "def": 3,
+  "ja": {
+   "name": "古城のガーゴイル",
+   "race": "悪魔",
+   "terrain": "荒野・曇天",
+   "ability": "【堅牢】ブロック時、ブロック値 +2（実質ブロック5）"
+  },
+  "en": {
+   "name": "Castle Gargoyle",
+   "race": "Demon",
+   "terrain": "Wasteland / Cloudy",
+   "ability": "[Fortify] Block +2 when blocking (effective Block 5)"
+  }
+ },
+ {
+  "id": "m43",
+  "img": "monster-water-dragon.jpg",
+  "type": "monster",
+  "attr": "water",
+  "rarity": "",
+  "cost": 2,
+  "atk": 3,
+  "def": 3,
+  "ja": {
+   "name": "蒼水の龍",
+   "race": "ドラゴン",
+   "terrain": "海底・嵐",
+   "ability": "【癒やし】勝利時、自分のHPを2回復"
+  },
+  "en": {
+   "name": "Azure Water Dragon",
+   "race": "Dragon",
+   "terrain": "Seabed / Storm",
+   "ability": "[Heal] On victory, restore 2 HP"
+  }
+ },
+ {
+  "id": "m44",
+  "img": "monster-tower-dragon.jpg",
+  "type": "monster",
+  "attr": "earth",
+  "rarity": "",
+  "cost": 3,
+  "atk": 4,
+  "def": 4,
+  "ja": {
+   "name": "古塔の竜",
+   "race": "ドラゴン",
+   "terrain": "断崖・曇天",
+   "ability": "【堅牢】ブロック時、ブロック値 +2（実質ブロック6）"
+  },
+  "en": {
+   "name": "Tower Dragon",
+   "race": "Dragon",
+   "terrain": "Cliff / Cloudy",
+   "ability": "[Fortify] Block +2 when blocking (effective Block 6)"
+  }
+ },
+ {
+  "id": "m45",
+  "img": "monster-spire-griffon.jpg",
+  "type": "monster",
+  "attr": "metal",
+  "rarity": "",
+  "cost": 2,
+  "atk": 4,
+  "def": 3,
+  "ja": {
+   "name": "尖塔のグリフォン",
+   "race": "幻獣",
+   "terrain": "断崖・快晴",
+   "ability": "【飛行】バトル時、相手のブロック値 -1"
+  },
+  "en": {
+   "name": "Spire Griffon",
+   "race": "Mythical Beast",
+   "terrain": "Cliff / Clear",
+   "ability": "[Flight] Opponent Block -1 during battle"
+  }
+ },
+ {
+  "id": "m46",
+  "img": "monster-red-knight.jpg",
+  "type": "monster",
+  "attr": "fire",
+  "rarity": "",
+  "cost": 1,
+  "atk": 3,
+  "def": 3,
+  "ja": {
+   "name": "赤きマントの騎士",
+   "race": "人間",
+   "terrain": "草原・快晴",
+   "ability": "コスト1のバランス型。人間なのでルーン大剣の対象"
+  },
+  "en": {
+   "name": "Crimson Cape Knight",
+   "race": "Human",
+   "terrain": "Grassland / Clear",
+   "ability": "A balanced cost-1 Human, so the Rune Sword bonus applies"
+  }
+ },
+ {
+  "id": "m47",
+  "img": "monster-shield-knight.jpg",
+  "type": "monster",
+  "attr": "light",
+  "rarity": "",
+  "cost": 2,
+  "atk": 3,
+  "def": 5,
+  "ja": {
+   "name": "銀盾の女騎士",
+   "race": "人間",
+   "terrain": "荒野・曇天",
+   "ability": "能力なしでブロック値5。デメリットのない壁役"
+  },
+  "en": {
+   "name": "Silver Shield Knight",
+   "race": "Human",
+   "terrain": "Wasteland / Cloudy",
+   "ability": "Block 5 with no drawback — a plain, reliable wall"
+  }
+ },
+ {
+  "id": "m48",
+  "img": "monster-merchant.jpg",
+  "type": "monster",
+  "attr": "wood",
+  "rarity": "",
+  "cost": 1,
+  "atk": 2,
+  "def": 2,
+  "ja": {
+   "name": "旅の行商人",
+   "race": "人間",
+   "terrain": "市場・快晴",
+   "ability": "【知略】勝利時、カードを1枚引く"
+  },
+  "en": {
+   "name": "Wandering Merchant",
+   "race": "Human",
+   "terrain": "Market / Clear",
+   "ability": "[Tactics] On victory, draw 1 card"
+  }
+ },
+ {
+  "id": "m49",
+  "img": "monster-black-dragon.jpg",
+  "type": "monster",
+  "attr": "dark",
+  "rarity": "",
+  "cost": 3,
+  "atk": 5,
+  "def": 3,
+  "ja": {
+   "name": "黒鱗の邪竜",
+   "race": "ドラゴン",
+   "terrain": "火山・嵐",
+   "ability": "【猛毒】勝利時、相手の手札をランダムに1枚捨てさせる"
+  },
+  "en": {
+   "name": "Black Scale Dragon",
+   "race": "Dragon",
+   "terrain": "Volcano / Storm",
+   "ability": "[Venom] On victory, discard 1 random card from opponent hand"
+  }
+ },
+ {
   "id": "i01",
   "img": "item-rune-sword.jpg",
   "type": "item",
@@ -996,6 +1282,91 @@
   }
  },
  {
+  "id": "i13",
+  "img": "item-market-stall.jpg",
+  "type": "item",
+  "attr": "item",
+  "rarity": "",
+  "ja": {
+   "name": "露店の取引",
+   "sub": "サーチアイテム",
+   "ability": "山札のアイテムカードを1枚、手札に加える（アイテムがなければカードを1枚引く）"
+  },
+  "en": {
+   "name": "Market Stall Deal",
+   "sub": "Search Item",
+   "ability": "Add 1 Item card from your deck to your hand (draw 1 card if there is none)."
+  }
+ },
+ {
+  "id": "i14",
+  "img": "item-wishing-lamp.jpg",
+  "type": "item",
+  "attr": "item",
+  "rarity": "",
+  "ja": {
+   "name": "願いのランプ",
+   "sub": "ドローアイテム",
+   "ability": "手札が5枚になるまでカードを引く（最大3枚まで）"
+  },
+  "en": {
+   "name": "Wishing Lamp",
+   "sub": "Draw Item",
+   "ability": "Draw until you hold 5 cards (up to 3 cards)."
+  }
+ },
+ {
+  "id": "i15",
+  "img": "item-emerald-tablet.jpg",
+  "type": "item",
+  "attr": "item",
+  "rarity": "",
+  "ja": {
+   "name": "翠玉の錬金板",
+   "sub": "回収アイテム",
+   "ability": "墓地のアイテムカードを1枚、手札に戻す（呪文も選べる）"
+  },
+  "en": {
+   "name": "Emerald Tablet",
+   "sub": "Recovery Item",
+   "ability": "Return 1 Item card from your graveyard to your hand (Spells included)."
+  }
+ },
+ {
+  "id": "i16",
+  "img": "item-sun-emblem.jpg",
+  "type": "item",
+  "attr": "item",
+  "rarity": "",
+  "ja": {
+   "name": "日輪の紋章",
+   "sub": "天候アイテム",
+   "ability": "天候を「快晴」に変え、自分のHPを2回復する"
+  },
+  "en": {
+   "name": "Emblem of the Sun",
+   "sub": "Weather Item",
+   "ability": "Change the weather to Clear and restore 2 HP."
+  }
+ },
+ {
+  "id": "i17",
+  "img": "item-moon-emblem.jpg",
+  "type": "item",
+  "attr": "item",
+  "rarity": "",
+  "ja": {
+   "name": "月影の紋章",
+   "sub": "天候アイテム",
+   "ability": "天候を「曇天」に変え、カードを1枚引く"
+  },
+  "en": {
+   "name": "Emblem of the Moon",
+   "sub": "Weather Item",
+   "ability": "Change the weather to Cloudy and draw 1 card."
+  }
+ },
+ {
   "id": "s01",
   "img": "spell-change-leaf.jpg",
   "type": "item",
@@ -1112,6 +1483,23 @@
    "name": "Sunken Ancient Temple",
    "sub": "Seabed / Ancient Temple",
    "ability": "Activation Bonus: Return 1 Energy card from your graveyard to your hand."
+  }
+ },
+ {
+  "id": "f05",
+  "img": "situation-market.jpg",
+  "type": "field",
+  "attr": "field",
+  "rarity": "",
+  "ja": {
+   "name": "賑わう市場",
+   "sub": "地形：市場 / 天候：快晴",
+   "ability": "発動ボーナス：山札のモンスターを1枚手札に加える。フィールドが市場に変化し、快晴を得意とするカードを-1コスト化"
+  },
+  "en": {
+   "name": "Bustling Market",
+   "sub": "Market / Clear",
+   "ability": "Activation Bonus: Add 1 Monster from your deck to your hand. Changes the arena to a market and discounts Clear-weather monsters by 1."
   }
  },
  {

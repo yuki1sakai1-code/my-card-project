@@ -1,0 +1,709 @@
+[
+ {
+  "id": "dragon-breaker",
+  "level": 2,
+  "key": [
+   "m02",
+   "m49",
+   "i02"
+  ],
+  "ja": {
+   "name": "ドラゴン・ブレイカー",
+   "tag": "竜牙の戦斧と角笛で、ドラゴンの一撃を押し通す攻撃デッキ",
+   "how": "ドラゴンを中心に、バトル数アイテムで数値を伸ばして相手のブロックを突き破るデッキです。レッドドラゴン・黒鱗の邪竜・雷火の三頭龍などの火力が高いモンスターは、得意が「嵐」のものが多いので、フィールドカード「荒波の断崖」で一気にコストを下げられます。",
+   "pros": [
+    "竜牙の戦斧は、種族がドラゴンならバトル数 +3。戦いの角笛と合わせて大きな数値を作れる",
+    "得意「嵐」のモンスターが多く、荒波の断崖で複数枚のコストが下がる",
+    "雷撃で最後のHPを削れる"
+   ],
+   "cons": [
+    "コスト3のモンスターが多く、エナジーが足りないと動けない",
+    "属性で負ける相手には、数値が高くても撃退される"
+   ]
+  },
+  "en": {
+   "name": "Dragon Breaker",
+   "tag": "An attack deck that pushes dragon strikes through with the Dragon Fang Axe and Horn of Battle",
+   "how": "Dragons plus battle-boosting items to smash through blocks. Red Dragon, Black Scale Dragon and Flame Thunder Dragon all favor Storm weather, so the Stormy Cliff field card discounts several of them at once.",
+   "pros": [
+    "Dragon Fang Axe gives Dragons +3 Battle; stack it with the Horn of Battle for huge numbers",
+    "Many Storm-favored monsters get cheaper under Stormy Cliff",
+    "Thunder Strike finishes off the last HP"
+   ],
+   "cons": [
+    "Many cost-3 monsters; you stall without enough Energy",
+    "High numbers still lose to a bad attribute matchup"
+   ]
+  },
+  "list": [
+   [
+    "m02",
+    2
+   ],
+   [
+    "m33",
+    2
+   ],
+   [
+    "m49",
+    2
+   ],
+   [
+    "m43",
+    2
+   ],
+   [
+    "m44",
+    2
+   ],
+   [
+    "m20",
+    2
+   ],
+   [
+    "m28",
+    1
+   ],
+   [
+    "m34",
+    2
+   ],
+   [
+    "m22",
+    2
+   ],
+   [
+    "m24",
+    1
+   ],
+   [
+    "m18",
+    2
+   ],
+   [
+    "m46",
+    2
+   ],
+   [
+    "m04",
+    2
+   ],
+   [
+    "i02",
+    2
+   ],
+   [
+    "i03",
+    2
+   ],
+   [
+    "i04",
+    2
+   ],
+   [
+    "i09",
+    1
+   ],
+   [
+    "i05",
+    2
+   ],
+   [
+    "i12",
+    1
+   ],
+   [
+    "i15",
+    1
+   ],
+   [
+    "i07",
+    1
+   ],
+   [
+    "f02",
+    1
+   ],
+   [
+    "f03",
+    1
+   ],
+   [
+    "e01",
+    12
+   ]
+  ]
+ },
+ {
+  "id": "iron-wall",
+  "level": 1,
+  "key": [
+   "m15",
+   "m47",
+   "m41"
+  ],
+  "ja": {
+   "name": "鉄壁カウンター",
+   "tag": "高いブロック値と回復で粘り、雷撃でとどめを刺す守りのデッキ",
+   "how": "堅牢・高ブロックのモンスターで相手の攻撃を受け止め、癒やしと薬草でHPを保ちながら長期戦に持ち込みます。ブロックで相手モンスターを撃退し続け、最後は雷撃で押し切ります。",
+   "pros": [
+    "威厳の老王・古塔の竜などは堅牢でブロック実質6〜7になる",
+    "癒やし持ちと薬草・日輪の紋章で、HPを保ちやすい",
+    "コストの軽いブロッカーが多く、手札が回りやすい"
+   ],
+   "cons": [
+    "攻撃力が低めで、決着までに時間がかかる",
+    "山札切れの前に決めきる必要がある（長期戦向き）"
+   ]
+  },
+  "en": {
+   "name": "Iron Wall Counter",
+   "tag": "A defensive deck that outlasts with high Block and healing, then finishes with Thunder Strike",
+   "how": "Absorb attacks with Fortify and high-Block monsters, keep HP up with Heal abilities and Healing Herbs, and win the long game. Knock out attackers on the block, then close with Thunder Strike.",
+   "pros": [
+    "Majestic Old King and Tower Dragon reach effective Block 6–7 with Fortify",
+    "Heal abilities, Healing Herb and Emblem of the Sun keep your HP high",
+    "Cheap blockers keep your hand flowing"
+   ],
+   "cons": [
+    "Low attack power means slow games",
+    "You must finish before your deck runs out"
+   ]
+  },
+  "list": [
+   [
+    "m15",
+    2
+   ],
+   [
+    "m05",
+    2
+   ],
+   [
+    "m47",
+    2
+   ],
+   [
+    "m40",
+    2
+   ],
+   [
+    "m42",
+    2
+   ],
+   [
+    "m44",
+    2
+   ],
+   [
+    "m28",
+    1
+   ],
+   [
+    "m10",
+    2
+   ],
+   [
+    "m12",
+    2
+   ],
+   [
+    "m19",
+    1
+   ],
+   [
+    "m41",
+    2
+   ],
+   [
+    "m11",
+    2
+   ],
+   [
+    "i10",
+    2
+   ],
+   [
+    "i11",
+    1
+   ],
+   [
+    "i05",
+    2
+   ],
+   [
+    "i07",
+    2
+   ],
+   [
+    "i12",
+    1
+   ],
+   [
+    "i16",
+    1
+   ],
+   [
+    "i04",
+    2
+   ],
+   [
+    "i15",
+    1
+   ],
+   [
+    "i13",
+    1
+   ],
+   [
+    "i06",
+    1
+   ],
+   [
+    "i14",
+    1
+   ],
+   [
+    "f01",
+    1
+   ],
+   [
+    "e01",
+    12
+   ]
+  ]
+ },
+ {
+  "id": "tactician-engine",
+  "level": 3,
+  "key": [
+   "m03",
+   "m24",
+   "i13"
+  ],
+  "ja": {
+   "name": "知略ドロー・コンボ",
+   "tag": "知略と探すカードで手札を増やし、状況に合わせて切り札を選ぶ上級者向けデッキ",
+   "how": "知略（勝利時に1枚ドロー）を持つモンスターと、露店の取引・願いのランプ・翠玉の錬金板・賑わう市場でカードを集め、手札の選択肢を増やすデッキです。月影・日輪の紋章で天候を整え、得意を合わせてコストを下げます。",
+   "pros": [
+    "勝つたび・アイテムを使うたびに手札が増え、必要なカードを探せる",
+    "天候アイテムで、手札のモンスターの得意に合わせてコストを下げられる",
+    "使い終わったアイテムを翠玉の錬金板で再利用できる"
+   ],
+   "cons": [
+    "手札の上限は7枚。引きすぎると捨てることになる",
+    "一枚ごとの攻撃力は低めで、手札管理が難しい"
+   ]
+  },
+  "en": {
+   "name": "Tactician Engine",
+   "tag": "An advanced deck that grows its hand with Tactics and search cards, then picks the right trump card",
+   "how": "Tactics monsters (draw 1 on victory) and search cards — Market Stall Deal, Wishing Lamp, Emerald Tablet and Bustling Market — keep your hand full of options. The Sun and Moon Emblems set the weather so favored monsters get cheaper.",
+   "pros": [
+    "Your hand grows every win and every item, letting you find what you need",
+    "Weather items discount the monsters in your hand",
+    "Emerald Tablet recycles used items"
+   ],
+   "cons": [
+    "Hand limit is 7 — drawing too much means discarding",
+    "Individual monsters are weak; hand management is demanding"
+   ]
+  },
+  "list": [
+   [
+    "m03",
+    2
+   ],
+   [
+    "m24",
+    2
+   ],
+   [
+    "m38",
+    2
+   ],
+   [
+    "m48",
+    2
+   ],
+   [
+    "m31",
+    1
+   ],
+   [
+    "m37",
+    2
+   ],
+   [
+    "m45",
+    2
+   ],
+   [
+    "m01",
+    1
+   ],
+   [
+    "m16",
+    1
+   ],
+   [
+    "m11",
+    2
+   ],
+   [
+    "m41",
+    2
+   ],
+   [
+    "i13",
+    2
+   ],
+   [
+    "i14",
+    2
+   ],
+   [
+    "i15",
+    2
+   ],
+   [
+    "i17",
+    2
+   ],
+   [
+    "i16",
+    1
+   ],
+   [
+    "i06",
+    1
+   ],
+   [
+    "i04",
+    2
+   ],
+   [
+    "i08",
+    1
+   ],
+   [
+    "i12",
+    1
+   ],
+   [
+    "i09",
+    2
+   ],
+   [
+    "f05",
+    1
+   ],
+   [
+    "f03",
+    1
+   ],
+   [
+    "f01",
+    1
+   ],
+   [
+    "e01",
+    12
+   ]
+  ]
+ },
+ {
+  "id": "venom-flight",
+  "level": 2,
+  "key": [
+   "m49",
+   "m06",
+   "m13"
+  ],
+  "ja": {
+   "name": "毒と飛行の妨害デッキ",
+   "tag": "猛毒で手札を削り、飛行と必中の矢でブロックをすり抜ける",
+   "how": "猛毒（勝利時に相手の手札を1枚捨てさせる）を持つモンスターで相手の手札を減らし、飛行（相手のブロック値 -1）や必中の矢でブロックを崩す嫌がらせ型のデッキです。相手の手札が尽きれば、ブロックもアイテムも使えなくなります。",
+   "pros": [
+    "猛毒は勝つたびに相手の手札を減らし、ブロック役を奪える",
+    "飛行・必中の矢でブロックを突破しやすい",
+    "コストの軽い猛毒・飛行モンスターが多く、展開が速い"
+   ],
+   "cons": [
+    "勝たないと猛毒が発動しない（ブロックされて負けると何も起きない）",
+    "防御は薄めで、反撃を受けやすい"
+   ]
+  },
+  "en": {
+   "name": "Venom & Flight Disruption",
+   "tag": "Strip their hand with Venom, slip past blockers with Flight and the Arrow of Fate",
+   "how": "Venom monsters make the opponent discard a card on victory, while Flight (opponent Block -1) and the Arrow of Fate break through blocks. Once their hand runs dry, they cannot block or use items.",
+   "pros": [
+    "Every Venom win strips a card — often their blocker",
+    "Flight and the Arrow of Fate help you get through blocks",
+    "Many cheap Venom and Flight monsters keep your tempo high"
+   ],
+   "cons": [
+    "Venom only triggers on victory — nothing happens if you get blocked",
+    "Thin defense leaves you open to counter-attacks"
+   ]
+  },
+  "list": [
+   [
+    "m17",
+    2
+   ],
+   [
+    "m37",
+    2
+   ],
+   [
+    "m06",
+    2
+   ],
+   [
+    "m23",
+    2
+   ],
+   [
+    "m34",
+    2
+   ],
+   [
+    "m49",
+    2
+   ],
+   [
+    "m21",
+    1
+   ],
+   [
+    "m13",
+    2
+   ],
+   [
+    "m27",
+    2
+   ],
+   [
+    "m04",
+    2
+   ],
+   [
+    "m45",
+    2
+   ],
+   [
+    "m01",
+    1
+   ],
+   [
+    "m35",
+    2
+   ],
+   [
+    "i08",
+    2
+   ],
+   [
+    "i04",
+    2
+   ],
+   [
+    "i03",
+    1
+   ],
+   [
+    "i09",
+    1
+   ],
+   [
+    "i05",
+    1
+   ],
+   [
+    "i15",
+    1
+   ],
+   [
+    "i13",
+    1
+   ],
+   [
+    "i01",
+    1
+   ],
+   [
+    "i14",
+    1
+   ],
+   [
+    "i06",
+    1
+   ],
+   [
+    "f04",
+    1
+   ],
+   [
+    "f02",
+    1
+   ],
+   [
+    "e01",
+    12
+   ]
+  ]
+ },
+ {
+  "id": "starter-balance",
+  "level": 1,
+  "key": [
+   "m16",
+   "m04",
+   "i01"
+  ],
+  "ja": {
+   "name": "はじめてのバランスデッキ",
+   "tag": "コスト1〜3をバランスよく並べた、扱いやすい基本デッキ",
+   "how": "軽いモンスターで手札を回し、中盤にレッドドラゴンや老王などの大型モンスターで押し切る、わかりやすい構成です。属性は偏らせず、ルーン大剣や角笛でバトル数を補います。迷ったらまずこのデッキから。",
+   "pros": [
+    "コスト1〜3が揃っていて、どの手札でも動きやすい",
+    "特殊な能力が少なく、ルールを覚えながら遊べる",
+    "薬草・雷撃など、シンプルなアイテムだけで組んでいる"
+   ],
+   "cons": [
+    "決め手になる強いコンボはなく、プレイの上手さで差が出る",
+    "相手の属性に合わせた切り返しは、自分で考える必要がある"
+   ]
+  },
+  "en": {
+   "name": "Starter Balance",
+   "tag": "An easy-to-play core deck with a balanced curve of cost 1 to 3",
+   "how": "Cheap monsters keep your hand moving, then big hitters like Red Dragon and the Old King take over in the midgame. Attributes are spread evenly, and the Rune Sword and Horn cover your Battle numbers. If in doubt, start here.",
+   "pros": [
+    "A full curve from cost 1 to 3 plays well from any hand",
+    "Few special abilities — easy to learn the rules with",
+    "Only simple items such as Healing Herb and Thunder Strike"
+   ],
+   "cons": [
+    "No combo to win the game for you — skill decides",
+    "You must work out attribute counter-plays yourself"
+   ]
+  },
+  "list": [
+   [
+    "m04",
+    2
+   ],
+   [
+    "m05",
+    2
+   ],
+   [
+    "m06",
+    1
+   ],
+   [
+    "m16",
+    2
+   ],
+   [
+    "m12",
+    2
+   ],
+   [
+    "m10",
+    2
+   ],
+   [
+    "m11",
+    2
+   ],
+   [
+    "m46",
+    2
+   ],
+   [
+    "m40",
+    1
+   ],
+   [
+    "m41",
+    2
+   ],
+   [
+    "m15",
+    1
+   ],
+   [
+    "m19",
+    1
+   ],
+   [
+    "m02",
+    1
+   ],
+   [
+    "m18",
+    1
+   ],
+   [
+    "m01",
+    1
+   ],
+   [
+    "m47",
+    1
+   ],
+   [
+    "i01",
+    1
+   ],
+   [
+    "i03",
+    1
+   ],
+   [
+    "i04",
+    2
+   ],
+   [
+    "i05",
+    2
+   ],
+   [
+    "i10",
+    1
+   ],
+   [
+    "i12",
+    1
+   ],
+   [
+    "i06",
+    1
+   ],
+   [
+    "i08",
+    1
+   ],
+   [
+    "i09",
+    1
+   ],
+   [
+    "f01",
+    1
+   ],
+   [
+    "f03",
+    1
+   ],
+   [
+    "e01",
+    13
+   ]
+  ]
+ }
+]
