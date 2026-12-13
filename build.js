@@ -707,6 +707,7 @@ function build404() {
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
+copyDir(path.join(ROOT, 'static'), OUT); // files served from the site root (e.g. Search Console verification)
 
 for (const lang of LANGS) {
   buildHome(lang); buildGames(lang); if (SHOW_MANGA) buildMangaIndex(lang); buildBlogIndex(lang);
