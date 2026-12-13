@@ -1,0 +1,1134 @@
+[
+ {
+  "id": "m01",
+  "img": "monster-swift-swordswoman.jpg",
+  "type": "monster",
+  "attr": "metal",
+  "rarity": "UR",
+  "cost": 2,
+  "atk": 5,
+  "def": 4,
+  "ja": {
+   "name": "疾風の女剣士",
+   "race": "人間",
+   "terrain": "荒野・快晴",
+   "ability": "【飛行】バトル時、相手のブロック値 -1（最高レア：ホログラム仕様）"
+  },
+  "en": {
+   "name": "Gale Swordswoman",
+   "race": "Human",
+   "terrain": "Wasteland / Clear",
+   "ability": "[Flight] Opponent Block -1 during battle (Ultra Rare Foil)"
+  }
+ },
+ {
+  "id": "m02",
+  "img": "monster-red-dragon.jpg",
+  "type": "monster",
+  "attr": "fire",
+  "rarity": "R",
+  "cost": 3,
+  "atk": 6,
+  "def": 4,
+  "ja": {
+   "name": "レッドドラゴン",
+   "race": "ドラゴン",
+   "terrain": "火山・嵐",
+   "ability": "【ブレス】勝利時、相手に追加で2ダメージ"
+  },
+  "en": {
+   "name": "Red Dragon",
+   "race": "Dragon",
+   "terrain": "Volcano / Storm",
+   "ability": "[Breath] On victory, deal 2 bonus damage to opponent"
+  }
+ },
+ {
+  "id": "m03",
+  "img": "monster-wizard.jpg",
+  "type": "monster",
+  "attr": "phantom",
+  "rarity": "R",
+  "cost": 3,
+  "atk": 4,
+  "def": 3,
+  "ja": {
+   "name": "星読みの大魔導師",
+   "race": "人間",
+   "terrain": "古城・曇天",
+   "ability": "【知略】勝利時、カードを1枚引く"
+  },
+  "en": {
+   "name": "Stargazer Archmage",
+   "race": "Human",
+   "terrain": "Castle / Cloudy",
+   "ability": "[Tactics] On victory, draw 1 card"
+  }
+ },
+ {
+  "id": "m04",
+  "img": "monster-griffon.jpg",
+  "type": "monster",
+  "attr": "metal",
+  "rarity": "",
+  "cost": 1,
+  "atk": 3,
+  "def": 2,
+  "ja": {
+   "name": "グリフォン",
+   "race": "幻獣",
+   "terrain": "断崖・快晴",
+   "ability": "【飛行】バトル時、相手のブロック値 -1"
+  },
+  "en": {
+   "name": "Griffon",
+   "race": "Mythic Beast",
+   "terrain": "Cliff / Clear",
+   "ability": "[Flight] Opponent Block -1 during battle"
+  }
+ },
+ {
+  "id": "m05",
+  "img": "monster-stone-golem.jpg",
+  "type": "monster",
+  "attr": "earth",
+  "rarity": "",
+  "cost": 2,
+  "atk": 4,
+  "def": 5,
+  "ja": {
+   "name": "ストーンゴーレム",
+   "race": "精霊",
+   "terrain": "岩山・曇天",
+   "ability": "【捨て身】このカードでブロックすると、自分のHPを1失う"
+  },
+  "en": {
+   "name": "Stone Golem",
+   "race": "Spirit",
+   "terrain": "Crag / Cloudy",
+   "ability": "[Reckless] Lose 1 HP when blocking with this card"
+  }
+ },
+ {
+  "id": "m06",
+  "img": "monster-hydra.jpg",
+  "type": "monster",
+  "attr": "water",
+  "rarity": "",
+  "cost": 2,
+  "atk": 4,
+  "def": 3,
+  "ja": {
+   "name": "ヒュドラ",
+   "race": "ドラゴン",
+   "terrain": "沼地・嵐",
+   "ability": "【猛毒】勝利時、相手の手札をランダムに1枚捨てさせる"
+  },
+  "en": {
+   "name": "Hydra",
+   "race": "Dragon",
+   "terrain": "Swamp / Storm",
+   "ability": "[Venom] On victory, discard 1 random card from opponent hand"
+  }
+ },
+ {
+  "id": "m07",
+  "img": "monster-chimera.jpg",
+  "type": "monster",
+  "attr": "earth",
+  "rarity": "",
+  "cost": 3,
+  "atk": 5,
+  "def": 3,
+  "ja": {
+   "name": "キマイラ",
+   "race": "幻獣",
+   "terrain": "荒野・嵐",
+   "ability": "高い突破力を持つ土属性アタッカー"
+  },
+  "en": {
+   "name": "Chimera",
+   "race": "Mythic Beast",
+   "terrain": "Wasteland / Storm",
+   "ability": "High-impact Earth attacker"
+  }
+ },
+ {
+  "id": "m08",
+  "img": "monster-unicorn.jpg",
+  "type": "monster",
+  "attr": "wood",
+  "rarity": "",
+  "cost": 2,
+  "atk": 4,
+  "def": 2,
+  "ja": {
+   "name": "荒ぶるユニコーン",
+   "race": "幻獣",
+   "terrain": "森・快晴",
+   "ability": "【癒やし】勝利時、自分のHPを2回復"
+  },
+  "en": {
+   "name": "Raging Unicorn",
+   "race": "Mythic Beast",
+   "terrain": "Forest / Clear",
+   "ability": "[Heal] On victory, restore 2 HP"
+  }
+ },
+ {
+  "id": "m09",
+  "img": "monster-skeleton-knight.jpg",
+  "type": "monster",
+  "attr": "dark",
+  "rarity": "",
+  "cost": 1,
+  "atk": 3,
+  "def": 2,
+  "ja": {
+   "name": "スケルトンナイト",
+   "race": "アンデッド",
+   "terrain": "古城・曇天",
+   "ability": "コスト1で扱いやすい闇属性の尖兵"
+  },
+  "en": {
+   "name": "Skeleton Knight",
+   "race": "Undead",
+   "terrain": "Castle / Cloudy",
+   "ability": "Agile 1-cost Dark vanguard"
+  }
+ },
+ {
+  "id": "m10",
+  "img": "monster-dwarf-warrior.jpg",
+  "type": "monster",
+  "attr": "fire",
+  "rarity": "",
+  "cost": 2,
+  "atk": 3,
+  "def": 4,
+  "ja": {
+   "name": "ドワーフの重装戦士",
+   "race": "ドワーフ",
+   "terrain": "火山・曇天",
+   "ability": "高いブロック値を持つ火属性の重装兵"
+  },
+  "en": {
+   "name": "Dwarven Heavy Warrior",
+   "race": "Dwarf",
+   "terrain": "Volcano / Cloudy",
+   "ability": "Sturdy Fire defender with high Block"
+  }
+ },
+ {
+  "id": "m11",
+  "img": "monster-black-cat.jpg",
+  "type": "monster",
+  "attr": "dark",
+  "rarity": "",
+  "cost": 1,
+  "atk": 2,
+  "def": 3,
+  "ja": {
+   "name": "黒猫",
+   "race": "獣",
+   "terrain": "廃墟・快晴",
+   "ability": "低コストで幻属性へのカウンター守備に優れる"
+  },
+  "en": {
+   "name": "Black Cat",
+   "race": "Beast",
+   "terrain": "Ruins / Clear",
+   "ability": "Low-cost Dark blocker ideal against Phantom foes"
+  }
+ },
+ {
+  "id": "m12",
+  "img": "monster-cleric.jpg",
+  "type": "monster",
+  "attr": "water",
+  "rarity": "",
+  "cost": 2,
+  "atk": 3,
+  "def": 4,
+  "ja": {
+   "name": "修道院の聖職者",
+   "race": "人間",
+   "terrain": "古城・快晴",
+   "ability": "【癒やし】勝利時、自分のHPを2回復"
+  },
+  "en": {
+   "name": "Monastery Cleric",
+   "race": "Human",
+   "terrain": "Castle / Clear",
+   "ability": "[Heal] On victory, restore 2 HP"
+  }
+ },
+ {
+  "id": "m13",
+  "img": "monster-forest-archer.jpg",
+  "type": "monster",
+  "attr": "wood",
+  "rarity": "",
+  "cost": 2,
+  "atk": 4,
+  "def": 2,
+  "ja": {
+   "name": "森の弓使い",
+   "race": "人間",
+   "terrain": "森・快晴",
+   "ability": "【飛行】バトル時、相手のブロック値 -1"
+  },
+  "en": {
+   "name": "Forest Archer",
+   "race": "Human",
+   "terrain": "Forest / Clear",
+   "ability": "[Flight] Opponent Block -1 during battle"
+  }
+ },
+ {
+  "id": "m14",
+  "img": "monster-rifleman.jpg",
+  "type": "monster",
+  "attr": "metal",
+  "rarity": "",
+  "cost": 3,
+  "atk": 5,
+  "def": 2,
+  "ja": {
+   "name": "歴戦の小銃兵",
+   "race": "人間",
+   "terrain": "荒野・曇天",
+   "ability": "人間シナジー武器と相性抜群の高火力射手"
+  },
+  "en": {
+   "name": "Veteran Rifleman",
+   "race": "Human",
+   "terrain": "Wasteland / Cloudy",
+   "ability": "High-attack gunner with strong Human weapon synergy"
+  }
+ },
+ {
+  "id": "m15",
+  "img": "monster-king.jpg",
+  "type": "monster",
+  "attr": "light",
+  "rarity": "R",
+  "cost": 3,
+  "atk": 4,
+  "def": 5,
+  "ja": {
+   "name": "威厳の老王",
+   "race": "人間",
+   "terrain": "古城・快晴",
+   "ability": "【堅牢】ブロック時、ブロック値 +2（実質ブロック7）"
+  },
+  "en": {
+   "name": "Majestic Old King",
+   "race": "Human",
+   "terrain": "Castle / Clear",
+   "ability": "[Fortify] Block +2 when blocking (effective Block 7)"
+  }
+ },
+ {
+  "id": "m16",
+  "img": "monster-young-swordsman.jpg",
+  "type": "monster",
+  "attr": "light",
+  "rarity": "",
+  "cost": 2,
+  "atk": 4,
+  "def": 3,
+  "ja": {
+   "name": "若き剣士",
+   "race": "人間",
+   "terrain": "荒野・快晴",
+   "ability": "攻守のバランスに優れた光属性の人間剣士"
+  },
+  "en": {
+   "name": "Young Swordsman",
+   "race": "Human",
+   "terrain": "Wasteland / Clear",
+   "ability": "Balanced Light warrior with Human weapon synergy"
+  }
+ },
+ {
+  "id": "m17",
+  "img": "monster-slime.jpg",
+  "type": "monster",
+  "attr": "water",
+  "rarity": "",
+  "cost": 1,
+  "atk": 3,
+  "def": 3,
+  "ja": {
+   "name": "溶解スライム",
+   "race": "スライム",
+   "terrain": "沼地・曇天",
+   "ability": "【猛毒】勝利時、相手の手札をランダムに1枚捨てさせる"
+  },
+  "en": {
+   "name": "Melting Slime",
+   "race": "Slime",
+   "terrain": "Swamp / Cloudy",
+   "ability": "[Venom] On victory, discard 1 random card from opponent hand"
+  }
+ },
+ {
+  "id": "m18",
+  "img": "monster-minotaur.jpg",
+  "type": "monster",
+  "attr": "fire",
+  "rarity": "",
+  "cost": 3,
+  "atk": 5,
+  "def": 3,
+  "ja": {
+   "name": "戦斧のミノタウロス",
+   "race": "獣人",
+   "terrain": "荒野・快晴",
+   "ability": "荒野・快晴フィールドでコスト軽減される火属性の猛将"
+  },
+  "en": {
+   "name": "Battleaxe Minotaur",
+   "race": "Beastman",
+   "terrain": "Wasteland / Clear",
+   "ability": "Fierce Fire striker discounted on Wasteland/Clear fields"
+  }
+ },
+ {
+  "id": "m19",
+  "img": "monster-archangel.jpg",
+  "type": "monster",
+  "attr": "light",
+  "rarity": "R",
+  "cost": 3,
+  "atk": 4,
+  "def": 4,
+  "ja": {
+   "name": "祈りの大天使",
+   "race": "天使",
+   "terrain": "断崖・快晴",
+   "ability": "【癒やし】勝利時、自分のHPを2回復"
+  },
+  "en": {
+   "name": "Archangel of Prayer",
+   "race": "Angel",
+   "terrain": "Cliff / Clear",
+   "ability": "[Heal] On victory, restore 2 HP"
+  }
+ },
+ {
+  "id": "m20",
+  "img": "monster-sky-dragon.jpg",
+  "type": "monster",
+  "attr": "light",
+  "rarity": "SR",
+  "cost": 3,
+  "atk": 4,
+  "def": 3,
+  "ja": {
+   "name": "天空を舞う竜",
+   "race": "ドラゴン",
+   "terrain": "天空・快晴",
+   "ability": "【飛行】バトル時、相手のブロック値 -1（SR仕様）"
+  },
+  "en": {
+   "name": "Sky Dragon",
+   "race": "Dragon",
+   "terrain": "Sky / Clear",
+   "ability": "[Flight] Opponent Block -1 during battle (Super Rare)"
+  }
+ },
+ {
+  "id": "m21",
+  "img": "monster-kraken.jpg",
+  "type": "monster",
+  "attr": "water",
+  "rarity": "",
+  "cost": 3,
+  "atk": 5,
+  "def": 3,
+  "ja": {
+   "name": "クラーケン",
+   "race": "海獣",
+   "terrain": "海底・嵐",
+   "ability": "【渦潮】勝利時、相手の場のモンスター1体を手札に戻す"
+  },
+  "en": {
+   "name": "Kraken",
+   "race": "Sea Beast",
+   "terrain": "Seabed / Storm",
+   "ability": "[Maelstrom] On victory, return 1 enemy field monster to hand"
+  }
+ },
+ {
+  "id": "m22",
+  "img": "monster-jade-dragon.jpg",
+  "type": "monster",
+  "attr": "wood",
+  "rarity": "",
+  "cost": 3,
+  "atk": 4,
+  "def": 4,
+  "ja": {
+   "name": "宝珠の翠龍",
+   "race": "ドラゴン",
+   "terrain": "森・快晴",
+   "ability": "【癒やし】勝利時、自分のHPを2回復"
+  },
+  "en": {
+   "name": "Jade Orb Dragon",
+   "race": "Dragon",
+   "terrain": "Forest / Clear",
+   "ability": "[Heal] On victory, restore 2 HP"
+  }
+ },
+ {
+  "id": "m23",
+  "img": "monster-star-scorpion.jpg",
+  "type": "monster",
+  "attr": "dark",
+  "rarity": "",
+  "cost": 2,
+  "atk": 3,
+  "def": 3,
+  "ja": {
+   "name": "星宿の大蠍",
+   "race": "虫",
+   "terrain": "荒野・曇天",
+   "ability": "【猛毒】勝利時、相手の手札をランダムに1枚捨てさせる"
+  },
+  "en": {
+   "name": "Star Scorpion",
+   "race": "Insect",
+   "terrain": "Wasteland / Cloudy",
+   "ability": "[Venom] On victory, discard 1 random card from opponent hand"
+  }
+ },
+ {
+  "id": "m24",
+  "img": "monster-star-wing-dragon.jpg",
+  "type": "monster",
+  "attr": "phantom",
+  "rarity": "",
+  "cost": 3,
+  "atk": 5,
+  "def": 4,
+  "ja": {
+   "name": "星翼の古竜",
+   "race": "ドラゴン",
+   "terrain": "古城・曇天",
+   "ability": "【知略】勝利時、カードを1枚引く"
+  },
+  "en": {
+   "name": "Star Wing Dragon",
+   "race": "Dragon",
+   "terrain": "Castle / Cloudy",
+   "ability": "[Tactics] On victory, draw 1 card"
+  }
+ },
+ {
+  "id": "m25",
+  "img": "monster-eastern-dragon.jpg",
+  "type": "monster",
+  "attr": "earth",
+  "rarity": "",
+  "cost": 2,
+  "atk": 3,
+  "def": 3,
+  "ja": {
+   "name": "東洋の竜",
+   "race": "ドラゴン",
+   "terrain": "岩山・曇天",
+   "ability": "【癒やし】勝利時、自分のHPを2回復"
+  },
+  "en": {
+   "name": "Eastern Dragon",
+   "race": "Dragon",
+   "terrain": "Crag / Cloudy",
+   "ability": "[Heal] On victory, restore 2 HP"
+  }
+ },
+ {
+  "id": "m26",
+  "img": "monster-machine-soldier.jpg",
+  "type": "monster",
+  "attr": "metal",
+  "rarity": "",
+  "cost": 2,
+  "atk": 4,
+  "def": 3,
+  "ja": {
+   "name": "機械の兵隊",
+   "race": "機械",
+   "terrain": "荒野・曇天",
+   "ability": "安定した攻守を持つ金属性の機械兵"
+  },
+  "en": {
+   "name": "Machine Soldier",
+   "race": "Machine",
+   "terrain": "Wasteland / Cloudy",
+   "ability": "Reliable Metal automaton soldier"
+  }
+ },
+ {
+  "id": "m27",
+  "img": "monster-hunter-falcon.jpg",
+  "type": "monster",
+  "attr": "wood",
+  "rarity": "",
+  "cost": 1,
+  "atk": 2,
+  "def": 2,
+  "ja": {
+   "name": "狩人のハヤブサ",
+   "race": "鳥",
+   "terrain": "森・快晴",
+   "ability": "【飛行】バトル時、相手のブロック値 -1"
+  },
+  "en": {
+   "name": "Hunter Falcon",
+   "race": "Bird",
+   "terrain": "Forest / Clear",
+   "ability": "[Flight] Opponent Block -1 during battle"
+  }
+ },
+ {
+  "id": "m28",
+  "img": "monster-storm-dragon.jpg",
+  "type": "monster",
+  "attr": "metal",
+  "rarity": "",
+  "cost": 3,
+  "atk": 4,
+  "def": 3,
+  "ja": {
+   "name": "白銀の嵐竜",
+   "race": "ドラゴン",
+   "terrain": "断崖・嵐",
+   "ability": "【堅牢】ブロック時、ブロック値 +2"
+  },
+  "en": {
+   "name": "Silver Storm Dragon",
+   "race": "Dragon",
+   "terrain": "Cliff / Storm",
+   "ability": "[Fortify] Block +2 when blocking"
+  }
+ },
+ {
+  "id": "m29",
+  "img": "monster-steam-mech.jpg",
+  "type": "monster",
+  "attr": "earth",
+  "rarity": "",
+  "cost": 3,
+  "atk": 6,
+  "def": 2,
+  "ja": {
+   "name": "破壊の蒸気機兵",
+   "race": "機械",
+   "terrain": "荒野・曇天",
+   "ability": "バトル数6を誇る超攻撃型の蒸気機兵"
+  },
+  "en": {
+   "name": "Destruction Steam Mech",
+   "race": "Machine",
+   "terrain": "Wasteland / Cloudy",
+   "ability": "Heavy offensive Earth mech boasting 6 Battle"
+  }
+ },
+ {
+  "id": "m30",
+  "img": "monster-lion-king.jpg",
+  "type": "monster",
+  "attr": "earth",
+  "rarity": "",
+  "cost": 3,
+  "atk": 5,
+  "def": 3,
+  "ja": {
+   "name": "荒野の獅子王",
+   "race": "獣",
+   "terrain": "荒野・快晴",
+   "ability": "荒野を統べる高火力の百獣の王"
+  },
+  "en": {
+   "name": "Wild Lion King",
+   "race": "Beast",
+   "terrain": "Wasteland / Clear",
+   "ability": "Sovereign beast of the wasteland with 5 Battle"
+  }
+ },
+ {
+  "id": "m31",
+  "img": "monster-azure-knight.jpg",
+  "type": "monster",
+  "attr": "phantom",
+  "rarity": "",
+  "cost": 2,
+  "atk": 4,
+  "def": 3,
+  "ja": {
+   "name": "蒼剣の魔導騎士",
+   "race": "人間",
+   "terrain": "古城・快晴",
+   "ability": "【飛行】バトル時、相手のブロック値 -1"
+  },
+  "en": {
+   "name": "Azure Mage Knight",
+   "race": "Human",
+   "terrain": "Castle / Clear",
+   "ability": "[Flight] Opponent Block -1 during battle"
+  }
+ },
+ {
+  "id": "m32",
+  "img": "monster-cannon-dragon.jpg",
+  "type": "monster",
+  "attr": "fire",
+  "rarity": "",
+  "cost": 3,
+  "atk": 6,
+  "def": 2,
+  "ja": {
+   "name": "重砲の機械竜",
+   "race": "機械",
+   "terrain": "火山・嵐",
+   "ability": "火山・嵐でコスト軽減される最大火力の機械竜"
+  },
+  "en": {
+   "name": "Heavy Cannon Mech Dragon",
+   "race": "Machine",
+   "terrain": "Volcano / Storm",
+   "ability": " devastating 6-Battle Fire artillery dragon"
+  }
+ },
+ {
+  "id": "m33",
+  "img": "monster-flame-hydra.jpg",
+  "type": "monster",
+  "attr": "fire",
+  "rarity": "",
+  "cost": 3,
+  "atk": 5,
+  "def": 4,
+  "ja": {
+   "name": "雷火の三頭龍",
+   "race": "ドラゴン",
+   "terrain": "荒野・嵐",
+   "ability": "【ブレス】勝利時、相手に追加で2ダメージ"
+  },
+  "en": {
+   "name": "Flame Thunder Dragon",
+   "race": "Dragon",
+   "terrain": "Wasteland / Storm",
+   "ability": "[Breath] On victory, deal 2 bonus damage to opponent"
+  }
+ },
+ {
+  "id": "m34",
+  "img": "monster-cloud-dragon.jpg",
+  "type": "monster",
+  "attr": "water",
+  "rarity": "",
+  "cost": 3,
+  "atk": 4,
+  "def": 3,
+  "ja": {
+   "name": "雷雲の蒼龍",
+   "race": "ドラゴン",
+   "terrain": "断崖・嵐",
+   "ability": "【猛毒】勝利時、相手の手札をランダムに1枚捨てさせる"
+  },
+  "en": {
+   "name": "Thundercloud Dragon",
+   "race": "Dragon",
+   "terrain": "Cliff / Storm",
+   "ability": "[Venom] On victory, discard 1 random card from opponent hand"
+  }
+ },
+ {
+  "id": "m35",
+  "img": "monster-sunlit-maiden.jpg",
+  "type": "monster",
+  "attr": "wood",
+  "rarity": "",
+  "cost": 1,
+  "atk": 2,
+  "def": 3,
+  "ja": {
+   "name": "木漏れ日の乙女",
+   "race": "人間",
+   "terrain": "森・快晴",
+   "ability": "【癒やし】勝利時、自分のHPを2回復"
+  },
+  "en": {
+   "name": "Sunlit Maiden",
+   "race": "Human",
+   "terrain": "Forest / Clear",
+   "ability": "[Heal] On victory, restore 2 HP"
+  }
+ },
+ {
+  "id": "m36",
+  "img": "monster-carpenter.jpg",
+  "type": "monster",
+  "attr": "wood",
+  "rarity": "",
+  "cost": 1,
+  "atk": 2,
+  "def": 3,
+  "ja": {
+   "name": "熟練の木工職人",
+   "race": "人間",
+   "terrain": "森・曇天",
+   "ability": "コスト1で守りを固める木属性の職人"
+  },
+  "en": {
+   "name": "Master Carpenter",
+   "race": "Human",
+   "terrain": "Forest / Cloudy",
+   "ability": "Sturdy 1-cost Wood human defender"
+  }
+ },
+ {
+  "id": "i01",
+  "img": "item-rune-sword.jpg",
+  "type": "item",
+  "attr": "item",
+  "rarity": "",
+  "ja": {
+   "name": "古代のルーン大剣",
+   "sub": "装備アイテム",
+   "ability": "自分のモンスターのバトル数 +1。種族が「人間」なら、さらに +1（合計 +2）"
+  },
+  "en": {
+   "name": "Ancient Rune Greatsword",
+   "sub": "Weapon Item",
+   "ability": "Your monster gains +1 Battle (+2 total if its race is Human)."
+  }
+ },
+ {
+  "id": "i02",
+  "img": "item-dragon-fang-axe.jpg",
+  "type": "item",
+  "attr": "item",
+  "rarity": "",
+  "ja": {
+   "name": "竜牙の戦斧",
+   "sub": "装備アイテム",
+   "ability": "自分のモンスターのバトル数 +1。種族が「ドラゴン」なら、さらに +2（合計 +3）"
+  },
+  "en": {
+   "name": "Dragon Fang Battleaxe",
+   "sub": "Weapon Item",
+   "ability": "Your monster gains +1 Battle (+3 total if its race is Dragon)."
+  }
+ },
+ {
+  "id": "i03",
+  "img": "item-war-horn.jpg",
+  "type": "item",
+  "attr": "item",
+  "rarity": "",
+  "ja": {
+   "name": "戦いの角笛",
+   "sub": "強化アイテム",
+   "ability": "種族を問わず、自分のモンスターのバトル数 +2"
+  },
+  "en": {
+   "name": "Horn of Battle",
+   "sub": "Buff Item",
+   "ability": "Your monster gains +2 Battle regardless of race."
+  }
+ },
+ {
+  "id": "i04",
+  "img": "item-thunder-strike.jpg",
+  "type": "item",
+  "attr": "item",
+  "rarity": "SR",
+  "ja": {
+   "name": "雷撃",
+   "sub": "攻撃アイテム（SR）",
+   "ability": "相手に直接3ダメージを与える（SR：虹色ホログラム仕様）"
+  },
+  "en": {
+   "name": "Thunderbolt",
+   "sub": "Direct Damage (SR)",
+   "ability": "Deal 3 direct damage to the opponent (Super Rare Rainbow Foil)."
+  }
+ },
+ {
+  "id": "i05",
+  "img": "item-healing-herb.jpg",
+  "type": "item",
+  "attr": "item",
+  "rarity": "",
+  "ja": {
+   "name": "薬草",
+   "sub": "回復アイテム",
+   "ability": "自分のHPを3回復する"
+  },
+  "en": {
+   "name": "Healing Herb",
+   "sub": "Recovery Item",
+   "ability": "Restore 3 HP to yourself."
+  }
+ },
+ {
+  "id": "i06",
+  "img": "item-star-grimoire.jpg",
+  "type": "item",
+  "attr": "item",
+  "rarity": "",
+  "ja": {
+   "name": "星辰の魔導書",
+   "sub": "天候アイテム",
+   "ability": "現在のフィールドの天候を一段階良くする"
+  },
+  "en": {
+   "name": "Starlight Grimoire",
+   "sub": "Weather Item",
+   "ability": "Improve the current battlefield weather by one stage."
+  }
+ },
+ {
+  "id": "i07",
+  "img": "item-landmine.jpg",
+  "type": "item",
+  "attr": "item",
+  "rarity": "",
+  "ja": {
+   "name": "地雷",
+   "sub": "妨害／罠アイテム",
+   "ability": "通常：次の相手バトル時、バトル数 -2。アドバンス：伏せ罠として攻撃モンスターを破壊"
+  },
+  "en": {
+   "name": "Landmine",
+   "sub": "Trap Item",
+   "ability": "Normal: Next enemy Battle -2. Advanced: Set face-down to destroy an attacking monster."
+  }
+ },
+ {
+  "id": "i08",
+  "img": "item-sure-arrow.jpg",
+  "type": "item",
+  "attr": "item",
+  "rarity": "",
+  "ja": {
+   "name": "必中の矢",
+   "sub": "戦術アイテム",
+   "ability": "次の自分のバトルは相手にブロックされない（1回限り）"
+  },
+  "en": {
+   "name": "Unerring Arrow",
+   "sub": "Tactical Item",
+   "ability": "Your next battle cannot be blocked by the opponent (one-time)."
+  }
+ },
+ {
+  "id": "i09",
+  "img": "item-mana-spring.jpg",
+  "type": "item",
+  "attr": "item",
+  "rarity": "",
+  "ja": {
+   "name": "魔力の泉",
+   "sub": "コスト軽減アイテム",
+   "ability": "このターン中、バトル（アドバンスでは召喚）に必要なエナジーコストが0枚になる"
+  },
+  "en": {
+   "name": "Fountain of Mana",
+   "sub": "Mana Item",
+   "ability": "Reduces energy cost to 0 for this turn (Battle in Normal / Summon in Advanced)."
+  }
+ },
+ {
+  "id": "i10",
+  "img": "item-lion-shield.jpg",
+  "type": "item",
+  "attr": "item",
+  "rarity": "",
+  "ja": {
+   "name": "獅子紋章のカイトシールド",
+   "sub": "防御アイテム",
+   "ability": "ブロックするとき、自分のモンスターのブロック値 +2"
+  },
+  "en": {
+   "name": "Lion Crest Kite Shield",
+   "sub": "Defense Item",
+   "ability": "Grant +2 Block when blocking an enemy attack."
+  }
+ },
+ {
+  "id": "i11",
+  "img": "item-crystal-staff.jpg",
+  "type": "item",
+  "attr": "item",
+  "rarity": "",
+  "ja": {
+   "name": "魔導師の蒼晶杖",
+   "sub": "封印アイテム",
+   "ability": "相手モンスターの能力を無効化し、加算されたブロック値効果を消去＆ブロック値 -1"
+  },
+  "en": {
+   "name": "Mage Azure Crystal Staff",
+   "sub": "Seal Item",
+   "ability": "Nullifies target monster ability, removes Block buffs, and reduces Block by 1."
+  }
+ },
+ {
+  "id": "i12",
+  "img": "item-red-elixir.jpg",
+  "type": "item",
+  "attr": "item",
+  "rarity": "",
+  "ja": {
+   "name": "紅の秘薬ポーション",
+   "sub": "回収アイテム",
+   "ability": "墓地からエナジー1枚と、自分のモンスター1枚を手札に戻す"
+  },
+  "en": {
+   "name": "Crimson Elixir Potion",
+   "sub": "Recovery Item",
+   "ability": "Return 1 Energy card and 1 Monster card from your graveyard to your hand."
+  }
+ },
+ {
+  "id": "s01",
+  "img": "spell-change-leaf.jpg",
+  "type": "item",
+  "attr": "spell",
+  "rarity": "",
+  "ja": {
+   "name": "変化の木の葉",
+   "sub": "呪文（アドバンス専用）",
+   "ability": "伏せセット：相手がバトルしてきた時、そのバトルを無効化し攻撃モンスターを手札に戻す"
+  },
+  "en": {
+   "name": "Leaf of Illusion",
+   "sub": "Spell (Advanced)",
+   "ability": "Set face-down: Negate an enemy attack and return the attacking monster to their hand."
+  }
+ },
+ {
+  "id": "s02",
+  "img": "spell-harvest.jpg",
+  "type": "item",
+  "attr": "spell",
+  "rarity": "",
+  "ja": {
+   "name": "豊作の恵み",
+   "sub": "呪文（アドバンス専用）",
+   "ability": "伏せセット：ターン開始時に自分のHPが相手より5以上低ければ、HP4回復＋2枚ドロー"
+  },
+  "en": {
+   "name": "Blessing of Harvest",
+   "sub": "Spell (Advanced)",
+   "ability": "Set face-down: At turn start, if your HP is 5+ lower than opponent, heal 4 HP & draw 2."
+  }
+ },
+ {
+  "id": "s03",
+  "img": "spell-sensor-bomb.jpg",
+  "type": "item",
+  "attr": "spell",
+  "rarity": "",
+  "ja": {
+   "name": "モーションセンサー爆弾",
+   "sub": "罠呪文（アドバンス専用）",
+   "ability": "伏せセット：相手が手札からモンスターを場に出した時、それを破壊し2ダメージ"
+  },
+  "en": {
+   "name": "Motion Sensor Bomb",
+   "sub": "Trap Spell (Advanced)",
+   "ability": "Set face-down: When opponent summons a monster from hand, destroy it and deal 2 damage."
+  }
+ },
+ {
+  "id": "f01",
+  "img": "situation-meadow.jpg",
+  "type": "field",
+  "attr": "field",
+  "rarity": "",
+  "ja": {
+   "name": "陽光の草原",
+   "sub": "地形：草原 / 天候：快晴",
+   "ability": "発動ボーナス：自分のHPを2回復。3D盤面が陽光の草原へ変化し、快晴を得意とするカードを-1コスト化"
+  },
+  "en": {
+   "name": "Sunlit Meadow",
+   "sub": "Grassland / Clear",
+   "ability": "Activation Bonus: Restore 2 HP. Transforms 3D arena and discounts Clear-weather monsters by 1."
+  }
+ },
+ {
+  "id": "f02",
+  "img": "situation-storm-cliff.jpg",
+  "type": "field",
+  "attr": "field",
+  "rarity": "",
+  "ja": {
+   "name": "荒波の断崖",
+   "sub": "地形：断崖 / 天候：嵐",
+   "ability": "発動ボーナス：相手に2ダメージ。断崖・嵐を得意とするモンスター（レッドドラゴン等）のコスト-1"
+  },
+  "en": {
+   "name": "Raging Wave Cliff",
+   "sub": "Cliff / Storm",
+   "ability": "Activation Bonus: Deal 2 damage to opponent. Discounts Cliff & Storm monsters by 1."
+  }
+ },
+ {
+  "id": "f03",
+  "img": "situation-wasteland.jpg",
+  "type": "field",
+  "attr": "field",
+  "rarity": "",
+  "ja": {
+   "name": "曇天の荒野",
+   "sub": "地形：荒野 / 天候：曇天",
+   "ability": "発動ボーナス：カードを1枚引く。荒野・曇天を得意とするモンスターのコスト-1"
+  },
+  "en": {
+   "name": "Overcast Wasteland",
+   "sub": "Wasteland / Cloudy",
+   "ability": "Activation Bonus: Draw 1 card. Discounts Wasteland & Cloudy monsters by 1."
+  }
+ },
+ {
+  "id": "f04",
+  "img": "situation-seabed.jpg",
+  "type": "field",
+  "attr": "field",
+  "rarity": "",
+  "ja": {
+   "name": "沈みし古代神殿",
+   "sub": "地形：海底・古代神殿",
+   "ability": "発動ボーナス：墓地のエナジーを1枚手札に戻す。継戦能力を高める戦略フィールド"
+  },
+  "en": {
+   "name": "Sunken Ancient Temple",
+   "sub": "Seabed / Ancient Temple",
+   "ability": "Activation Bonus: Return 1 Energy card from your graveyard to your hand."
+  }
+ },
+ {
+  "id": "e01",
+  "img": "energy.jpg",
+  "type": "field",
+  "attr": "item",
+  "rarity": "",
+  "ja": {
+   "name": "エナジーカード",
+   "sub": "コスト資源カード",
+   "ability": "モンスターのバトル（通常ルール）または召喚（アドバンスルール）のコストとして支払う基本カード"
+  },
+  "en": {
+   "name": "Energy Card",
+   "sub": "Resource Card",
+   "ability": "Core resource spent to pay Monster battle costs (Normal) or summon costs (Advanced)."
+  }
+ }
+]

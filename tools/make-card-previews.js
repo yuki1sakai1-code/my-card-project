@@ -14,12 +14,12 @@ const fs = require('fs');
 const http = require('http');
 const path = require('path');
 
-const NAMES = [
-  'monster-griffon', 'monster-archangel', 'monster-red-dragon', 'monster-wizard', 'monster-king',
-  'monster-black-cat', 'monster-swift-swordswoman', 'monster-stone-golem', 'monster-hydra',
-  'monster-unicorn', 'item-thunder-strike', 'item-rune-sword',
-  'situation-meadow', 'situation-storm-cliff', 'situation-wasteland', 'situation-seabed',
-];
+// 図鑑(content/cards.json)に載せる全カードの画像を対象にする。ここに無い画像を足したい時は EXTRA に書く。
+const EXTRA = ['situation-meadow', 'situation-storm-cliff', 'situation-wasteland', 'situation-seabed'];
+const NAMES = [...new Set([
+  ...JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'content', 'cards.json'), 'utf8')).map((c) => c.img.replace(/\.jpg$/, '')),
+  ...EXTRA,
+])];
 const WIDTH = 420;      // 公開用の幅(元は864px)。小さいほど転用されにくい
 const QUALITY = 0.7;
 

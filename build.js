@@ -190,6 +190,7 @@ const T = {
   },
 };
 
+T.ja.nav.cards = 'Cards'; T.en.nav.cards = 'Cards';
 if (!SHOW_MANGA) {
   Object.assign(T.ja, {
     siteTitle: 'Yu-ki Studio｜オリジナルカードゲーム・制作ブログ',
@@ -275,7 +276,7 @@ function page({ lang, route, title, desc, main, graph = [], type = 'website', im
       <nav class="main-nav" aria-label="${t.navLabel}">
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="navLinks">${t.menu}</button>
         <ul class="nav-links" id="navLinks">
-          ${navItem('games', '/games/')}${SHOW_MANGA ? navItem('manga', '/manga/') : ''}${navItem('blog', '/blog/')}${navItem('about', '/about/')}
+          ${navItem('games', '/games/')}${navItem('cards', '/cards/')}${SHOW_MANGA ? navItem('manga', '/manga/') : ''}${navItem('blog', '/blog/')}${navItem('about', '/about/')}
         </ul>
         <div class="header-controls">
           <div class="theme-switch" role="tablist" aria-label="${t.themeLabel}">
@@ -299,6 +300,7 @@ ${main}
       <div>© ${YEAR} Yu-ki Studio — <strong>${esc(cfg.author)}</strong><br><span class="footer-note">${t.footerNote}</span></div>
       <div class="footer-links">
         <a href="${href(lang, '/games/')}">${t.nav.games}</a>
+        <a href="${href(lang, '/cards/')}">${t.nav.cards}</a>
         ${SHOW_MANGA ? `<a href="${href(lang, '/manga/')}">${t.nav.manga}</a>` : ''}
         <a href="${href(lang, '/blog/')}">${t.nav.blog}</a>
         <a href="${href(lang, '/about/')}">${t.nav.about}</a>
@@ -442,7 +444,7 @@ function gameMain(lang) {
   <div class="game-info"><h2>${L ? 'どんなゲーム？' : 'What is it?'}</h2><p>${g.summary}</p><ul class="feature-list">${g.features.map((f) => `<li>${f}</li>`).join('')}</ul></div></article>
 </div></section>
 <section class="section"><div class="container">
-  ${sectionHead('eyebrow-game', 'Cards', L ? 'カードの一部' : 'A look at the cards', L ? 'ゲームに登場するモンスターとアイテムカードの一部です。' : 'A selection of the monster and item cards in the game.')}
+  ${sectionHead('eyebrow-game', 'Cards', L ? 'カードの一部' : 'A look at the cards', L ? 'ゲームに登場するモンスターとアイテムカードの一部です。' : 'A selection of the monster and item cards in the game.', `<a class="pillar-link" href="${href(lang, '/cards/')}">${L ? `全${CARDLIST.length}枚の図鑑を見る →` : `All ${CARDLIST.length} cards →`}</a>`)}
   ${galleryHtml(lang)}
 </div></section>
 <section class="section"><div class="container prose-wide">
@@ -506,7 +508,7 @@ function buildHome(lang) {
   <div class="hero-actions" style="margin-bottom:0"><a class="btn btn-primary" href="${cfg.gameUrl}" target="_blank" rel="noopener">${g.play}</a><a class="btn btn-secondary" href="${href(lang, '/games/')}">${g.more}</a></div></div></article>
 </div></section>
 <section class="section" id="cards"><div class="container">
-  ${sectionHead('eyebrow-game', 'Cards', L ? 'カード一覧' : 'Cards', L ? 'ゲームに登場するモンスターとアイテムカードの一部です。' : 'A selection of the monster and item cards in the game.', `<a class="pillar-link" href="${href(lang, '/games/')}">${L ? 'ゲームの詳細 →' : 'Game details →'}</a>`)}
+  ${sectionHead('eyebrow-game', 'Cards', L ? 'カード一覧' : 'Cards', L ? `ゲームに登場するカードの一部です。全${CARDLIST.length}枚は図鑑で見られます。` : `A selection of the cards in the game. See all ${CARDLIST.length} in the card database.`, `<a class="pillar-link" href="${href(lang, '/cards/')}">${L ? `全${CARDLIST.length}枚の図鑑を見る →` : `All ${CARDLIST.length} cards →`}</a>`)}
   ${galleryHtml(lang)}
 </div></section>
 ${SHOW_MANGA ? `<section class="section" id="manga"><div class="container">
@@ -594,6 +596,96 @@ function buildMangaSeries(lang, s) {
     graph: [ORG, bc.json, { '@type': 'ComicSeries', name: title, description: pick(s.description, lang), inLanguage: lang,
       author: { '@id': ORG['@id'] }, url: abs(lang, `/manga/${s.slug}/`) }],
     title, desc: pick(s.description, lang) || title,
+  });
+}
+
+/* ------------------------------------------------------------- card catalog */
+const CARDLIST = JSON.parse(fs.readFileSync(path.join(CONTENT, 'cards.json'), 'utf8'));
+const ATTR_INFO = {
+  fire:    { ja: '火', en: 'Fire',    icon: '🔥', cls: 'attr-fire' },
+  water:   { ja: '水', en: 'Water',   icon: '💧', cls: 'attr-water' },
+  wood:    { ja: '木', en: 'Wood',    icon: '🌿', cls: 'attr-wood' },
+  metal:   { ja: '金', en: 'Metal',   icon: '⚔️', cls: 'attr-metal' },
+  earth:   { ja: '土', en: 'Earth',   icon: '🪨', cls: 'attr-earth' },
+  light:   { ja: '光', en: 'Light',   icon: '✨', cls: 'attr-light' },
+  dark:    { ja: '闇', en: 'Dark',    icon: '🌙', cls: 'attr-dark' },
+  phantom: { ja: '幻', en: 'Illusion', icon: '🔮', cls: 'attr-phantom' },
+  item:    { ja: 'アイテム', en: 'Item', icon: '🛡️', cls: 'attr-item' },
+  spell:   { ja: '呪文・罠', en: 'Spell / Trap', icon: '📜', cls: 'attr-spell' },
+  field:   { ja: 'フィールド', en: 'Field', icon: '🏞️', cls: 'attr-field' },
+};
+
+function cardTile(lang, c, idx) {
+  const L = lang === 'ja', t = c[lang], info = ATTR_INFO[c.attr] || ATTR_INFO.item;
+  const other = L ? c.en.name : c.ja.name;
+  const isMon = c.type === 'monster';
+  const hay = [c.ja.name, c.en.name, c.ja.race, c.en.race, c.ja.terrain, c.en.terrain, c.ja.sub, c.en.sub, c.ja.ability, c.en.ability, c.rarity]
+    .filter(Boolean).join(' ').toLowerCase();
+  const rarityCls = c.rarity === 'UR' ? ' rarity-ur' : c.rarity === 'SR' ? ' rarity-sr' : '';
+  const costLabel = isMon ? (L ? 'コスト ' : 'COST ') + c.cost : (L ? info.ja : info.en);
+  const stats = isMon
+    ? `<div class="tcg-stats"><div class="stat-pill"><span>${L ? 'バトル' : 'ATK'}</span><strong>${c.atk}</strong></div><div class="stat-pill"><span>${L ? 'ブロック' : 'DEF'}</span><strong>${c.def}</strong></div></div>
+      <div class="tcg-meta-line">${L ? '種族：' : 'Race: '}<strong>${esc(t.race)}</strong> ｜ ${L ? '得意：' : 'Favored: '}${esc(t.terrain)}</div>`
+    : `<div class="tcg-meta-line"><strong>${esc(t.sub || '')}</strong></div>`;
+  return `<article class="tcg-card${rarityCls}" data-type="${c.type}" data-attr="${c.attr}" data-rarity="${c.rarity || ''}" data-order="${idx}" data-cost="${isMon ? c.cost : ''}" data-atk="${isMon ? c.atk : ''}" data-def="${isMon ? c.def : ''}" data-search="${esc(hay)}">
+  <div>
+    <div class="tcg-card-top"><span class="attr-badge ${info.cls}">${info.icon} ${esc(L ? info.ja : info.en)}</span><span class="cost-orb">${costLabel}${c.rarity ? `<span class="rarity-tag">${c.rarity}</span>` : ''}</span></div>
+    <div class="tcg-img-wrap"><img class="tcg-img" src="/assets/images/cards/${c.img}" alt="${esc(t.name)}" width="420" height="591" loading="lazy" draggable="false"></div>
+    <h3 class="tcg-name">${esc(t.name)}</h3>
+    <div class="tcg-subname">${esc(other)}</div>
+    ${stats}
+  </div>
+  <div class="tcg-ability">${esc(t.ability)}</div>
+</article>`;
+}
+
+function buildCards(lang) {
+  const L = lang === 'ja', bc = crumbs(lang, [[T[lang].nav.cards, null]]);
+  const n = CARDLIST.length;
+  const cnt = (f) => CARDLIST.filter(f).length;
+  const typeTabs = [
+    ['all', L ? 'すべて' : 'All', n],
+    ['monster', L ? 'モンスター' : 'Monsters', cnt((c) => c.type === 'monster')],
+    ['item', L ? 'アイテム・呪文' : 'Items & Spells', cnt((c) => c.type === 'item')],
+    ['field', L ? 'フィールド・資源' : 'Field & Energy', cnt((c) => c.type === 'field')],
+  ];
+  const attrTabs = ['fire', 'water', 'wood', 'metal', 'earth', 'light', 'dark', 'phantom'];
+  const main = `<section class="page-hero"><div class="container">${bc.nav}
+  <span class="section-eyebrow eyebrow-game">Official Card Database</span><h1 class="page-title">${L ? 'カード一覧' : 'Card List'}</h1>
+  <p class="page-lead">${L ? `『Dragon and Wizards: Arcana』に登場する全${n}枚のカードです。種類・属性での絞り込みや、名前・種族・能力での検索ができます。` : `All ${n} cards in Dragon and Wizards: Arcana. Filter by type and attribute, or search by name, race and ability.`}</p></div></section>
+<section class="section"><div class="container">
+  <div class="catalog-controls">
+    <div class="catalog-top-row">
+      <div class="type-tabs" role="group" aria-label="${L ? 'カード種類フィルター' : 'Card type filter'}">${typeTabs.map(([k, label, num], i) =>
+        `<button type="button" class="cat-tab${i === 0 ? ' active' : ''}" data-type-filter="${k}">${label} (${num})</button>`).join('')}</div>
+      <div class="search-wrap">
+        <input type="search" id="cardSearchInput" class="card-search-input" placeholder="${L ? 'カード名・種族・能力で検索...' : 'Search by name, race or ability...'}" aria-label="${L ? 'カード検索' : 'Search cards'}">
+        <select id="cardSortSelect" class="card-sort-select" aria-label="${L ? 'カードの並び替え' : 'Sort cards'}">
+          <option value="featured">${L ? '並び順：標準' : 'Sort: default'}</option>
+          <option value="rarity">${L ? 'レア度順 (UR/SR)' : 'Rarity (UR/SR)'}</option>
+          <option value="atk">${L ? 'バトル数が高い順' : 'Highest ATK'}</option>
+          <option value="def">${L ? 'ブロック値が高い順' : 'Highest DEF'}</option>
+          <option value="cost">${L ? 'コストが低い順' : 'Lowest cost'}</option>
+        </select>
+      </div>
+    </div>
+    <div class="catalog-top-row">
+      <div class="attr-tabs" role="group" aria-label="${L ? '属性フィルター' : 'Attribute filter'}"><button type="button" class="cat-tab active" data-attr-filter="all">${L ? '全属性' : 'All attributes'}</button>${attrTabs.map((a) =>
+        `<button type="button" class="cat-tab" data-attr-filter="${a}">${ATTR_INFO[a].icon} ${L ? ATTR_INFO[a].ja : ATTR_INFO[a].en}</button>`).join('')}</div>
+      <div class="card-count-status" id="cardCountStatus" aria-live="polite" data-total="${n}" data-tpl="${L ? '全 {t} 枚中 {n} 枚を表示' : 'Showing {n} of {t} cards'}">${L ? `全 ${n} 枚中 ${n} 枚を表示` : `Showing ${n} of ${n} cards`}</div>
+    </div>
+  </div>
+  <div class="tcg-grid" id="tcgGrid">
+${CARDLIST.map((c, i) => cardTile(lang, c, i)).join('\n')}
+  </div>
+  <div class="empty-state" id="emptyState">${L ? '条件に一致するカードが見つかりませんでした。フィルターや検索語を変更してお試しください。' : 'No cards match. Try changing the filters or the search.'}</div>
+  <p class="gallery-note">${L ? '※公式サイトの画像は、縮小・透かし入りの公開用です。数値や効果は開発中のため、今後変わる場合があります。' : 'Images on this site are reduced-size, watermarked previews. Numbers and effects may change during development.'}</p>
+</div></section>`;
+  page({
+    lang, route: '/cards/', current: 'cards', main, graph: [ORG, bc.json],
+    title: L ? `カード一覧｜Dragon and Wizards: Arcana 全${n}枚` : `Card List | Dragon and Wizards: Arcana — All ${n} Cards`,
+    desc: L ? `Yu-ki Studio制作のオリジナル戦略カードゲーム『Dragon and Wizards: Arcana』の全${n}枚のカード一覧。属性・種族・能力で検索できます。`
+            : `All ${n} cards of Yu-ki Studio's strategy card game Dragon and Wizards: Arcana. Search by attribute, race and ability.`,
   });
 }
 
@@ -727,7 +819,7 @@ copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
 copyDir(path.join(ROOT, 'static'), OUT); // files served from the site root (e.g. Search Console verification)
 
 for (const lang of LANGS) {
-  buildHome(lang); buildGames(lang); if (SHOW_MANGA) buildMangaIndex(lang); buildBlogIndex(lang);
+  buildHome(lang); buildGames(lang); buildCards(lang); if (SHOW_MANGA) buildMangaIndex(lang); buildBlogIndex(lang);
   buildAbout(lang); buildPrivacy(lang); buildFeed(lang);
   for (const p of postsOf(lang)) buildPost(p);
   for (const s of MANGA) buildMangaSeries(lang, s);
