@@ -1875,3 +1875,45 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
 .cta-band-inner span { color: var(--text-secondary); font-size: 0.92rem; }
 .cta-band-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 [data-theme="light"] .cta-band-inner { background: linear-gradient(105deg, rgba(125, 42, 232, 0.08), rgba(0, 196, 204, 0.08)); }
+
+/* ==========================================================================
+   Hero marquee: a griffon made of text flies across scrolling text bands
+   ========================================================================== */
+.hero-marquee {
+  position: relative; container-type: inline-size; isolation: isolate; overflow: hidden;
+  height: clamp(300px, 34vw, 420px); border-radius: 28px; border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(120% 90% at 75% 15%, rgba(125, 42, 232, 0.38), transparent 60%),
+    radial-gradient(90% 80% at 8% 95%, rgba(0, 196, 204, 0.26), transparent 55%),
+    var(--bg-surface);
+}
+.mq-rows { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-around; padding: 8px 0; z-index: 0; }
+.mq-row { overflow: hidden; white-space: nowrap; }
+.mq-track { display: inline-flex; width: max-content; animation: mq-left var(--mq-speed, 40s) linear infinite; }
+.mq-row:nth-child(even) .mq-track { animation-direction: reverse; }
+.mq-track span {
+  font: 800 clamp(30px, 4.4vw, 54px) / 1.15 Inter, system-ui, sans-serif; letter-spacing: 0.04em; padding-right: 0.5em;
+  color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+}
+[data-theme="light"] .mq-track span { -webkit-text-stroke-color: rgba(70, 40, 140, 0.26); }
+@keyframes mq-left { to { transform: translateX(-50%); } }
+.mq-bob { position: absolute; inset: 0; z-index: 1; pointer-events: none; animation: mq-bob 3.4s ease-in-out infinite alternate; }
+.mq-griffon {
+  position: absolute; left: 0; top: 50%; margin: 0; white-space: pre; user-select: none;
+  font: 700 max(3px, calc(100cqw / 118)) / 1 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; letter-spacing: 0;
+  background: linear-gradient(105deg, #b98aff 0%, #6f6bff 45%, #19d3da 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 7px rgba(125, 42, 232, 0.55));
+  transform: translate(100cqw, -50%); animation: mq-fly 20s linear infinite; animation-delay: -6s;
+}
+@keyframes mq-fly { from { transform: translate(100cqw, -50%); } to { transform: translate(-100%, -50%); } }
+@keyframes mq-bob { from { transform: translateY(-7px); } to { transform: translateY(7px); } }
+@media (prefers-reduced-motion: reduce) {
+  .mq-track, .mq-bob { animation: none; }
+  .mq-griffon { animation: none; left: 50%; transform: translate(-50%, -50%); }
+}
+[data-theme="light"] .mq-griffon {
+  background: linear-gradient(105deg, #6a2fd0 0%, #3b3fd6 50%, #0a8f98 100%);
+  -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 5px rgba(90, 40, 200, 0.28));
+  font-weight: 800;
+}
