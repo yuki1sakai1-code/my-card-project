@@ -10,7 +10,7 @@
   "ja": {
    "name": "ドラゴン・ブレイカー",
    "tag": "竜牙の戦斧と角笛で、ドラゴンの一撃を押し通す攻撃デッキ",
-   "how": "ドラゴンを中心に、バトル数アイテムで数値を伸ばして相手のブロックを突き破るデッキです。レッドドラゴン・黒鱗の邪竜・雷火の三頭龍などの火力が高いモンスターは、得意が「嵐」のものが多いので、フィールドカード「荒波の断崖」で一気にコストを下げられます。",
+   "how": "ドラゴンを中心に、バトル数アイテムで数値を伸ばして相手のブロックを突き破るデッキです。レッドドラゴン・黒鱗の邪竜・蒼水の龍・ヒュドラ・キマイラは、得意が「嵐」のものが多いので、フィールドカード「荒波の断崖」で一気にコストを下げられます。",
    "pros": [
     "竜牙の戦斧は、種族がドラゴンならバトル数 +3。戦いの角笛と合わせて大きな数値を作れる",
     "得意「嵐」のモンスターが多く、荒波の断崖で複数枚のコストが下がる",
@@ -24,7 +24,7 @@
   "en": {
    "name": "Dragon Breaker",
    "tag": "An attack deck that pushes dragon strikes through with the Dragon Fang Axe and Horn of Battle",
-   "how": "Dragons plus battle-boosting items to smash through blocks. Red Dragon, Black Scale Dragon and Flame Thunder Dragon all favor Storm weather, so the Stormy Cliff field card discounts several of them at once.",
+   "how": "Dragons plus battle-boosting items to smash through blocks. Red Dragon, Black Scale Dragon, Azure Water Dragon, Hydra and Chimera all favor Storm weather, so the Stormy Cliff field card discounts several of them at once.",
    "pros": [
     "Dragon Fang Axe gives Dragons +3 Battle; stack it with the Horn of Battle for huge numbers",
     "Many Storm-favored monsters get cheaper under Stormy Cliff",
@@ -41,7 +41,7 @@
     2
    ],
    [
-    "m33",
+    "m06",
     2
    ],
    [
@@ -57,23 +57,23 @@
     2
    ],
    [
-    "m20",
+    "m07",
     2
    ],
    [
-    "m28",
+    "m01",
     1
    ],
    [
-    "m34",
+    "m10",
     2
    ],
    [
-    "m22",
+    "m09",
     2
    ],
    [
-    "m24",
+    "m45",
     1
    ],
    [
@@ -196,7 +196,7 @@
     2
    ],
    [
-    "m28",
+    "m08",
     1
    ],
    [
@@ -278,7 +278,7 @@
   "level": 3,
   "key": [
    "m03",
-   "m24",
+   "m38",
    "i13"
   ],
   "ja": {
@@ -315,8 +315,12 @@
     2
    ],
    [
-    "m24",
+    "m16",
     2
+   ],
+   [
+    "m19",
+    1
    ],
    [
     "m38",
@@ -327,8 +331,8 @@
     2
    ],
    [
-    "m31",
-    1
+    "m01",
+    2
    ],
    [
     "m37",
@@ -337,14 +341,6 @@
    [
     "m45",
     2
-   ],
-   [
-    "m01",
-    1
-   ],
-   [
-    "m16",
-    1
    ],
    [
     "m11",
@@ -462,11 +458,11 @@
     2
    ],
    [
-    "m23",
+    "m09",
     2
    ],
    [
-    "m34",
+    "m38",
     2
    ],
    [
@@ -474,15 +470,15 @@
     2
    ],
    [
-    "m21",
-    1
+    "m01",
+    2
    ],
    [
     "m13",
     2
    ],
    [
-    "m27",
+    "m46",
     2
    ],
    [
@@ -494,11 +490,7 @@
     2
    ],
    [
-    "m01",
-    1
-   ],
-   [
-    "m35",
+    "m48",
     2
    ],
    [

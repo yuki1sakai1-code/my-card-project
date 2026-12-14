@@ -437,7 +437,8 @@
    "race": "Dragon",
    "terrain": "Sky / Clear",
    "ability": "[Flight] Opponent Block -1 during battle (Super Rare)"
-  }
+  },
+  "cpuOnly": true
  },
  {
   "id": "m21",
@@ -459,7 +460,8 @@
    "race": "Sea Beast",
    "terrain": "Seabed / Storm",
    "ability": "[Maelstrom] On victory, return 1 enemy field monster to hand"
-  }
+  },
+  "cpuOnly": true
  },
  {
   "id": "m22",
@@ -481,7 +483,8 @@
    "race": "Dragon",
    "terrain": "Forest / Clear",
    "ability": "[Heal] On victory, restore 2 HP"
-  }
+  },
+  "cpuOnly": true
  },
  {
   "id": "m23",
@@ -503,7 +506,8 @@
    "race": "Insect",
    "terrain": "Wasteland / Cloudy",
    "ability": "[Venom] On victory, discard 1 random card from opponent hand"
-  }
+  },
+  "cpuOnly": true
  },
  {
   "id": "m24",
@@ -525,7 +529,8 @@
    "race": "Dragon",
    "terrain": "Castle / Cloudy",
    "ability": "[Tactics] On victory, draw 1 card"
-  }
+  },
+  "cpuOnly": true
  },
  {
   "id": "m25",
@@ -547,7 +552,8 @@
    "race": "Dragon",
    "terrain": "Crag / Cloudy",
    "ability": "[Heal] On victory, restore 2 HP"
-  }
+  },
+  "cpuOnly": true
  },
  {
   "id": "m26",
@@ -569,7 +575,8 @@
    "race": "Machine",
    "terrain": "Wasteland / Cloudy",
    "ability": "Reliable Metal automaton soldier"
-  }
+  },
+  "cpuOnly": true
  },
  {
   "id": "m27",
@@ -591,7 +598,8 @@
    "race": "Bird",
    "terrain": "Forest / Clear",
    "ability": "[Flight] Opponent Block -1 during battle"
-  }
+  },
+  "cpuOnly": true
  },
  {
   "id": "m28",
@@ -613,7 +621,8 @@
    "race": "Dragon",
    "terrain": "Cliff / Storm",
    "ability": "[Fortify] Block +2 when blocking"
-  }
+  },
+  "cpuOnly": true
  },
  {
   "id": "m29",
@@ -635,7 +644,8 @@
    "race": "Machine",
    "terrain": "Wasteland / Cloudy",
    "ability": "Heavy offensive Earth mech boasting 6 Battle"
-  }
+  },
+  "cpuOnly": true
  },
  {
   "id": "m30",
@@ -657,7 +667,8 @@
    "race": "Beast",
    "terrain": "Wasteland / Clear",
    "ability": "Sovereign beast of the wasteland with 5 Battle"
-  }
+  },
+  "cpuOnly": true
  },
  {
   "id": "m31",
@@ -679,7 +690,8 @@
    "race": "Human",
    "terrain": "Castle / Clear",
    "ability": "[Flight] Opponent Block -1 during battle"
-  }
+  },
+  "cpuOnly": true
  },
  {
   "id": "m32",
@@ -701,7 +713,8 @@
    "race": "Machine",
    "terrain": "Volcano / Storm",
    "ability": " devastating 6-Battle Fire artillery dragon"
-  }
+  },
+  "cpuOnly": true
  },
  {
   "id": "m33",
@@ -723,7 +736,8 @@
    "race": "Dragon",
    "terrain": "Wasteland / Storm",
    "ability": "[Breath] On victory, deal 2 bonus damage to opponent"
-  }
+  },
+  "cpuOnly": true
  },
  {
   "id": "m34",
@@ -745,7 +759,8 @@
    "race": "Dragon",
    "terrain": "Cliff / Storm",
    "ability": "[Venom] On victory, discard 1 random card from opponent hand"
-  }
+  },
+  "cpuOnly": true
  },
  {
   "id": "m35",
@@ -767,7 +782,8 @@
    "race": "Human",
    "terrain": "Forest / Clear",
    "ability": "[Heal] On victory, restore 2 HP"
-  }
+  },
+  "cpuOnly": true
  },
  {
   "id": "m36",
@@ -789,7 +805,8 @@
    "race": "Human",
    "terrain": "Forest / Cloudy",
    "ability": "Sturdy 1-cost Wood human defender"
-  }
+  },
+  "cpuOnly": true
  },
  {
   "id": "m37",

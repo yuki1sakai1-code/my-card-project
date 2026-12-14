@@ -775,7 +775,11 @@ function buildMangaSeries(lang, s) {
 }
 
 /* ------------------------------------------------------------- card catalog */
-const CARDLIST = JSON.parse(fs.readFileSync(path.join(CONTENT, 'cards.json'), 'utf8'));
+// cards.json keeps every card, but cards flagged "cpuOnly" are not in the player's deck yet (only the CPU uses them),
+// so they are hidden from the card list, the deck recipes and the published image folder.
+const CARDLIST_ALL = JSON.parse(fs.readFileSync(path.join(CONTENT, 'cards.json'), 'utf8'));
+const CARDLIST = CARDLIST_ALL.filter((c) => !c.cpuOnly);
+const HIDDEN_CARD_IMAGES = new Set(CARDLIST_ALL.filter((c) => c.cpuOnly).map((c) => c.img));
 const ATTR_INFO = {
   fire:    { ja: '火', en: 'Fire',    icon: '🔥', cls: 'attr-fire' },
   water:   { ja: '水', en: 'Water',   icon: '💧', cls: 'attr-water' },
@@ -1072,7 +1076,7 @@ function build404() {
 /* --------------------------------------------------------------------- run */
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
+copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'), (name) => HIDDEN_CARD_IMAGES.has(name)); // unreleased cards: no previews in the published site
 copyDir(path.join(ROOT, 'static'), OUT); // files served from the site root (e.g. Search Console verification)
 
 for (const lang of LANGS) {
