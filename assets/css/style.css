@@ -1281,8 +1281,8 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
 .set-note strong { color: var(--text-primary); }
 .tcg-set { margin: 2px 0 6px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; color: #7dd3fc; }
 .tcg-set span { font-weight: 600; letter-spacing: 0; color: var(--text-muted); }
-.tcg-set-2 { color: #fbe288; }
-[data-theme="light"] .tcg-set { color: #0369a1; } [data-theme="light"] .tcg-set-2 { color: #a16207; }
+.tcg-set-2 { color: #fbe288; } .tcg-set-3 { color: #f0abfc; }
+[data-theme="light"] .tcg-set { color: #0369a1; } [data-theme="light"] .tcg-set-2 { color: #a16207; } [data-theme="light"] .tcg-set-3 { color: #a21caf; }
 .gallery-note { margin-top: 22px; font-size: 0.8rem; color: var(--text-muted); }
 @media (max-width: 720px) { .card-fan { height: 330px; } .card-fan img { width: 124px; } }
 

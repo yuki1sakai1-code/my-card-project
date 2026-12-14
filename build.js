@@ -783,8 +783,8 @@ const CARDLIST_ALL = JSON.parse(fs.readFileSync(path.join(CONTENT, 'cards.json')
 const CARDLIST = CARDLIST_ALL.filter((c) => !c.hidden);
 const HIDDEN_CARD_IMAGES = new Set(CARDLIST_ALL.filter((c) => c.hidden).map((c) => c.img));
 const SET_LABEL = {
-  ja: { 1: '第1弾', 2: '第2弾', advanced: 'アドバンスルールで登場', newdeck: '相手の「新デッキ」で登場' },
-  en: { 1: 'Set 1', 2: 'Set 2', advanced: 'Appears in Advanced Rules', newdeck: "Appears in the opponent's New Deck" },
+  ja: { 1: '第1弾', 2: '第2弾', 3: '第3弾', advanced: 'アドバンスルールで登場', newdeck: '相手の「新デッキ」で登場' },
+  en: { 1: 'Set 1', 2: 'Set 2', 3: 'Set 3', advanced: 'Appears in Advanced Rules', newdeck: "Appears in the opponent's New Deck" },
 };
 const ATTR_INFO = {
   fire:    { ja: '火', en: 'Fire',    icon: '🔥', cls: 'attr-fire' },
@@ -835,14 +835,14 @@ function buildCards(lang) {
     ['item', L ? 'アイテム・呪文' : 'Items & Spells', cnt((c) => c.type === 'item')],
     ['field', L ? 'フィールド・資源' : 'Field & Energy', cnt((c) => c.type === 'field')],
   ];
-  const setTabs = [['all', L ? 'すべての弾' : 'All sets', n], [1, SET_LABEL[lang][1], cnt((c) => c.set === 1)], [2, SET_LABEL[lang][2], cnt((c) => c.set === 2)]];
+  const setTabs = [['all', L ? 'すべての弾' : 'All sets', n], [1, SET_LABEL[lang][1], cnt((c) => c.set === 1)], [2, SET_LABEL[lang][2], cnt((c) => c.set === 2)], [3, SET_LABEL[lang][3], cnt((c) => c.set === 3)]];
   const attrTabs = ['fire', 'water', 'wood', 'metal', 'earth', 'light', 'dark', 'phantom'];
   const main = `<section class="page-hero"><div class="container">${bc.nav}
   <span class="section-eyebrow eyebrow-game">Official Card Database</span><h1 class="page-title">${L ? 'カード一覧' : 'Card List'}</h1>
   <p class="page-lead">${L ? `『Dragon and Wizards: Arcana』に登場する全${n}枚のカードです。種類・弾・属性での絞り込みや、名前・種族・能力での検索ができます。` : `All ${n} cards in Dragon and Wizards: Arcana. Filter by type, set and attribute, or search by name, race and ability.`}</p>
   <p class="set-note">${L
-    ? `<strong>第1弾（${CARDLIST.filter((c) => c.set === 1).length}枚）</strong>：最初のカード。<strong>第2弾（${CARDLIST.filter((c) => c.set === 2).length}枚）</strong>：あとから加えた新カード（モンスター13・アイテム5・フィールド1の${CARDLIST.filter((c) => c.set === 2 && !c.first).length}枚）と、アドバンスルールで初めて登場する呪文${CARDLIST.filter((c) => c.first === 'advanced').length}枚、相手の「新デッキ」で初めて登場するモンスター${CARDLIST.filter((c) => c.first === 'newdeck').length}体です。`
-    : `<strong>Set 1 (${CARDLIST.filter((c) => c.set === 1).length} cards)</strong>: the original cards. <strong>Set 2 (${CARDLIST.filter((c) => c.set === 2).length} cards)</strong>: the newer cards (${CARDLIST.filter((c) => c.set === 2 && !c.first).length} cards: 13 monsters, 5 items and 1 field), plus ${CARDLIST.filter((c) => c.first === 'advanced').length} spells that first appear in Advanced Rules and ${CARDLIST.filter((c) => c.first === 'newdeck').length} monsters that first appear in the opponent's New Deck.`}</p></div></section>
+    ? `<strong>第1弾（${CARDLIST.filter((c) => c.set === 1).length}枚）</strong>：最初のカード。<strong>第2弾（${CARDLIST.filter((c) => c.set === 2).length}枚）</strong>：アドバンスルールで初めて登場する呪文${CARDLIST.filter((c) => c.first === 'advanced').length}枚と、相手の「新デッキ」で初めて登場するモンスター${CARDLIST.filter((c) => c.first === 'newdeck').length}体。<strong>第3弾（${CARDLIST.filter((c) => c.set === 3).length}枚）</strong>：2026年12月13日に絵を追加した新カード（モンスター13・アイテム5・フィールド1）です。`
+    : `<strong>Set 1 (${CARDLIST.filter((c) => c.set === 1).length} cards)</strong>: the original cards. <strong>Set 2 (${CARDLIST.filter((c) => c.set === 2).length} cards)</strong>: ${CARDLIST.filter((c) => c.first === 'advanced').length} spells that first appear in Advanced Rules and ${CARDLIST.filter((c) => c.first === 'newdeck').length} monsters that first appear in the opponent\'s New Deck. <strong>Set 3 (${CARDLIST.filter((c) => c.set === 3).length} cards)</strong>: the new cards with art added on December 13, 2026 (13 monsters, 5 items and 1 field).`}</p></div></section>
 <section class="section"><div class="container">
   <div class="catalog-controls">
     <div class="catalog-top-row">
