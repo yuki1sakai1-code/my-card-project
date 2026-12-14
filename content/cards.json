@@ -635,8 +635,8 @@
   "attr": "metal",
   "rarity": "",
   "cost": 3,
-  "atk": 4,
-  "def": 3,
+  "atk": 5,
+  "def": 2,
   "ja": {
    "name": "白銀の嵐竜",
    "race": "ドラゴン",
@@ -707,8 +707,8 @@
   "attr": "phantom",
   "rarity": "",
   "cost": 2,
-  "atk": 4,
-  "def": 3,
+  "atk": 3,
+  "def": 4,
   "ja": {
    "name": "蒼剣の魔導騎士",
    "race": "人間",
