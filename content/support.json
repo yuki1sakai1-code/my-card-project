@@ -1,6 +1,6 @@
 {
   "_note": "ofuse / kofi に支援ページのURLを入れて node build.js を実行すると、ボタンが有効になります。空のあいだは「準備中」と表示されます。supporters には掲載を希望された方だけを { \"name\": \"ニックネーム\" } の形で追加してください。",
   "ofuse": "",
-  "kofi": "",
+  "kofi": "https://ko-fi.com/yuki423331",
   "supporters": []
 }
