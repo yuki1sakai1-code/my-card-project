@@ -599,10 +599,16 @@ function collabBox(lang) {
 const SUPPORT = JSON.parse(fs.readFileSync(path.join(CONTENT, 'support.json'), 'utf8'));
 function supportBox(lang, compact = false) {
   const L = lang === 'ja';
-  const btn = (key, cls, label, soon) => SUPPORT[key]
-    ? `<a class="btn ${cls}" href="${esc(SUPPORT[key])}" target="_blank" rel="noopener noreferrer">${label}</a>`
-    : `<span class="btn ${cls} is-disabled" aria-disabled="true">${label}<small>${soon}</small></span>`;
-  const soon = L ? '準備中' : 'Coming soon';
+  // Show only the services that have a URL in content/support.json. Japanese pages list OFUSE first, English pages Ko-fi first.
+  const services = [
+    ['ofuse', L ? 'OFUSEで応援する（国内・100円〜）' : 'Support on OFUSE (Japan)'],
+    ['kofi', L ? 'Ko-fiで応援する（海外向け）' : 'Support on Ko-fi (Global)'],
+  ];
+  if (!L) services.reverse();
+  const live = services.filter(([k]) => SUPPORT[k]);
+  const buttons = live.length
+    ? live.map(([k, label], i) => `<a class="btn ${i === 0 ? 'btn-primary' : 'btn-secondary'}" href="${esc(SUPPORT[k])}" target="_blank" rel="noopener noreferrer">${label}</a>`).join('\n      ')
+    : `<span class="btn btn-primary is-disabled" aria-disabled="true">${L ? '応援ページを準備中です' : 'Support page coming soon'}</span>`;
   const goals = [
     ['🎨', L ? '新しいカードの制作' : 'New cards', L ? 'イラスト・効果・バランス調整にかかる時間と費用に。' : 'Art, effects and balancing for new cards.'],
     ['📱', L ? 'アプリ版の公開' : 'Mobile & PC apps', L ? 'Google Play などへの登録費用や、動作確認用の端末に。' : 'Store registration fees and test devices for the app release.'],
@@ -621,8 +627,7 @@ function supportBox(lang, compact = false) {
       : 'Yu-ki Studio is a one-person studio building Dragon and Wizards: Arcana. The game is free to play. If you enjoy it, your support helps me keep making it.'}</p>
     <div class="support-goals">${goals.map(([i, t, d]) => `<div class="support-goal"><span aria-hidden="true">${i}</span><div><strong>${t}</strong><p>${d}</p></div></div>`).join('')}</div>
     <div class="support-buttons">
-      ${btn('ofuse', 'btn-primary', L ? 'OFUSEで応援する（国内・100円〜）' : 'Support on OFUSE (Japan)', soon)}
-      ${btn('kofi', 'btn-secondary', L ? 'Ko-fiで応援する（海外向け）' : 'Support on Ko-fi (Global)', soon)}
+      ${buttons}
     </div>
     <p class="support-note">${L
       ? '※ご支援は任意のクリエイター応援（チップ）です。特定の機能やカードの実装をお約束するものではありません。お支払いは各サービス上で行われ、当サイトがカード番号や個人情報を取得・保存することはありません。'
