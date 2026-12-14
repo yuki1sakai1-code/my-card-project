@@ -865,7 +865,7 @@
    "terrain": "Seabed / Cloudy",
    "ability": "[Venom] On victory, discard 1 random card from opponent hand"
   },
-  "set": 1
+  "set": 2
  },
  {
   "id": "m38",
@@ -888,7 +888,7 @@
    "terrain": "Cliff / Cloudy",
    "ability": "[Tactics] On victory, draw 1 card"
   },
-  "set": 1
+  "set": 2
  },
  {
   "id": "m39",
@@ -911,7 +911,7 @@
    "terrain": "Grassland / Cloudy",
    "ability": "An all-out attacker: Battle 5, thin defense"
   },
-  "set": 1
+  "set": 2
  },
  {
   "id": "m40",
@@ -934,7 +934,7 @@
    "terrain": "Grassland / Clear",
    "ability": "A cost-1 wall with the highest Block (4) at that cost"
   },
-  "set": 1
+  "set": 2
  },
  {
   "id": "m41",
@@ -957,7 +957,7 @@
    "terrain": "Sky / Clear",
    "ability": "[Heal] On victory, restore 2 HP"
   },
-  "set": 1
+  "set": 2
  },
  {
   "id": "m42",
@@ -980,7 +980,7 @@
    "terrain": "Wasteland / Cloudy",
    "ability": "[Fortify] Block +2 when blocking (effective Block 5)"
   },
-  "set": 1
+  "set": 2
  },
  {
   "id": "m43",
@@ -1003,7 +1003,7 @@
    "terrain": "Seabed / Storm",
    "ability": "[Heal] On victory, restore 2 HP"
   },
-  "set": 1
+  "set": 2
  },
  {
   "id": "m44",
@@ -1026,7 +1026,7 @@
    "terrain": "Cliff / Cloudy",
    "ability": "[Fortify] Block +2 when blocking (effective Block 6)"
   },
-  "set": 1
+  "set": 2
  },
  {
   "id": "m45",
@@ -1049,7 +1049,7 @@
    "terrain": "Cliff / Clear",
    "ability": "[Flight] Opponent Block -1 during battle"
   },
-  "set": 1
+  "set": 2
  },
  {
   "id": "m46",
@@ -1072,7 +1072,7 @@
    "terrain": "Grassland / Clear",
    "ability": "A balanced cost-1 Human, so the Rune Sword bonus applies"
   },
-  "set": 1
+  "set": 2
  },
  {
   "id": "m47",
@@ -1095,7 +1095,7 @@
    "terrain": "Wasteland / Cloudy",
    "ability": "Block 5 with no drawback — a plain, reliable wall"
   },
-  "set": 1
+  "set": 2
  },
  {
   "id": "m48",
@@ -1118,7 +1118,7 @@
    "terrain": "Market / Clear",
    "ability": "[Tactics] On victory, draw 1 card"
   },
-  "set": 1
+  "set": 2
  },
  {
   "id": "m49",
@@ -1141,7 +1141,7 @@
    "terrain": "Volcano / Storm",
    "ability": "[Venom] On victory, discard 1 random card from opponent hand"
   },
-  "set": 1
+  "set": 2
  },
  {
   "id": "i01",
@@ -1375,7 +1375,7 @@
    "sub": "Search Item",
    "ability": "Add 1 Item card from your deck to your hand (draw 1 card if there is none)."
   },
-  "set": 1
+  "set": 2
  },
  {
   "id": "i14",
@@ -1393,7 +1393,7 @@
    "sub": "Draw Item",
    "ability": "Draw until you hold 5 cards (up to 3 cards)."
   },
-  "set": 1
+  "set": 2
  },
  {
   "id": "i15",
@@ -1411,7 +1411,7 @@
    "sub": "Recovery Item",
    "ability": "Return 1 Item card from your graveyard to your hand (Spells included)."
   },
-  "set": 1
+  "set": 2
  },
  {
   "id": "i16",
@@ -1429,7 +1429,7 @@
    "sub": "Weather Item",
    "ability": "Change the weather to Clear and restore 2 HP."
   },
-  "set": 1
+  "set": 2
  },
  {
   "id": "i17",
@@ -1447,7 +1447,7 @@
    "sub": "Weather Item",
    "ability": "Change the weather to Cloudy and draw 1 card."
   },
-  "set": 1
+  "set": 2
  },
  {
   "id": "s01",
@@ -1594,7 +1594,7 @@
    "sub": "Market / Clear",
    "ability": "Activation Bonus: Add 1 Monster from your deck to your hand. Changes the arena to a market and discounts Clear-weather monsters by 1."
   },
-  "set": 1
+  "set": 2
  },
  {
   "id": "e01",
