@@ -1277,6 +1277,12 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
 .card-grid figure img { width: 100%; border-radius: 8px; border: 1px solid var(--border-highlight); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); transition: transform .25s; user-select: none; -webkit-user-drag: none; }
 .card-grid figure:hover img { transform: translateY(-4px); }
 .card-grid figcaption { margin-top: 8px; font-size: 0.8rem; color: var(--text-secondary); text-align: center; }
+.set-note { margin-top: 10px; max-width: 760px; font-size: 0.9rem; color: var(--text-secondary); }
+.set-note strong { color: var(--text-primary); }
+.tcg-set { margin: 2px 0 6px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; color: #7dd3fc; }
+.tcg-set span { font-weight: 600; letter-spacing: 0; color: var(--text-muted); }
+.tcg-set-2 { color: #fbe288; }
+[data-theme="light"] .tcg-set { color: #0369a1; } [data-theme="light"] .tcg-set-2 { color: #a16207; }
 .gallery-note { margin-top: 22px; font-size: 0.8rem; color: var(--text-muted); }
 @media (max-width: 720px) { .card-fan { height: 330px; } .card-fan img { width: 124px; } }
 

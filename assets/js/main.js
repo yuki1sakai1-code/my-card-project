@@ -55,7 +55,8 @@
   var sortSel = document.getElementById('cardSortSelect');
   var typeBtns = document.querySelectorAll('[data-type-filter]');
   var attrBtns = document.querySelectorAll('[data-attr-filter]');
-  var state = { type: 'all', attr: 'all', q: '', sort: 'featured' };
+  var setBtns = document.querySelectorAll('[data-set-filter]');
+  var state = { type: 'all', set: 'all', attr: 'all', q: '', sort: 'featured' };
   var W = { UR: 3, SR: 2, R: 1, '': 0 };
   var num = function (el, k, d) { var v = el.getAttribute('data-' + k); return v === '' || v == null ? d : Number(v); };
   var cmp = {
@@ -77,6 +78,7 @@
     cards.slice().sort(cmp[state.sort]).forEach(function (c) { grid.appendChild(c); });
     cards.forEach(function (c) {
       var ok = (state.type === 'all' || c.getAttribute('data-type') === state.type) &&
+        (state.set === 'all' || c.getAttribute('data-set') === state.set) &&
         (state.attr === 'all' || c.getAttribute('data-attr') === state.attr) &&
         (!q || c.getAttribute('data-search').indexOf(q) >= 0);
       c.hidden = !ok;
@@ -86,6 +88,7 @@
     if (empty) empty.style.display = shown === 0 ? 'block' : 'none';
   }
   typeBtns.forEach(function (b) { b.addEventListener('click', function () { state.type = b.getAttribute('data-type-filter'); mark(typeBtns, 'data-type-filter', state.type); render(); }); });
+  setBtns.forEach(function (b) { b.addEventListener('click', function () { state.set = b.getAttribute('data-set-filter'); mark(setBtns, 'data-set-filter', state.set); render(); }); });
   attrBtns.forEach(function (b) { b.addEventListener('click', function () { state.attr = b.getAttribute('data-attr-filter'); mark(attrBtns, 'data-attr-filter', state.attr); render(); }); });
   if (input) input.addEventListener('input', function () { state.q = input.value; render(); });
   if (sortSel) sortSel.addEventListener('change', function () { state.sort = sortSel.value; render(); });

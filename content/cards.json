@@ -19,7 +19,8 @@
    "race": "Human",
    "terrain": "Wasteland / Clear",
    "ability": "[Flight] Opponent Block -1 during battle (Ultra Rare Foil)"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m02",
@@ -41,7 +42,8 @@
    "race": "Dragon",
    "terrain": "Volcano / Storm",
    "ability": "[Breath] On victory, deal 2 bonus damage to opponent"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m03",
@@ -63,7 +65,8 @@
    "race": "Human",
    "terrain": "Castle / Cloudy",
    "ability": "[Tactics] On victory, draw 1 card"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m04",
@@ -85,7 +88,8 @@
    "race": "Mythic Beast",
    "terrain": "Cliff / Clear",
    "ability": "[Flight] Opponent Block -1 during battle"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m05",
@@ -107,7 +111,8 @@
    "race": "Spirit",
    "terrain": "Crag / Cloudy",
    "ability": "[Reckless] Lose 1 HP when blocking with this card"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m06",
@@ -129,7 +134,8 @@
    "race": "Dragon",
    "terrain": "Swamp / Storm",
    "ability": "[Venom] On victory, discard 1 random card from opponent hand"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m07",
@@ -151,7 +157,8 @@
    "race": "Mythic Beast",
    "terrain": "Wasteland / Storm",
    "ability": "High-impact Earth attacker"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m08",
@@ -173,7 +180,8 @@
    "race": "Mythic Beast",
    "terrain": "Forest / Clear",
    "ability": "[Heal] On victory, restore 2 HP"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m09",
@@ -195,7 +203,8 @@
    "race": "Undead",
    "terrain": "Castle / Cloudy",
    "ability": "Agile 1-cost Dark vanguard"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m10",
@@ -217,7 +226,8 @@
    "race": "Dwarf",
    "terrain": "Volcano / Cloudy",
    "ability": "Sturdy Fire defender with high Block"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m11",
@@ -239,7 +249,8 @@
    "race": "Beast",
    "terrain": "Ruins / Clear",
    "ability": "Low-cost Dark blocker ideal against Phantom foes"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m12",
@@ -261,7 +272,8 @@
    "race": "Human",
    "terrain": "Castle / Clear",
    "ability": "[Heal] On victory, restore 2 HP"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m13",
@@ -283,7 +295,8 @@
    "race": "Human",
    "terrain": "Forest / Clear",
    "ability": "[Flight] Opponent Block -1 during battle"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m14",
@@ -305,7 +318,8 @@
    "race": "Human",
    "terrain": "Wasteland / Cloudy",
    "ability": "High-attack gunner with strong Human weapon synergy"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m15",
@@ -327,7 +341,8 @@
    "race": "Human",
    "terrain": "Castle / Clear",
    "ability": "[Fortify] Block +2 when blocking (effective Block 7)"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m16",
@@ -349,7 +364,8 @@
    "race": "Human",
    "terrain": "Wasteland / Clear",
    "ability": "Balanced Light warrior with Human weapon synergy"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m17",
@@ -371,7 +387,8 @@
    "race": "Slime",
    "terrain": "Swamp / Cloudy",
    "ability": "[Venom] On victory, discard 1 random card from opponent hand"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m18",
@@ -393,7 +410,8 @@
    "race": "Beastman",
    "terrain": "Wasteland / Clear",
    "ability": "Fierce Fire striker discounted on Wasteland/Clear fields"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m19",
@@ -415,7 +433,8 @@
    "race": "Angel",
    "terrain": "Cliff / Clear",
    "ability": "[Heal] On victory, restore 2 HP"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m20",
@@ -438,7 +457,8 @@
    "terrain": "Sky / Clear",
    "ability": "[Flight] Opponent Block -1 during battle (Super Rare)"
   },
-  "cpuOnly": true
+  "set": 2,
+  "first": "newdeck"
  },
  {
   "id": "m21",
@@ -461,7 +481,8 @@
    "terrain": "Seabed / Storm",
    "ability": "[Maelstrom] On victory, return 1 enemy field monster to hand"
   },
-  "cpuOnly": true
+  "set": 2,
+  "first": "newdeck"
  },
  {
   "id": "m22",
@@ -484,7 +505,8 @@
    "terrain": "Forest / Clear",
    "ability": "[Heal] On victory, restore 2 HP"
   },
-  "cpuOnly": true
+  "set": 2,
+  "first": "newdeck"
  },
  {
   "id": "m23",
@@ -507,7 +529,8 @@
    "terrain": "Wasteland / Cloudy",
    "ability": "[Venom] On victory, discard 1 random card from opponent hand"
   },
-  "cpuOnly": true
+  "set": 2,
+  "first": "newdeck"
  },
  {
   "id": "m24",
@@ -530,7 +553,8 @@
    "terrain": "Castle / Cloudy",
    "ability": "[Tactics] On victory, draw 1 card"
   },
-  "cpuOnly": true
+  "set": 2,
+  "first": "newdeck"
  },
  {
   "id": "m25",
@@ -553,7 +577,8 @@
    "terrain": "Crag / Cloudy",
    "ability": "[Heal] On victory, restore 2 HP"
   },
-  "cpuOnly": true
+  "set": 2,
+  "first": "newdeck"
  },
  {
   "id": "m26",
@@ -576,7 +601,8 @@
    "terrain": "Wasteland / Cloudy",
    "ability": "Reliable Metal automaton soldier"
   },
-  "cpuOnly": true
+  "set": 2,
+  "first": "newdeck"
  },
  {
   "id": "m27",
@@ -599,7 +625,8 @@
    "terrain": "Forest / Clear",
    "ability": "[Flight] Opponent Block -1 during battle"
   },
-  "cpuOnly": true
+  "set": 2,
+  "first": "newdeck"
  },
  {
   "id": "m28",
@@ -622,7 +649,8 @@
    "terrain": "Cliff / Storm",
    "ability": "[Fortify] Block +2 when blocking"
   },
-  "cpuOnly": true
+  "set": 2,
+  "first": "newdeck"
  },
  {
   "id": "m29",
@@ -645,7 +673,8 @@
    "terrain": "Wasteland / Cloudy",
    "ability": "Heavy offensive Earth mech boasting 6 Battle"
   },
-  "cpuOnly": true
+  "set": 2,
+  "first": "newdeck"
  },
  {
   "id": "m30",
@@ -668,7 +697,8 @@
    "terrain": "Wasteland / Clear",
    "ability": "Sovereign beast of the wasteland with 5 Battle"
   },
-  "cpuOnly": true
+  "set": 2,
+  "first": "newdeck"
  },
  {
   "id": "m31",
@@ -691,7 +721,8 @@
    "terrain": "Castle / Clear",
    "ability": "[Flight] Opponent Block -1 during battle"
   },
-  "cpuOnly": true
+  "set": 2,
+  "first": "newdeck"
  },
  {
   "id": "m32",
@@ -714,7 +745,8 @@
    "terrain": "Volcano / Storm",
    "ability": " devastating 6-Battle Fire artillery dragon"
   },
-  "cpuOnly": true
+  "set": 2,
+  "first": "newdeck"
  },
  {
   "id": "m33",
@@ -737,7 +769,8 @@
    "terrain": "Wasteland / Storm",
    "ability": "[Breath] On victory, deal 2 bonus damage to opponent"
   },
-  "cpuOnly": true
+  "set": 2,
+  "first": "newdeck"
  },
  {
   "id": "m34",
@@ -760,7 +793,8 @@
    "terrain": "Cliff / Storm",
    "ability": "[Venom] On victory, discard 1 random card from opponent hand"
   },
-  "cpuOnly": true
+  "set": 2,
+  "first": "newdeck"
  },
  {
   "id": "m35",
@@ -783,7 +817,8 @@
    "terrain": "Forest / Clear",
    "ability": "[Heal] On victory, restore 2 HP"
   },
-  "cpuOnly": true
+  "set": 2,
+  "first": "newdeck"
  },
  {
   "id": "m36",
@@ -806,7 +841,8 @@
    "terrain": "Forest / Cloudy",
    "ability": "Sturdy 1-cost Wood human defender"
   },
-  "cpuOnly": true
+  "set": 2,
+  "first": "newdeck"
  },
  {
   "id": "m37",
@@ -828,7 +864,8 @@
    "race": "Sea Beast",
    "terrain": "Seabed / Cloudy",
    "ability": "[Venom] On victory, discard 1 random card from opponent hand"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m38",
@@ -850,7 +887,8 @@
    "race": "Human",
    "terrain": "Cliff / Cloudy",
    "ability": "[Tactics] On victory, draw 1 card"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m39",
@@ -872,7 +910,8 @@
    "race": "Beastfolk",
    "terrain": "Grassland / Cloudy",
    "ability": "An all-out attacker: Battle 5, thin defense"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m40",
@@ -894,7 +933,8 @@
    "race": "Beast",
    "terrain": "Grassland / Clear",
    "ability": "A cost-1 wall with the highest Block (4) at that cost"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m41",
@@ -916,7 +956,8 @@
    "race": "Angel",
    "terrain": "Sky / Clear",
    "ability": "[Heal] On victory, restore 2 HP"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m42",
@@ -938,7 +979,8 @@
    "race": "Demon",
    "terrain": "Wasteland / Cloudy",
    "ability": "[Fortify] Block +2 when blocking (effective Block 5)"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m43",
@@ -960,7 +1002,8 @@
    "race": "Dragon",
    "terrain": "Seabed / Storm",
    "ability": "[Heal] On victory, restore 2 HP"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m44",
@@ -982,7 +1025,8 @@
    "race": "Dragon",
    "terrain": "Cliff / Cloudy",
    "ability": "[Fortify] Block +2 when blocking (effective Block 6)"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m45",
@@ -1004,7 +1048,8 @@
    "race": "Mythical Beast",
    "terrain": "Cliff / Clear",
    "ability": "[Flight] Opponent Block -1 during battle"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m46",
@@ -1026,7 +1071,8 @@
    "race": "Human",
    "terrain": "Grassland / Clear",
    "ability": "A balanced cost-1 Human, so the Rune Sword bonus applies"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m47",
@@ -1048,7 +1094,8 @@
    "race": "Human",
    "terrain": "Wasteland / Cloudy",
    "ability": "Block 5 with no drawback — a plain, reliable wall"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m48",
@@ -1070,7 +1117,8 @@
    "race": "Human",
    "terrain": "Market / Clear",
    "ability": "[Tactics] On victory, draw 1 card"
-  }
+  },
+  "set": 1
  },
  {
   "id": "m49",
@@ -1092,7 +1140,8 @@
    "race": "Dragon",
    "terrain": "Volcano / Storm",
    "ability": "[Venom] On victory, discard 1 random card from opponent hand"
-  }
+  },
+  "set": 1
  },
  {
   "id": "i01",
@@ -1109,7 +1158,8 @@
    "name": "Ancient Rune Greatsword",
    "sub": "Weapon Item",
    "ability": "Your monster gains +1 Battle (+2 total if its race is Human)."
-  }
+  },
+  "set": 1
  },
  {
   "id": "i02",
@@ -1126,7 +1176,8 @@
    "name": "Dragon Fang Battleaxe",
    "sub": "Weapon Item",
    "ability": "Your monster gains +1 Battle (+3 total if its race is Dragon)."
-  }
+  },
+  "set": 1
  },
  {
   "id": "i03",
@@ -1143,7 +1194,8 @@
    "name": "Horn of Battle",
    "sub": "Buff Item",
    "ability": "Your monster gains +2 Battle regardless of race."
-  }
+  },
+  "set": 1
  },
  {
   "id": "i04",
@@ -1160,7 +1212,8 @@
    "name": "Thunderbolt",
    "sub": "Direct Damage (SR)",
    "ability": "Deal 3 direct damage to the opponent (Super Rare Rainbow Foil)."
-  }
+  },
+  "set": 1
  },
  {
   "id": "i05",
@@ -1177,7 +1230,8 @@
    "name": "Healing Herb",
    "sub": "Recovery Item",
    "ability": "Restore 3 HP to yourself."
-  }
+  },
+  "set": 1
  },
  {
   "id": "i06",
@@ -1194,7 +1248,8 @@
    "name": "Starlight Grimoire",
    "sub": "Weather Item",
    "ability": "Improve the current battlefield weather by one stage."
-  }
+  },
+  "set": 1
  },
  {
   "id": "i07",
@@ -1211,7 +1266,8 @@
    "name": "Landmine",
    "sub": "Trap Item",
    "ability": "Normal: Next enemy Battle -2. Advanced: Set face-down to destroy an attacking monster."
-  }
+  },
+  "set": 1
  },
  {
   "id": "i08",
@@ -1228,7 +1284,8 @@
    "name": "Unerring Arrow",
    "sub": "Tactical Item",
    "ability": "Your next battle cannot be blocked by the opponent (one-time)."
-  }
+  },
+  "set": 1
  },
  {
   "id": "i09",
@@ -1245,7 +1302,8 @@
    "name": "Fountain of Mana",
    "sub": "Mana Item",
    "ability": "Reduces energy cost to 0 for this turn (Battle in Normal / Summon in Advanced)."
-  }
+  },
+  "set": 1
  },
  {
   "id": "i10",
@@ -1262,7 +1320,8 @@
    "name": "Lion Crest Kite Shield",
    "sub": "Defense Item",
    "ability": "Grant +2 Block when blocking an enemy attack."
-  }
+  },
+  "set": 1
  },
  {
   "id": "i11",
@@ -1279,7 +1338,8 @@
    "name": "Mage Azure Crystal Staff",
    "sub": "Seal Item",
    "ability": "Nullifies target monster ability, removes Block buffs, and reduces Block by 1."
-  }
+  },
+  "set": 1
  },
  {
   "id": "i12",
@@ -1296,7 +1356,8 @@
    "name": "Crimson Elixir Potion",
    "sub": "Recovery Item",
    "ability": "Return 1 Energy card and 1 Monster card from your graveyard to your hand."
-  }
+  },
+  "set": 1
  },
  {
   "id": "i13",
@@ -1313,7 +1374,8 @@
    "name": "Market Stall Deal",
    "sub": "Search Item",
    "ability": "Add 1 Item card from your deck to your hand (draw 1 card if there is none)."
-  }
+  },
+  "set": 1
  },
  {
   "id": "i14",
@@ -1330,7 +1392,8 @@
    "name": "Wishing Lamp",
    "sub": "Draw Item",
    "ability": "Draw until you hold 5 cards (up to 3 cards)."
-  }
+  },
+  "set": 1
  },
  {
   "id": "i15",
@@ -1347,7 +1410,8 @@
    "name": "Emerald Tablet",
    "sub": "Recovery Item",
    "ability": "Return 1 Item card from your graveyard to your hand (Spells included)."
-  }
+  },
+  "set": 1
  },
  {
   "id": "i16",
@@ -1364,7 +1428,8 @@
    "name": "Emblem of the Sun",
    "sub": "Weather Item",
    "ability": "Change the weather to Clear and restore 2 HP."
-  }
+  },
+  "set": 1
  },
  {
   "id": "i17",
@@ -1381,7 +1446,8 @@
    "name": "Emblem of the Moon",
    "sub": "Weather Item",
    "ability": "Change the weather to Cloudy and draw 1 card."
-  }
+  },
+  "set": 1
  },
  {
   "id": "s01",
@@ -1398,7 +1464,9 @@
    "name": "Leaf of Illusion",
    "sub": "Spell (Advanced)",
    "ability": "Set face-down: Negate an enemy attack and return the attacking monster to their hand."
-  }
+  },
+  "set": 2,
+  "first": "advanced"
  },
  {
   "id": "s02",
@@ -1415,7 +1483,9 @@
    "name": "Blessing of Harvest",
    "sub": "Spell (Advanced)",
    "ability": "Set face-down: At turn start, if your HP is 5+ lower than opponent, heal 4 HP & draw 2."
-  }
+  },
+  "set": 2,
+  "first": "advanced"
  },
  {
   "id": "s03",
@@ -1432,7 +1502,9 @@
    "name": "Motion Sensor Bomb",
    "sub": "Trap Spell (Advanced)",
    "ability": "Set face-down: When opponent summons a monster from hand, destroy it and deal 2 damage."
-  }
+  },
+  "set": 2,
+  "first": "advanced"
  },
  {
   "id": "f01",
@@ -1449,7 +1521,8 @@
    "name": "Sunlit Meadow",
    "sub": "Grassland / Clear",
    "ability": "Activation Bonus: Restore 2 HP. Transforms 3D arena and discounts Clear-weather monsters by 1."
-  }
+  },
+  "set": 1
  },
  {
   "id": "f02",
@@ -1466,7 +1539,8 @@
    "name": "Raging Wave Cliff",
    "sub": "Cliff / Storm",
    "ability": "Activation Bonus: Deal 2 damage to opponent. Discounts Cliff & Storm monsters by 1."
-  }
+  },
+  "set": 1
  },
  {
   "id": "f03",
@@ -1483,7 +1557,8 @@
    "name": "Overcast Wasteland",
    "sub": "Wasteland / Cloudy",
    "ability": "Activation Bonus: Draw 1 card. Discounts Wasteland & Cloudy monsters by 1."
-  }
+  },
+  "set": 1
  },
  {
   "id": "f04",
@@ -1500,7 +1575,8 @@
    "name": "Sunken Ancient Temple",
    "sub": "Seabed / Ancient Temple",
    "ability": "Activation Bonus: Return 1 Energy card from your graveyard to your hand."
-  }
+  },
+  "set": 1
  },
  {
   "id": "f05",
@@ -1517,7 +1593,8 @@
    "name": "Bustling Market",
    "sub": "Market / Clear",
    "ability": "Activation Bonus: Add 1 Monster from your deck to your hand. Changes the arena to a market and discounts Clear-weather monsters by 1."
-  }
+  },
+  "set": 1
  },
  {
   "id": "e01",
@@ -1534,6 +1611,7 @@
    "name": "Energy Card",
    "sub": "Resource Card",
    "ability": "Core resource spent to pay Monster battle costs (Normal) or summon costs (Advanced)."
-  }
+  },
+  "set": 1
  }
 ]

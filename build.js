@@ -777,11 +777,15 @@ function buildMangaSeries(lang, s) {
 }
 
 /* ------------------------------------------------------------- card catalog */
-// cards.json keeps every card, but cards flagged "cpuOnly" are not in the player's deck yet (only the CPU uses them),
-// so they are hidden from the card list, the deck recipes and the published image folder.
+// cards.json keeps every card. A card with "hidden": true never appears in the game yet, so it is left out of the card list
+// and its preview image is not published. Every card carries "set": 1 (in the starting deck) or 2 (first appears after a mode switch).
 const CARDLIST_ALL = JSON.parse(fs.readFileSync(path.join(CONTENT, 'cards.json'), 'utf8'));
-const CARDLIST = CARDLIST_ALL.filter((c) => !c.cpuOnly);
-const HIDDEN_CARD_IMAGES = new Set(CARDLIST_ALL.filter((c) => c.cpuOnly).map((c) => c.img));
+const CARDLIST = CARDLIST_ALL.filter((c) => !c.hidden);
+const HIDDEN_CARD_IMAGES = new Set(CARDLIST_ALL.filter((c) => c.hidden).map((c) => c.img));
+const SET_LABEL = {
+  ja: { 1: '第1弾', 2: '第2弾', advanced: 'アドバンスルールで登場', newdeck: '相手の「新デッキ」で登場' },
+  en: { 1: 'Set 1', 2: 'Set 2', advanced: 'Appears in Advanced Rules', newdeck: "Appears in the opponent's New Deck" },
+};
 const ATTR_INFO = {
   fire:    { ja: '火', en: 'Fire',    icon: '🔥', cls: 'attr-fire' },
   water:   { ja: '水', en: 'Water',   icon: '💧', cls: 'attr-water' },
@@ -808,12 +812,13 @@ function cardTile(lang, c, idx) {
     ? `<div class="tcg-stats"><div class="stat-pill"><span>${L ? 'バトル' : 'ATK'}</span><strong>${c.atk}</strong></div><div class="stat-pill"><span>${L ? 'ブロック' : 'DEF'}</span><strong>${c.def}</strong></div></div>
       <div class="tcg-meta-line">${L ? '種族：' : 'Race: '}<strong>${esc(t.race)}</strong> ｜ ${L ? '得意：' : 'Favored: '}${esc(t.terrain)}</div>`
     : `<div class="tcg-meta-line"><strong>${esc(t.sub || '')}</strong></div>`;
-  return `<article class="tcg-card${rarityCls}" data-type="${c.type}" data-attr="${c.attr}" data-rarity="${c.rarity || ''}" data-order="${idx}" data-cost="${isMon ? c.cost : ''}" data-atk="${isMon ? c.atk : ''}" data-def="${isMon ? c.def : ''}" data-search="${esc(hay)}">
+  return `<article class="tcg-card${rarityCls}" data-type="${c.type}" data-set="${c.set}" data-attr="${c.attr}" data-rarity="${c.rarity || ''}" data-order="${idx}" data-cost="${isMon ? c.cost : ''}" data-atk="${isMon ? c.atk : ''}" data-def="${isMon ? c.def : ''}" data-search="${esc(hay)}">
   <div>
     <div class="tcg-card-top"><span class="attr-badge ${info.cls}">${info.icon} ${esc(L ? info.ja : info.en)}</span><span class="cost-orb">${costLabel}${c.rarity ? `<span class="rarity-tag">${c.rarity}</span>` : ''}</span></div>
     <div class="tcg-img-wrap"><img class="tcg-img" src="/assets/images/cards/${c.img}" alt="${esc(t.name)}" width="420" height="591" loading="lazy" draggable="false"></div>
     <h3 class="tcg-name">${esc(t.name)}</h3>
     <div class="tcg-subname">${esc(other)}</div>
+    <div class="tcg-set tcg-set-${c.set}">${SET_LABEL[lang][c.set]}${c.first ? ` <span>· ${SET_LABEL[lang][c.first]}</span>` : ''}</div>
     ${stats}
   </div>
   <div class="tcg-ability">${esc(t.ability)}</div>
@@ -830,10 +835,14 @@ function buildCards(lang) {
     ['item', L ? 'アイテム・呪文' : 'Items & Spells', cnt((c) => c.type === 'item')],
     ['field', L ? 'フィールド・資源' : 'Field & Energy', cnt((c) => c.type === 'field')],
   ];
+  const setTabs = [['all', L ? 'すべての弾' : 'All sets', n], [1, SET_LABEL[lang][1], cnt((c) => c.set === 1)], [2, SET_LABEL[lang][2], cnt((c) => c.set === 2)]];
   const attrTabs = ['fire', 'water', 'wood', 'metal', 'earth', 'light', 'dark', 'phantom'];
   const main = `<section class="page-hero"><div class="container">${bc.nav}
   <span class="section-eyebrow eyebrow-game">Official Card Database</span><h1 class="page-title">${L ? 'カード一覧' : 'Card List'}</h1>
-  <p class="page-lead">${L ? `『Dragon and Wizards: Arcana』に登場する全${n}枚のカードです。種類・属性での絞り込みや、名前・種族・能力での検索ができます。` : `All ${n} cards in Dragon and Wizards: Arcana. Filter by type and attribute, or search by name, race and ability.`}</p></div></section>
+  <p class="page-lead">${L ? `『Dragon and Wizards: Arcana』に登場する全${n}枚のカードです。種類・弾・属性での絞り込みや、名前・種族・能力での検索ができます。` : `All ${n} cards in Dragon and Wizards: Arcana. Filter by type, set and attribute, or search by name, race and ability.`}</p>
+  <p class="set-note">${L
+    ? `<strong>第1弾（${CARDLIST.filter((c) => c.set === 1).length}枚）</strong>：最初から山札にあるカード。<strong>第2弾（${CARDLIST.filter((c) => c.set === 2).length}枚）</strong>：ルールやデッキを切り替えると初めて登場するカードで、アドバンスルールの呪文3枚と、相手の「新デッキ」で使われるモンスター${CARDLIST.filter((c) => c.first === 'newdeck').length}体です（相手のモンスターは、いまは自分の山札には入りません）。`
+    : `<strong>Set 1 (${CARDLIST.filter((c) => c.set === 1).length} cards)</strong>: cards that are in the starting deck. <strong>Set 2 (${CARDLIST.filter((c) => c.set === 2).length} cards)</strong>: cards that first appear after switching the rules or the deck — 3 spells in Advanced Rules and ${CARDLIST.filter((c) => c.first === 'newdeck').length} monsters in the opponent's New Deck (the opponent's monsters are not in your own deck yet).`}</p></div></section>
 <section class="section"><div class="container">
   <div class="catalog-controls">
     <div class="catalog-top-row">
@@ -849,6 +858,10 @@ function buildCards(lang) {
           <option value="cost">${L ? 'コストが低い順' : 'Lowest cost'}</option>
         </select>
       </div>
+    </div>
+    <div class="catalog-top-row">
+      <div class="type-tabs" role="group" aria-label="${L ? '弾フィルター' : 'Set filter'}">${setTabs.map(([k, label, num], i) =>
+        `<button type="button" class="cat-tab${i === 0 ? ' active' : ''}" data-set-filter="${k}">${label} (${num})</button>`).join('')}</div>
     </div>
     <div class="catalog-top-row">
       <div class="attr-tabs" role="group" aria-label="${L ? '属性フィルター' : 'Attribute filter'}"><button type="button" class="cat-tab active" data-attr-filter="all">${L ? '全属性' : 'All attributes'}</button>${attrTabs.map((a) =>
