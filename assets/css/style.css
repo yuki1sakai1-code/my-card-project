@@ -1860,3 +1860,18 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
 .affinity-tip strong { color: var(--accent-brand); margin-right: 6px; }
 [data-theme="light"] .affinity-card, [data-theme="light"] .affinity-tip { background: #ffffff; }
 [data-theme="light"] .affinity-card { color: #b7791f; }
+
+/* ==========================================================================
+   Site-wide support / collaboration band
+   ========================================================================== */
+.cta-band { padding: 8px 0 48px; }
+.cta-band-inner {
+  display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  background: linear-gradient(105deg, rgba(125, 42, 232, 0.18), rgba(0, 196, 204, 0.14));
+  border: 1px solid rgba(125, 42, 232, 0.4); border-radius: var(--radius-lg); padding: 24px 28px;
+}
+.cta-band-inner > div:first-child { flex: 1 1 380px; }
+.cta-band-inner strong { display: block; font-size: 1.1rem; margin-bottom: 4px; }
+.cta-band-inner span { color: var(--text-secondary); font-size: 0.92rem; }
+.cta-band-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+[data-theme="light"] .cta-band-inner { background: linear-gradient(105deg, rgba(125, 42, 232, 0.08), rgba(0, 196, 204, 0.08)); }

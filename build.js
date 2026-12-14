@@ -193,6 +193,7 @@ const T = {
 T.ja.nav.cards = 'Cards'; T.en.nav.cards = 'Cards';
 T.ja.nav.decks = 'Decks'; T.en.nav.decks = 'Decks';
 T.ja.nav.support = 'Support'; T.en.nav.support = 'Support';
+T.ja.nav.collab = 'Collab'; T.en.nav.collab = 'Collab';
 if (!SHOW_MANGA) {
   Object.assign(T.ja, {
     siteTitle: 'Yu-ki Studio｜オリジナルカードゲーム・制作ブログ',
@@ -297,6 +298,7 @@ function page({ lang, route, title, desc, main, graph = [], type = 'website', im
   <main id="main">
 ${main}
   </main>
+  ${ctaBand(lang, current)}
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>© ${YEAR} Yu-ki Studio — <strong>${esc(cfg.author)}</strong><br><span class="footer-note">${t.footerNote}</span></div>
@@ -305,6 +307,7 @@ ${main}
         <a href="${href(lang, '/cards/')}">${t.nav.cards}</a>
         <a href="${href(lang, '/decks/')}">${t.nav.decks}</a>
         <a href="${href(lang, '/support/')}">${t.nav.support}</a>
+        <a href="${href(lang, '/collab/')}">${t.nav.collab}</a>
         ${SHOW_MANGA ? `<a href="${href(lang, '/manga/')}">${t.nav.manga}</a>` : ''}
         <a href="${href(lang, '/blog/')}">${t.nav.blog}</a>
         <a href="${href(lang, '/about/')}">${t.nav.about}</a>
@@ -531,7 +534,7 @@ function buildHome(lang) {
         '<strong>Yu-ki Studio（ユーキスタジオ）</strong>は、オリジナルカードゲームの開発と制作ブログを軸に、日本から海外まで楽しめる作品を届けるクリエイティブスタジオです。')
     : mg('<strong>Yu-ki Studio</strong> is an independent creative studio from Japan, creating an original card game, original manga and a development blog — in both English and Japanese.',
         '<strong>Yu-ki Studio</strong> is an independent creative studio from Japan, creating an original card game and a development blog — in both English and Japanese.')}</p>
-  <div class="hero-actions"><a class="btn btn-primary" href="${cfg.gameUrl}" target="_blank" rel="noopener">${g.play}</a><a class="btn btn-secondary" href="${href(lang, '/about/')}">${L ? '企業コラボ・お問い合わせ' : 'Collaborations & contact'}</a></div>
+  <div class="hero-actions"><a class="btn btn-primary" href="${cfg.gameUrl}" target="_blank" rel="noopener">${g.play}</a><a class="btn btn-secondary" href="${href(lang, '/collab/')}">${L ? '企業コラボ・お問い合わせ' : 'Collaborations & contact'}</a></div>
   </div>
   <div>${holo(lang, true)}<p class="fan-note">Dragon and Wizards: Arcana</p></div></div>
   <div class="pillars-grid${SHOW_MANGA ? '' : ' two-up'}">
@@ -582,7 +585,7 @@ function collabBox(lang) {
     <li><span>✦</span> ${L ? mg('PR漫画・コラボ読み切り・キャラクター世界観の制作', 'キャラクター・世界観を活かしたPR企画の制作') : mg('Promotional manga, collaboration one-shots and character worldbuilding', 'Promotional projects built on the game\'s characters and world')}</li>
     <li><span>✦</span> ${L ? '日英バイリンガルでの国内外向けプロモーション発信' : 'Bilingual promotion for audiences in Japan and abroad'}</li>
   </ul>
-  <a class="btn btn-primary" href="${cfg.contactUrl}" target="_blank" rel="noopener">${L ? 'お問い合わせ' : 'Contact'}</a></div>
+  <div class="hero-actions" style="margin-bottom:0"><a class="btn btn-primary" href="${cfg.contactUrl}" target="_blank" rel="noopener">${L ? 'お問い合わせ' : 'Contact'}</a><a class="btn btn-secondary" href="${href(lang, '/collab/')}">${L ? 'コラボの詳細を見る' : 'Collaboration details'}</a></div></div>
   <aside class="studio-spec" aria-label="${L ? 'スタジオ概要' : 'Studio overview'}"><dl>
     <div><dt>Studio</dt><dd>Yu-ki Studio${L ? '（ユーキスタジオ）' : ''}</dd></div>
     <div><dt>${L ? '代表' : 'Founder'}</dt><dd>${esc(cfg.author)}</dd></div>
@@ -644,12 +647,72 @@ function buildSupport(lang) {
 <section class="section"><div class="container">
   <h2 class="section-title" style="margin-bottom:18px">${L ? 'お金以外の応援' : 'Other ways to help'}</h2>
   <div class="support-goals three">${ways.map(([i, t, d]) => `<div class="support-goal"><span aria-hidden="true">${i}</span><div><strong>${t}</strong><p>${d}</p></div></div>`).join('')}</div>
-  <p style="margin-top:22px"><a class="pillar-link" href="${href(lang, '/about/')}">${L ? 'コラボ・お問い合わせはこちら →' : 'Collaboration & contact →'}</a></p>
+  <p style="margin-top:22px"><a class="pillar-link" href="${href(lang, '/collab/')}">${L ? '企業の皆さまはこちら（コラボ募集） →' : 'Collaboration & contact →'}</a></p>
 </div></section>`;
   page({
     lang, route: '/support/', current: 'support', main, graph: [ORG, bc.json],
     title: L ? '開発を応援する' : 'Support development',
     desc: L ? 'オリジナルカードゲーム『Dragon and Wizards: Arcana』の開発を応援する方法と、サポーター一覧のご案内です。' : 'Ways to support the development of the original card game Dragon and Wizards: Arcana, and our supporters list.',
+  });
+}
+
+/* ------------------------------------------------------------ site-wide support / collab band */
+function ctaBand(lang, current) {
+  if (current === 'support' || current === 'collab') return '';
+  const L = lang === 'ja';
+  return `<section class="cta-band" aria-label="${L ? '応援とコラボ' : 'Support and collaboration'}"><div class="container cta-band-inner">
+    <div><strong>${L ? 'Yu-ki Studio を応援しませんか？' : 'Want to support Yu-ki Studio?'}</strong><span>${L ? 'ゲームは無料で遊べます。続きを作るための応援や、企業・クリエイターの皆さまとのコラボを受け付けています。' : 'The game is free to play. Support helps me keep building it, and we welcome collaborations with companies and creators.'}</span></div>
+    <div class="cta-band-actions"><a class="btn btn-primary" href="${href(lang, '/support/')}">${L ? '開発を応援する' : 'Support development'}</a><a class="btn btn-secondary" href="${href(lang, '/collab/')}">${L ? 'コラボを相談する' : 'Propose a collaboration'}</a></div>
+  </div></section>`;
+}
+
+/* ------------------------------------------------------------ collaboration page */
+function buildCollab(lang) {
+  const L = lang === 'ja', bc = crumbs(lang, [[T[lang].nav.collab, null]]);
+  const menus = L ? [
+    ['🃏', 'ゲーム内コラボ', 'コラボカード、限定フィールド、期間限定イベントなど、ゲームの中での展開を一緒に考えます。'],
+    ['📝', '紹介・PR制作', '制作ブログの記事や解説、漫画（準備中）で、商品・サービス・作品をゲームの世界観に合わせて紹介します。'],
+    ['🌏', '日英バイリンガル発信', 'サイトとブログを日本語と英語で発信しているため、国内外の読者に向けた紹介ができます。'],
+    ['🤝', '協賛・スポンサー', '開発を支援していただく形です。サポーター一覧への社名・ブランド名の掲載など、内容はご相談で決めます。'],
+  ] : [
+    ['🃏', 'In-game collaboration', 'Collab cards, limited fields and time-limited events: we design them with you inside the game.'],
+    ['📝', 'Features & PR', 'Articles on the studio blog (and manga, in preparation) that present your product, service or work in the world of the game.'],
+    ['🌏', 'Bilingual promotion', 'The site and blog run in Japanese and English, so we can reach readers at home and abroad.'],
+    ['🤝', 'Sponsorship', 'Support development as a sponsor. Details such as listing your company or brand on the supporters page are agreed together.'],
+  ];
+  const steps = L
+    ? ['お問い合わせ：下のボタンから、ご相談内容をお送りください。', 'ヒアリング：目的・予算・スケジュールを伺い、できることをお返事します。', '企画のご提案：内容・費用・納期をまとめてご提案します。', '制作・確認：制作の途中で、ご確認をいただきながら進めます。', '公開・振り返り：公開後に、結果を一緒に振り返ります。']
+    : ['Inquiry: send us your idea with the button below.', 'Hearing: we ask about your goals, budget and schedule and reply with what is possible.', 'Proposal: we put together content, cost and timeline.', 'Production: we work with you and check in as it takes shape.', 'Release & review: after publishing, we look at the results together.'];
+  const tell = L
+    ? ['会社名・ブランド名と、ご担当者さまのお名前', '実現したいこと（例：商品の認知、イベント告知、ゲーム内コラボ）', '希望する時期とご予算の目安', '参考になる資料やURL（あれば）']
+    : ['Your company or brand and a contact person', 'What you want to achieve (e.g. awareness, an event announcement, an in-game collab)', 'Preferred timing and a rough budget', 'Any reference material or URLs'];
+  const notes = L
+    ? ['費用・条件は、内容に応じて個別にご相談します。', 'ゲームの世界観に合わない場合や、公序良俗に反する内容は、お断りすることがあります。', '商標・画像・音声などの権利は、事前にご確認のうえ、必要な許諾をご用意ください。', '個人のスタジオのため、お返事までお時間をいただくことがあります。']
+    : ['Cost and terms are discussed case by case.', 'We may decline proposals that do not fit the game\'s world or that conflict with public order and morals.', 'Please confirm rights (trademarks, images, audio) in advance and provide the permissions needed.', 'We are a small independent studio, so replies may take a little time.'];
+  const main = `<section class="page-hero"><div class="container">${bc.nav}
+  <span class="section-eyebrow eyebrow-studio">Collaboration</span><h1 class="page-title">${L ? '企業・クリエイターの皆さまへ' : 'For companies and creators'}</h1>
+  <p class="page-lead">${L ? 'Yu-ki Studio では、オリジナルカードゲーム『Dragon and Wizards: Arcana』を通じたコラボレーションやタイアップを募集しています。' : 'Yu-ki Studio welcomes collaborations and tie-ups built around our original card game, Dragon and Wizards: Arcana.'}</p>
+  <div class="hero-actions"><a class="btn btn-primary" href="${cfg.contactUrl}" target="_blank" rel="noopener">${L ? 'コラボを相談する' : 'Propose a collaboration'}</a><a class="btn btn-secondary" href="${cfg.gameUrl}" target="_blank" rel="noopener">${L ? 'まずはゲームを遊ぶ（無料）' : 'Try the game first (free)'}</a></div></div></section>
+<section class="section"><div class="container">
+  ${sectionHead('eyebrow-studio', 'Menu', L ? '募集しているコラボ' : 'What we offer', L ? 'ここにない形でも、まずはお気軽にご相談ください。' : 'If your idea is not listed, please still get in touch.')}
+  <div class="support-goals three">${menus.map(([i, t, d]) => `<div class="support-goal"><span aria-hidden="true">${i}</span><div><strong>${t}</strong><p>${d}</p></div></div>`).join('')}</div>
+</div></section>
+<section class="section"><div class="container prose-wide">
+  <h2 class="section-title">${L ? 'いまの状況' : 'Where we are now'}</h2>
+  <p>${L ? '個人で開発している小さなスタジオです。ゲームはWebブラウザの体験版を無料で公開していて、アプリ版は開発中です。アクセス数などの実績の数字は、集計ができ次第、資料としてご案内します。' : 'We are a small independent studio. The game is available free as a browser demo, and the app version is in development. We will share usage figures in a media sheet once we have them.'}</p>
+  <h2 class="section-title" style="margin-top:28px">${L ? '進め方' : 'How it works'}</h2>
+  <ol class="steps">${steps.map((s) => { const [a, b] = s.split(L ? '：' : ': '); return `<li><strong>${a}</strong> — ${b}</li>`; }).join('')}</ol>
+  <h2 class="section-title" style="margin-top:28px">${L ? 'ご相談のときに教えてください' : 'What to include in your message'}</h2>
+  <ul class="feature-list">${tell.map((x) => `<li>${x}</li>`).join('')}</ul>
+  <h2 class="section-title" style="margin-top:28px">${L ? 'お願いとお約束' : 'Notes'}</h2>
+  <ul class="feature-list">${notes.map((x) => `<li>${x}</li>`).join('')}</ul>
+</div></section>
+<section class="section"><div class="container">${collabBox(lang)}
+  <p style="margin-top:22px"><a class="pillar-link" href="${href(lang, '/support/')}">${L ? '個人の方の応援はこちら →' : 'Individual supporters: support page →'}</a></p></div></section>`;
+  page({
+    lang, route: '/collab/', current: 'collab', main, graph: [ORG, bc.json],
+    title: L ? '企業コラボ・タイアップのご相談' : 'Collaborations & partnerships',
+    desc: L ? 'オリジナルカードゲーム『Dragon and Wizards: Arcana』のコラボ・タイアップ・協賛を募集しています。募集内容、進め方、ご相談時にお伝えいただきたいことをご案内します。' : 'Collaborations, tie-ups and sponsorships for the original card game Dragon and Wizards: Arcana — what we offer, how it works and what to include in your inquiry.',
   });
 }
 
@@ -1008,7 +1071,7 @@ copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
 copyDir(path.join(ROOT, 'static'), OUT); // files served from the site root (e.g. Search Console verification)
 
 for (const lang of LANGS) {
-  buildHome(lang); buildGames(lang); buildCards(lang); buildDecks(lang); buildSupport(lang); if (SHOW_MANGA) buildMangaIndex(lang); buildBlogIndex(lang);
+  buildHome(lang); buildGames(lang); buildCards(lang); buildDecks(lang); buildSupport(lang); buildCollab(lang); if (SHOW_MANGA) buildMangaIndex(lang); buildBlogIndex(lang);
   buildAbout(lang); buildPrivacy(lang); buildFeed(lang);
   for (const p of postsOf(lang)) buildPost(p);
   for (const s of MANGA) buildMangaSeries(lang, s);
