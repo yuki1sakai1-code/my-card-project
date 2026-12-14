@@ -1880,7 +1880,7 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
    Hero marquee: a griffon made of text flies across scrolling text bands
    ========================================================================== */
 .hero-marquee {
-  position: relative; container-type: inline-size; isolation: isolate; overflow: hidden;
+  position: relative; container-type: size; isolation: isolate; overflow: hidden;
   height: clamp(300px, 34vw, 420px); border-radius: 28px; border: 1px solid var(--border-subtle);
   background:
     radial-gradient(120% 90% at 75% 15%, rgba(125, 42, 232, 0.38), transparent 60%),
@@ -1900,10 +1900,9 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
 .mq-bob { position: absolute; inset: 0; z-index: 1; pointer-events: none; animation: mq-bob 3.4s ease-in-out infinite alternate; }
 .mq-griffon {
   position: absolute; left: 0; top: 50%; margin: 0; white-space: pre; user-select: none;
-  font: 700 max(3px, calc(100cqw / 118)) / 1 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; letter-spacing: 0;
-  background: linear-gradient(105deg, #b98aff 0%, #6f6bff 45%, #19d3da 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 7px rgba(125, 42, 232, 0.55));
+  /* 170 columns x 60 rows of monospace letters: fit the panel by width and by height */
+  font: 700 max(3px, min(calc(100cqw * 0.94 / 102), calc(100cqh * 0.86 / 60))) / 1 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; letter-spacing: 0;
+  filter: drop-shadow(0 0 6px rgba(125, 42, 232, 0.4));
   transform: translate(100cqw, -50%); animation: mq-fly 20s linear infinite; animation-delay: -6s;
 }
 @keyframes mq-fly { from { transform: translate(100cqw, -50%); } to { transform: translate(-100%, -50%); } }
@@ -1912,8 +1911,10 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
   .mq-track, .mq-bob { animation: none; }
   .mq-griffon { animation: none; left: 50%; transform: translate(-50%, -50%); }
 }
-[data-theme="light"] .mq-griffon {
-  background: linear-gradient(105deg, #6a2fd0 0%, #3b3fd6 50%, #0a8f98 100%);
-  -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 5px rgba(90, 40, 200, 0.28));
-  font-weight: 800;
-}
+/* letter colours: w = warm (the golden body), c = cool (wings); 0 = darkest ink ... 3 = lightest paper */
+.mq-griffon i { font-style: normal; }
+.mq-griffon .w3 { color: #f6dc94; } .mq-griffon .w2 { color: #d9a85a; } .mq-griffon .w1 { color: #a97a3c; } .mq-griffon .w0 { color: #5a4222; }
+.mq-griffon .c3 { color: #e9ecff; } .mq-griffon .c2 { color: #aab4ec; } .mq-griffon .c1 { color: #7079b9; } .mq-griffon .c0 { color: #3a4072; }
+[data-theme="light"] .mq-griffon { filter: drop-shadow(0 0 4px rgba(90, 40, 200, 0.2)); font-weight: 800; }
+[data-theme="light"] .mq-griffon .w0 { color: #3a2306; } [data-theme="light"] .mq-griffon .w1 { color: #6b4514; } [data-theme="light"] .mq-griffon .w2 { color: #9a6c26; } [data-theme="light"] .mq-griffon .w3 { color: #c49a52; }
+[data-theme="light"] .mq-griffon .c0 { color: #141a48; } [data-theme="light"] .mq-griffon .c1 { color: #2f3886; } [data-theme="light"] .mq-griffon .c2 { color: #5a64ad; } [data-theme="light"] .mq-griffon .c3 { color: #939bd0; }
