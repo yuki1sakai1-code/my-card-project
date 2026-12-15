@@ -517,7 +517,7 @@ function gameMain(lang) {
 <section class="section"><div class="container">
   <div class="collab-box"><div><h2 class="section-title" style="margin-bottom:14px">${L ? 'いますぐ遊ぶ' : 'Play now'}</h2>
   <p class="section-desc">${L ? 'ブラウザ体験版は登録不要で、スマホでもPCでも遊べます。' : 'The browser demo needs no sign-up and runs on phones and PCs.'}</p>
-  <a class="btn btn-primary" href="${cfg.gameUrl}" target="_blank" rel="noopener">${g.play}</a></div>
+  <a class="btn btn-primary" style="margin-top:20px" href="${cfg.gameUrl}" target="_blank" rel="noopener">${g.play}</a></div>
   <aside class="studio-spec"><dl><div><dt>${L ? 'ジャンル' : 'Genre'}</dt><dd>${L ? '戦略カードバトル（1人用）' : 'Strategy card battle (single-player)'}</dd></div>
   <div><dt>${L ? 'プラットフォーム' : 'Platform'}</dt><dd>${L ? 'Webブラウザ（アプリ版は開発中）' : 'Web browser (apps in development)'}</dd></div>
   <div><dt>${L ? '開発' : 'Developer'}</dt><dd>Yu-ki Studio / ${esc(cfg.author)}</dd></div></dl></aside></div>
