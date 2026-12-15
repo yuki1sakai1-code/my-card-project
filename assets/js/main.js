@@ -5,11 +5,11 @@
 (function () {
   'use strict';
 
-  /* Theme: dark / light, remembered in localStorage */
+  /* Theme: light by default, dark on request; remembered in localStorage */
   var KEY = 'yuki-studio-theme';
   var tabs = document.querySelectorAll('[data-set-theme]');
   function applyTheme(theme) {
-    var t = theme === 'light' ? 'light' : 'dark';
+    var t = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', t);
     try { localStorage.setItem(KEY, t); } catch (e) { /* ignore */ }
     tabs.forEach(function (tab) {
@@ -18,7 +18,7 @@
       tab.setAttribute('aria-selected', String(on));
     });
   }
-  applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+  applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () { applyTheme(tab.getAttribute('data-set-theme')); });
   });

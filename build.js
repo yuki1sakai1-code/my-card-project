@@ -241,7 +241,7 @@ function page({ lang, route, title, desc, main, graph = [], type = 'website', im
   <meta name="description" content="${esc(desc)}">
   <meta name="author" content="${esc(cfg.author)}">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#090b10">
+  <meta name="theme-color" content="#f8fafc">
   <link rel="canonical" href="${canonical}">
   ${hreflang}
   <meta property="og:type" content="${type}">
@@ -263,7 +263,7 @@ function page({ lang, route, title, desc, main, graph = [], type = 'website', im
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&text=%E9%BE%8D%E9%AD%94%E7%A7%98%E6%9C%AD&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css?v=${VER}">
-  <script>(function(){try{var t=localStorage.getItem('yuki-studio-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+  <script>(function(){var d=document.documentElement;d.setAttribute('data-theme','light');try{if(localStorage.getItem('yuki-studio-theme')==='dark')d.setAttribute('data-theme','dark');}catch(e){}})();</script>
   ${graph.length ? ld({ '@context': 'https://schema.org', '@graph': graph }) : ''}
   ${extraHead}
 </head>
