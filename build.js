@@ -653,7 +653,7 @@ function buildSupport(lang) {
   <p class="page-lead">${L ? 'お金でも、遊んで広めることでも、どちらも力になります。' : 'Money helps, and so does playing and sharing. Both keep the game going.'}</p></div></section>
 <section class="section"><div class="container">${supportBox(lang)}</div></section>
 <section class="section"><div class="container">
-  <h2 class="section-title" style="margin-bottom:18px">${L ? 'お金以外の応援' : 'Other ways to help'}</h2>
+  <h2 class="section-title" style="margin-bottom:18px">${L ? 'その他の応援' : 'Other ways to help'}</h2>
   <div class="support-goals three">${ways.map(([i, t, d]) => `<div class="support-goal"><span aria-hidden="true">${i}</span><div><strong>${t}</strong><p>${d}</p></div></div>`).join('')}</div>
   <p style="margin-top:22px"><a class="pillar-link" href="${href(lang, '/collab/')}">${L ? '企業の皆さまはこちら（コラボ募集） →' : 'Collaboration & contact →'}</a></p>
 </div></section>`;
