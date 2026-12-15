@@ -1910,8 +1910,10 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
 }
 
 /* Games page header reuses the griffon hero background; keep copy readable on the left */
-.page-hero.hero-griffon .page-title, .page-hero.hero-griffon .page-lead { max-width: 640px; }
-@media (max-width: 899px) { .page-hero.hero-griffon .page-title, .page-hero.hero-griffon .page-lead { max-width: none; } }
+.page-hero.hero-griffon .page-lead { max-width: 640px; }
+.page-hero.hero-griffon .page-title { max-width: none; }
+@media (max-width: 899px) { .page-hero.hero-griffon .page-lead { max-width: none; } }
+@media (max-width: 560px) { .title-block .title-ja { text-align: left; padding-left: 0; } }
 
 /* Games feature card: when the layout stacks (tablet / mobile) the visual spans the full width,
    so scale the fanned cards up instead of leaving them tiny in the middle */
