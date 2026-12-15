@@ -1873,6 +1873,8 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
   display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap;
   background: linear-gradient(105deg, rgba(125, 42, 232, 0.18), rgba(0, 196, 204, 0.14));
   border: 1px solid rgba(125, 42, 232, 0.4); border-radius: var(--radius-lg); padding: 24px 28px;
+  /* the band is the .container itself, so keep the same 24px side gutters as the page content */
+  width: calc(100% - 48px); max-width: calc(var(--container-max) - 48px);
 }
 .cta-band-inner > div:first-child { flex: 1 1 380px; }
 .cta-band-inner strong { display: block; font-size: 1.1rem; margin-bottom: 4px; }
