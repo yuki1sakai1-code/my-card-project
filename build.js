@@ -484,7 +484,7 @@ function gameMain(lang) {
   const L = lang === 'ja';
   return {
     bc,
-    html: `<section class="page-hero"><div class="container">${bc.nav}
+    html: `<section class="page-hero hero-griffon"><div class="hero-bg" aria-hidden="true"><img src="/assets/images/hero/title-griffon.jpg" alt="" width="480" height="676" decoding="async" draggable="false"></div><div class="container">${bc.nav}
   <span class="section-eyebrow eyebrow-game">Yu-ki Studio TCG — ${L ? 'ゲーム' : 'Games'}</span>
   <h1 class="page-title">${g.name}</h1>
   <p class="page-lead">${g.tagline}</p>
