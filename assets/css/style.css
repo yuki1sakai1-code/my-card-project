@@ -1943,10 +1943,3 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
   border: 0.8cqw solid #d9a93a; box-shadow: 0 0 0 0.5cqw #5b3a0a, 0 1px 4px rgba(0, 0, 0, 0.5);
   pointer-events: none;
 }
-
-/* Games page: let the griffon art (legs included) run past the header into the next section, like the top page */
-.page-hero.hero-griffon { overflow: visible; }
-@media (min-width: 900px) {
-  /* art height = 80.5% of its width (min(66%, 860px)); keep ~70px of it hanging below the header */
-  .page-hero.hero-griffon { min-height: calc(min(66vw, 860px) * 0.8047 - 70px); }
-}
