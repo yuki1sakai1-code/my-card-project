@@ -261,6 +261,7 @@ function page({ lang, route, title, desc, main, graph = [], type = 'website', im
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&text=%E9%BE%8D%E9%AD%94%E7%A7%98%E6%9C%AD&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css?v=${VER}">
   <script>(function(){try{var t=localStorage.getItem('yuki-studio-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
   ${graph.length ? ld({ '@context': 'https://schema.org', '@graph': graph }) : ''}
@@ -381,7 +382,7 @@ function sectionHead(eyebrowCls, eyebrow, title, desc, more = '') {
 const GAME = {
   ja: {
     name: 'Dragon and Wizards: Arcana',
-    tagline: '8属性の相性と、地形・天候が戦局を動かす戦略カードバトル。',
+    tagline: '属性の相性と、地形・天候が戦局を動かす戦略カードバトル。',
     pills: ['Yu-ki Studio TCG 第1弾', 'ブラウザ体験版 公開中', 'スマホ・PCアプリ版 開発中'],
     summary: '五行（火・水・木・金・土）と三極（光・闇・幻）、あわせて8つの属性相性が勝敗を直接決める、1人用の戦略カードバトル。手札の読み合いと、フィールドカードで書き換わる地形・天候が見どころです。',
     features: [
@@ -486,7 +487,7 @@ function gameMain(lang) {
     bc,
     html: `<section class="page-hero hero-griffon"><div class="hero-bg" aria-hidden="true"><img src="/assets/images/hero/title-griffon.jpg" alt="" width="480" height="676" decoding="async" draggable="false"></div><div class="container">${bc.nav}
   <span class="section-eyebrow eyebrow-game">Yu-ki Studio TCG — ${L ? 'ゲーム' : 'Games'}</span>
-  <h1 class="page-title">${g.name}</h1>
+  <div class="title-block"><h1 class="page-title">${g.name}</h1><span class="title-ja" lang="ja">龍魔秘札</span></div>
   <p class="page-lead">${g.tagline}</p>
   <div class="badge-row">${g.pills.map((p, i) => `<span class="tag-pill${i === 0 ? ' highlight-cyan' : ''}">${p}</span>`).join('')}</div>
   <div class="hero-actions"><a class="btn btn-primary" href="${cfg.gameUrl}" target="_blank" rel="noopener">${g.play}</a><a class="btn btn-secondary" href="${href(lang, '/blog/arcana-8-attributes/')}">${L ? '属性ルールの解説を読む' : 'Read the attribute rules'}</a></div>

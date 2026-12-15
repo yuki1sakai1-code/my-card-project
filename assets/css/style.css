@@ -1924,3 +1924,8 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
   .game-visual .card-fan img { width: 29vw; }
   .game-visual-caption { padding: 0 12px 14px; text-align: center; }
 }
+
+/* Games page: Japanese name centered under the English title */
+.title-block { width: fit-content; max-width: 100%; margin: 10px 0 24px; }
+.title-block .page-title { margin: 0; }
+.title-ja { display: block; text-align: center; margin-top: 0; line-height: 1; font-family: 'Yuji Syuku', 'Shippori Mincho', 'Noto Serif JP', 'Hiragino Mincho ProN', serif; font-weight: 400; font-size: clamp(0.91rem, 2.1vw, 1.44rem); letter-spacing: 0.45em; padding-left: 0.45em; color: var(--text-primary); }
