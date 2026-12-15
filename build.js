@@ -429,7 +429,10 @@ const holo = (lang, eager = false, keys = ['monster-griffon', 'monster-red-drago
   const pick3 = keys.map((k) => CARDS.find((c) => c[0] === k));
   return `<div class="card-fan">${pick3.map((c) => cardImg(lang, c, eager)).join('')}</div>`;
 };
-const galleryHtml = (lang) => `<div class="card-grid">${CARDS.map((c) => `<figure>${cardImg(lang, c)}<figcaption>${esc(cardName(lang, c))}</figcaption></figure>`).join('')}</div>
+// Attribute seal drawn over the card's top-right corner (as in the game UI); only the 8 attributes get one.
+const ATTR_SEAL = { fire: '火', water: '水', wood: '木', metal: '金', earth: '土', light: '光', dark: '闇', phantom: '幻' };
+const attrSeal = (c) => { const card = CARDLIST_ALL.find((x) => x.img === c[0] + '.jpg'); const k = card && ATTR_SEAL[card.attr]; return k ? `<span class="attr-seal attr-seal-${card.attr}" aria-hidden="true">${k}</span>` : ''; };
+const galleryHtml = (lang) => `<div class="card-grid">${CARDS.map((c) => `<figure><div class="card-art">${cardImg(lang, c)}${attrSeal(c)}</div><figcaption>${esc(cardName(lang, c))}</figcaption></figure>`).join('')}</div>
 <p class="gallery-note">${lang === 'ja' ? '※公式サイトの画像は、縮小・透かし入りの公開用です。' : 'Images on this site are reduced-size, watermarked previews.'}</p>`;
 
 const ATTR = {

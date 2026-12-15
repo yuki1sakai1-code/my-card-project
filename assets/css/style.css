@@ -1274,8 +1274,9 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
 .card-fan img:nth-child(3) { transform: translate(25%, -46%) rotate(9deg); }
 .game-visual { flex-direction: column; }
 .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 16px; }
-.card-grid figure img { width: 100%; border-radius: 8px; border: 1px solid var(--border-highlight); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); transition: transform .25s; user-select: none; -webkit-user-drag: none; }
-.card-grid figure:hover img { transform: translateY(-4px); }
+.card-grid figure img { width: 100%; border-radius: 8px; border: 1px solid var(--border-highlight); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); user-select: none; -webkit-user-drag: none; }
+.card-grid .card-art { position: relative; container-type: inline-size; transition: transform .25s; }
+.card-grid figure:hover .card-art { transform: translateY(-4px); }
 .card-grid figcaption { margin-top: 8px; font-size: 0.8rem; color: var(--text-secondary); text-align: center; }
 .set-note { margin-top: 10px; max-width: 760px; font-size: 0.9rem; color: var(--text-secondary); }
 .set-note strong { color: var(--text-primary); }
@@ -1929,3 +1930,14 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
 .title-block { width: fit-content; max-width: 100%; margin: 10px 0 24px; }
 .title-block .page-title { margin: 0; }
 .title-ja { display: block; text-align: center; margin-top: 0; line-height: 1; font-family: 'Yuji Syuku', 'Shippori Mincho', 'Noto Serif JP', 'Hiragino Mincho ProN', serif; font-weight: 400; font-size: clamp(0.91rem, 2.1vw, 1.44rem); letter-spacing: 0.45em; padding-left: 0.45em; color: var(--text-primary); }
+
+/* Attribute seal over the card's top-right gem (matches the in-game badge) */
+.attr-seal {
+  position: absolute; right: 3.4%; top: 2.2%; width: 15%; aspect-ratio: 1; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Shippori Mincho', 'Noto Serif JP', 'Hiragino Mincho ProN', serif; font-weight: 700; line-height: 1;
+  font-size: 8.4cqw; color: #7a5410; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  background: radial-gradient(circle at 35% 30%, #fffaf0 0%, #f4e6bf 62%, #e3cd8f 100%);
+  border: 0.8cqw solid #d9a93a; box-shadow: 0 0 0 0.5cqw #5b3a0a, 0 1px 4px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
