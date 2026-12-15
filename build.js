@@ -653,7 +653,7 @@ function buildSupport(lang) {
     : [['🎮', 'Play and share feedback', 'Try the demo and tell me what you notice — it directly shapes the balance.'], ['📣', 'Spread the word', 'Posts, streams and videos about the game help the most.'], ['🤝', 'Collaborations', 'Open to partnerships with companies and creators.']];
   const main = `<section class="page-hero"><div class="container">${bc.nav}
   <span class="section-eyebrow eyebrow-donate">Support</span><h1 class="page-title">${L ? '開発を応援する' : 'Support development'}</h1>
-  <p class="page-lead">${L ? 'お金でも、遊んで広めることでも、どちらも力になります。' : 'Money helps, and so does playing and sharing. Both keep the game going.'}</p></div></section>
+  <p class="page-lead">${L ? 'ご支援でも、遊んで広めることでも、どちらも力になります。' : 'Money helps, and so does playing and sharing. Both keep the game going.'}</p></div></section>
 <section class="section"><div class="container">${supportBox(lang)}</div></section>
 <section class="section"><div class="container">
   <h2 class="section-title" style="margin-bottom:18px">${L ? 'その他の応援' : 'Other ways to help'}</h2>
