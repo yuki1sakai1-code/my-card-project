@@ -534,7 +534,7 @@ function buildHome(lang) {
   const t = T[lang], L = lang === 'ja', g = GAME[lang];
   const latest = postsOf(lang).slice(0, 3);
   const main = `
-<section class="hero hero-griffon"><div class="hero-bg" aria-hidden="true"><img src="/assets/images/hero/griffon-art.webp" alt="" width="1312" height="712" decoding="async" draggable="false"></div><div class="container">
+<section class="hero hero-griffon"><div class="container">
   <div class="hero-copy">
   <div class="hero-badge">Yu-ki Studio — ${L ? 'Yuki Sakai 個人制作' : 'by Yuki Sakai'}</div>
   <h1 class="hero-title">${L ? '世界観を創り、<br>遊びと物語を届ける。' : 'Building worlds.<br>Delivering play and stories.'}<br><span class="gradient-text">${mg('Games × Manga × Journal', 'Games × Journal')}</span></h1>
@@ -545,6 +545,7 @@ function buildHome(lang) {
         '<strong>Yu-ki Studio</strong> is an independent creative studio from Japan, creating an original card game and a development blog — in both English and Japanese.')}</p>
   <div class="hero-actions"><a class="btn btn-primary" href="${cfg.gameUrl}" target="_blank" rel="noopener">${g.play}</a><a class="btn btn-secondary" href="${href(lang, '/collab/')}">${L ? '企業コラボ・お問い合わせ' : 'Collaborations & contact'}</a></div>
   </div>
+  <div class="hero-bg" aria-hidden="true"><img src="/assets/images/hero/griffon-art.webp" alt="" width="1312" height="712" decoding="async" draggable="false"></div>
   <div class="pillars-grid${SHOW_MANGA ? '' : ' two-up'}">
     <article class="pillar-card p-game"><div><span class="pillar-tag">01 / GAMES</span><h2>${L ? 'オリジナルゲーム' : 'Original games'}</h2><p>${L ? '戦略カードバトル『Dragon and Wizards: Arcana』を開発。スマホ・PCで遊べるアプリ化を目指しています。' : 'Developing the strategy card battler "Dragon and Wizards: Arcana", aiming for mobile and PC apps.'}</p></div><a href="${href(lang, '/games/')}" class="pillar-link">${L ? 'ゲームを見る →' : 'See the game →'}</a></article>
     ${SHOW_MANGA ? `<article class="pillar-card p-manga"><div><span class="pillar-tag">02 / MANGA</span><h2>${L ? 'オリジナル漫画' : 'Original manga'}</h2><p>${L ? '個人制作の漫画を、日本語・英語で公開していきます。' : 'Self-made manga, published in Japanese and English.'}</p></div><a href="${href(lang, '/manga/')}" class="pillar-link">${L ? '漫画ページへ →' : 'Go to manga →'}</a></article>` : ''}
