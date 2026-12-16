@@ -488,7 +488,7 @@ function gameMain(lang) {
   const L = lang === 'ja';
   return {
     bc,
-    html: `<section class="page-hero hero-griffon"><div class="hero-bg" aria-hidden="true"><img src="/assets/images/hero/title-griffon.jpg" alt="" width="480" height="676" decoding="async" draggable="false"></div><div class="container">${bc.nav}
+    html: `<section class="page-hero hero-griffon"><div class="hero-bg" aria-hidden="true"><img src="/assets/images/hero/griffon-art.webp" alt="" width="1312" height="712" decoding="async" draggable="false"></div><div class="container">${bc.nav}
   <span class="section-eyebrow eyebrow-game">Yu-ki Studio TCG — ${L ? 'ゲーム' : 'Games'}</span>
   <div class="title-block"><h1 class="page-title">${g.name}</h1><span class="title-ja" lang="ja">龍魔秘札</span></div>
   <p class="page-lead">${g.tagline}</p>
@@ -534,7 +534,7 @@ function buildHome(lang) {
   const t = T[lang], L = lang === 'ja', g = GAME[lang];
   const latest = postsOf(lang).slice(0, 3);
   const main = `
-<section class="hero hero-griffon"><div class="hero-bg" aria-hidden="true"><img src="/assets/images/hero/title-griffon.jpg" alt="" width="480" height="676" decoding="async" draggable="false"></div><div class="container">
+<section class="hero hero-griffon"><div class="hero-bg" aria-hidden="true"><img src="/assets/images/hero/griffon-art.webp" alt="" width="1312" height="712" decoding="async" draggable="false"></div><div class="container">
   <div class="hero-copy">
   <div class="hero-badge">Yu-ki Studio — ${L ? 'Yuki Sakai 個人制作' : 'by Yuki Sakai'}</div>
   <h1 class="hero-title">${L ? '世界観を創り、<br>遊びと物語を届ける。' : 'Building worlds.<br>Delivering play and stories.'}<br><span class="gradient-text">${mg('Games × Manga × Journal', 'Games × Journal')}</span></h1>
