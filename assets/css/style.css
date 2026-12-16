@@ -1911,12 +1911,14 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
   /* Top page only: the picture sits inside the container, between the copy/buttons and the cards, and is shown as its own picture below them */
   .hero-griffon .container > .hero-bg {
     position: relative; z-index: 0; width: calc(100% + 48px); margin: 12px -24px 28px;
+    /* crop the sides a little so the griffon fills more of the frame */
+    aspect-ratio: 7 / 5; max-height: 440px;
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 14%, #000 78%, transparent 100%);
     mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 14%, #000 78%, transparent 100%);
     -webkit-mask-composite: source-in; mask-composite: intersect;
   }
-  .hero-griffon .container > .hero-bg img { opacity: 0.95; }
-  [data-theme="light"] .hero-griffon .container > .hero-bg img { opacity: 0.9; }
+  .hero-griffon .container > .hero-bg img { opacity: 0.74; object-position: 88% 50%; }
+  [data-theme="light"] .hero-griffon .container > .hero-bg img { opacity: 0.68; }
 }
 
 /* Games page header reuses the griffon hero background; keep copy readable on the left */
