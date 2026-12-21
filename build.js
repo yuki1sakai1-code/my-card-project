@@ -637,6 +637,9 @@ function supportBox(lang, compact = false) {
     <div class="support-buttons">
       ${buttons}
     </div>
+    ${SUPPORT.kofi ? `<p class="support-note">${L
+      ? 'Ko-fi のカード決済は、Visa・Mastercard などに対応しています（JCB は非対応）。Apple Pay・Google Pay も使えます。'
+      : 'Ko-fi accepts Visa, Mastercard and more, plus Apple Pay and Google Pay (JCB is not supported).'}</p>` : ''}
     <p class="support-note">${L
       ? '※ご支援は任意のクリエイター応援（チップ）です。特定の機能やカードの実装をお約束するものではありません。お支払いは各サービス上で行われ、当サイトがカード番号や個人情報を取得・保存することはありません。'
       : 'Support is an optional tip for the creator and does not promise any specific feature or card. Payments are handled entirely by the service you choose; this site never receives or stores your card or personal details.'}</p>

@@ -1813,6 +1813,7 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
 .btn.is-disabled:hover { transform: none; }
 .btn.is-disabled small { font-size: 0.7rem; font-weight: 600; opacity: 0.9; }
 .support-note { font-size: 0.8rem; color: var(--text-muted); }
+.support-note + .support-note { margin-top: 8px; }
 .supporters-board {
   background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 20px;
 }
