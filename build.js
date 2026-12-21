@@ -312,6 +312,7 @@ ${main}
         <a href="${href(lang, '/collab/')}">${t.nav.collab}</a>
         ${SHOW_MANGA ? `<a href="${href(lang, '/manga/')}">${t.nav.manga}</a>` : ''}
         <a href="${href(lang, '/blog/')}">${t.nav.blog}</a>
+        ${lang === 'ja' ? `<a href="${href(lang, '/tools/draw-probability/')}">確率計算ツール</a>` : ''}
         <a href="${href(lang, '/about/')}">${t.nav.about}</a>
         <a href="${href(lang, '/privacy/')}">${t.privacy}</a>
         <a href="${href(lang, '/feed.xml')}">${t.rss}</a>
@@ -1023,6 +1024,36 @@ function buildAbout(lang) {
   });
 }
 
+function buildDrawCalc(lang) {
+  const bc = crumbs(lang, [['計算ツール', null]]);
+  const main = `<section class="page-hero"><div class="container">${bc.nav}
+  <span class="section-eyebrow eyebrow-blog">Tools</span><h1 class="page-title">デッキドロー確率 計算ツール</h1>
+  <p class="page-lead">デッキ枚数・対象カードの枚数・見る枚数を入れると、引ける確率をその場で計算します。ブログ「<a href="/blog/deck-draw-probability/">デッキドロー確率論</a>」の計算式（超幾何分布）と同じ計算です。</p></div></section>
+<section class="section"><div class="container prose-wide">
+  <div class="dc-inputs">
+    <label>デッキ枚数（N）<input id="dc-N" type="number" inputmode="numeric" value="40" min="1"></label>
+    <label>対象カードの枚数（K）<input id="dc-K" type="number" inputmode="numeric" value="3" min="0"></label>
+    <label>見る枚数（n）<input id="dc-n" type="number" inputmode="numeric" value="5" min="1"></label>
+  </div>
+  <p class="dc-summary" id="summary" aria-live="polite"></p>
+  <div class="dc-dist" aria-hidden="true"><span class="dc-b0" id="b0"></span><span class="dc-b1" id="b1"></span><span class="dc-b2" id="b2"></span></div>
+  <div class="dc-legend"><span><i class="dc-b0"></i>引けない（0枚）</span><span><i class="dc-b1"></i>ちょうど1枚</span><span><i class="dc-b2"></i>ダブる（2枚以上）</span></div>
+  <div class="dc-result">
+    <div class="dc-tile"><div class="k">引けない</div><div class="s">対象カードが0枚</div><div class="v" id="r0">-</div><div class="d" id="d0"></div></div>
+    <div class="dc-tile"><div class="k">ちょうど1枚</div><div class="s">1枚だけ手札に来る</div><div class="v" id="r1">-</div><div class="d" id="d1"></div></div>
+    <div class="dc-tile"><div class="k">ダブる</div><div class="s">2枚以上手札に来る</div><div class="v" id="rge2">-</div><div class="d" id="d2"></div></div>
+    <div class="dc-tile dc-main"><div class="k">引ける</div><div class="s">1枚以上手札に来る</div><div class="v" id="rge1">-</div><div class="d" id="dg"></div></div>
+  </div>
+  <p class="dc-err" id="dc-err"></p>
+  <p class="note">戻さずに引く（超幾何分布）前提の計算です。「見る枚数」は、初手の枚数にドローした枚数を足した合計です。</p>
+</div></section>
+<script src="/assets/js/draw-calc.js?v=${VER}"></script>`;
+  page({
+    lang, route: '/tools/draw-probability/', current: 'blog', main, alts: ['ja'], graph: [ORG, bc.json],
+    title: 'デッキドロー確率 計算ツール', desc: 'デッキ枚数・対象カードの枚数・見る枚数から、カードを引ける確率をその場で計算します。TCGの初手・ドロー確率を超幾何分布で求めます。',
+  });
+}
+
 function buildPrivacy(lang) {
   const L = lang === 'ja', bc = crumbs(lang, [[T[lang].privacy, null]]);
   const body = L ? `
@@ -1101,7 +1132,7 @@ copyDir(path.join(ROOT, 'static'), OUT); // files served from the site root (e.g
 
 for (const lang of LANGS) {
   buildHome(lang); buildGames(lang); buildCards(lang); buildDecks(lang); buildSupport(lang); buildCollab(lang); if (SHOW_MANGA) buildMangaIndex(lang); buildBlogIndex(lang);
-  buildAbout(lang); buildPrivacy(lang); buildFeed(lang);
+  buildAbout(lang); buildPrivacy(lang); buildFeed(lang); if (lang === 'ja') buildDrawCalc(lang);
   for (const p of postsOf(lang)) buildPost(p);
   for (const s of MANGA) buildMangaSeries(lang, s);
 }
