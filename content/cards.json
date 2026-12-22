@@ -1587,12 +1587,12 @@
   "ja": {
    "name": "賑わう市場",
    "sub": "地形：市場 / 天候：快晴",
-   "ability": "発動ボーナス：山札のモンスターを1枚手札に加える。フィールドが市場に変化し、快晴を得意とするカードを-1コスト化"
+   "ability": "発動ボーナス：山札の上から3枚を見て、その中のモンスターを1枚手札に加える（残りは山札の下に置く）。フィールドが市場に変化し、快晴を得意とするカードを-1コスト化"
   },
   "en": {
    "name": "Bustling Market",
    "sub": "Market / Clear",
-   "ability": "Activation Bonus: Add 1 Monster from your deck to your hand. Changes the arena to a market and discounts Clear-weather monsters by 1."
+   "ability": "Activation Bonus: Look at the top 3 cards of your deck and add 1 Monster among them to your hand (put the rest on the bottom of your deck). Changes the arena to a market and discounts Clear-weather monsters by 1."
   },
   "set": 3
  },

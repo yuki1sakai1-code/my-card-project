@@ -393,7 +393,7 @@ const GAME = {
     name: 'Dragon and Wizards: Arcana',
     tagline: '属性の相性と、地形・天候が戦局を動かす戦略カードバトル。',
     pills: ['Yu-ki Studio TCG 第1弾', 'ブラウザ体験版 公開中', 'スマホ・PCアプリ版 開発中'],
-    summary: '五行（火・水・木・金・土）と三極（光・闇・幻）、あわせて8つの属性相性が勝敗を直接決める、1人用の戦略カードバトル。手札の読み合いと、フィールドカードで書き換わる地形・天候が見どころです。',
+    summary: '五行（火・水・木・金・土）と三極（光・闇・幻）、あわせて8つの属性相性が勝敗を直接決める戦略カードバトル。手札の読み合いと、フィールドカードで書き換わる地形・天候が見どころです。',
     features: [
       '属性の相性が、バトル数やブロック値より先に勝敗を決めるルール',
       'フィールドカードで地形と天候が変わり、得意なモンスターはコストが軽くなる',
@@ -406,7 +406,7 @@ const GAME = {
     name: 'Dragon and Wizards: Arcana',
     tagline: 'A strategy card battler where eight attributes, terrain and weather shape every fight.',
     pills: ['Yu-ki Studio TCG Vol. 1', 'Browser demo available', 'Mobile & PC app in development'],
-    summary: 'A single-player strategy card battle where eight attributes — the Five Elements (Fire, Water, Wood, Metal, Earth) and the Three Poles (Light, Dark, Illusion) — decide fights directly. Hand-reading and field cards that rewrite terrain and weather are the heart of it.',
+    summary: 'A strategy card battle where eight attributes — the Five Elements (Fire, Water, Wood, Metal, Earth) and the Three Poles (Light, Dark, Illusion) — decide fights directly. Hand-reading and field cards that rewrite terrain and weather are the heart of it.',
     features: [
       'Attribute matchups decide a battle before attack and block numbers do',
       'Field cards change terrain and weather; monsters suited to them cost less',
@@ -531,7 +531,7 @@ function gameMain(lang) {
   <div class="collab-box"><div><h2 class="section-title" style="margin-bottom:14px">${L ? 'いますぐ遊ぶ' : 'Play now'}</h2>
   <p class="section-desc">${L ? 'ブラウザ体験版は登録不要で、スマホでもPCでも遊べます。' : 'The browser demo needs no sign-up and runs on phones and PCs.'}</p>
   <a class="btn btn-primary" style="margin-top:20px" href="${cfg.gameUrl}" target="_blank" rel="noopener">${g.play}</a></div>
-  <aside class="studio-spec"><dl><div><dt>${L ? 'ジャンル' : 'Genre'}</dt><dd>${L ? '戦略カードバトル（1人用）' : 'Strategy card battle (single-player)'}</dd></div>
+  <aside class="studio-spec"><dl><div><dt>${L ? 'ジャンル' : 'Genre'}</dt><dd>${L ? '戦略カードバトル' : 'Strategy card battle'}</dd></div>
   <div><dt>${L ? 'プラットフォーム' : 'Platform'}</dt><dd>${L ? 'Webブラウザ（アプリ版は開発中）' : 'Web browser (apps in development)'}</dd></div>
   <div><dt>${L ? '開発' : 'Developer'}</dt><dd>Yu-ki Studio / ${esc(cfg.author)}</dd></div></dl></aside></div>
 </div></section>`,
@@ -745,7 +745,7 @@ function buildGames(lang) {
   const g = GAME[lang];
   const graph = [ORG, bc.json, {
     '@type': 'VideoGame', name: g.name, description: g.summary, genre: ['Trading card game', 'Strategy'],
-    applicationCategory: 'Game', playMode: 'SinglePlayer', gamePlatform: 'Web browser', url: cfg.gameUrl,
+    applicationCategory: 'Game', gamePlatform: 'Web browser', url: cfg.gameUrl,
     author: { '@id': ORG['@id'] }, publisher: { '@id': ORG['@id'] },
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' },
   }];
@@ -832,7 +832,7 @@ function cardTile(lang, c, idx) {
   return `<article class="tcg-card${rarityCls}" data-type="${c.type}" data-set="${c.set}" data-attr="${c.attr}" data-rarity="${c.rarity || ''}" data-order="${idx}" data-cost="${isMon ? c.cost : ''}" data-atk="${isMon ? c.atk : ''}" data-def="${isMon ? c.def : ''}" data-search="${esc(hay)}">
   <div>
     <div class="tcg-card-top"><span class="attr-badge ${info.cls}">${info.icon} ${esc(L ? info.ja : info.en)}</span><span class="cost-orb">${costLabel}${c.rarity ? `<span class="rarity-tag">${c.rarity}</span>` : ''}</span></div>
-    <div class="tcg-img-wrap"><img class="tcg-img" src="/assets/images/cards/${c.img}" alt="${esc(t.name)}" width="420" height="591" loading="lazy" draggable="false"></div>
+    <div class="tcg-img-wrap"><img class="tcg-img" src="/assets/images/cards/${c.img}" alt="${esc(t.name)}" width="420" height="591" loading="lazy" draggable="false">${ATTR_SEAL[c.attr] ? `<span class="attr-seal attr-seal-${c.attr}" aria-hidden="true">${ATTR_SEAL[c.attr]}</span>` : ''}</div>
     <h3 class="tcg-name">${esc(t.name)}</h3>
     <div class="tcg-subname">${esc(other)}</div>
     <div class="tcg-set tcg-set-${c.set}">${SET_LABEL[lang][c.set]}${c.first ? ` <span>· ${SET_LABEL[lang][c.first]}</span>` : ''}</div>

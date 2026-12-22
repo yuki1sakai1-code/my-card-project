@@ -1557,6 +1557,7 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
 
 .tcg-img-wrap {
   position: relative;
+  container-type: inline-size;
   width: 100%;
   aspect-ratio: 864 / 1216;
   border-radius: 11px;
