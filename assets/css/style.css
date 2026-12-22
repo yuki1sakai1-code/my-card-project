@@ -1944,7 +1944,7 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
 /* Games page: Japanese name centered under the English title */
 .title-block { width: fit-content; max-width: 100%; margin: 10px 0 24px; }
 .title-block .page-title { margin: 0; }
-.title-ja { display: block; text-align: center; margin-top: 0; line-height: 1; font-family: 'Yuji Syuku', 'Shippori Mincho', 'Noto Serif JP', 'Hiragino Mincho ProN', serif; font-weight: 400; font-size: clamp(0.91rem, 2.1vw, 1.44rem); letter-spacing: 0.45em; padding-left: 0.45em; color: var(--text-primary); }
+.title-ja { display: block; text-align: center; margin-top: 0; line-height: 1; font-family: 'Zen Antique', 'Shippori Mincho', 'Noto Serif JP', 'Hiragino Mincho ProN', serif; font-weight: 400; font-size: clamp(0.91rem, 2.1vw, 1.44rem); letter-spacing: 0.45em; padding-left: 0.45em; color: var(--text-primary); }
 
 /* Attribute seal over the card's top-right gem (matches the in-game badge) */
 .attr-seal {
@@ -1993,3 +1993,16 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
 .contact-status.is-ok { color: #34d399; }
 .contact-status.is-error { color: #f87171; }
 .contact-form button[type="submit"][disabled] { opacity: .6; cursor: not-allowed; }
+
+/* Header: Contact as a small outlined button (desktop); inside the menu list on small screens */
+.nav-contact {
+  display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; white-space: nowrap;
+  font-size: 0.88rem; font-weight: 700; color: var(--accent-gold, #c58a2b); text-decoration: none;
+  border: 1.5px solid currentColor; transition: background 0.2s, color 0.2s;
+}
+.nav-contact:hover { background: var(--accent-gold, #c58a2b); color: #fff; }
+.nav-contact-li { display: none; }
+@media (max-width: 720px) {
+  .nav-contact { display: none; }
+  .nav-contact-li { display: list-item; }
+}
