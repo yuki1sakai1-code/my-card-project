@@ -261,7 +261,7 @@ function page({ lang, route, title, desc, main, graph = [], type = 'website', im
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Zen+Antique&text=%E9%BE%8D%E9%AD%94%E7%A7%98%E6%9C%AD&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Antique&text=%E9%BE%8D%E9%AD%94%E7%A7%98%E6%9C%AD%E7%81%AB%E9%87%91%E6%9C%A8%E5%9C%9F%E6%B0%B4%E5%85%89%E9%97%87%E5%B9%BB&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css?v=${VER}">
   <script>(function(){var d=document.documentElement;d.setAttribute('data-theme','light');try{if(localStorage.getItem('yuki-studio-theme')==='dark')d.setAttribute('data-theme','dark');}catch(e){}})();</script>
   ${graph.length ? ld({ '@context': 'https://schema.org', '@graph': graph }) : ''}
@@ -452,7 +452,20 @@ const chain = (lang, keys) => `<div class="chain" role="img" aria-label="${keys.
   .map((k) => `<span class="attr attr-${k}">${ATTR[lang][k]}</span>`).join('<span class="arrow" aria-hidden="true">→</span>')}</div>`;
 
 /* ------------------------------------------------------- attribute affinity explainer */
+const ATTR_LIGHT = { fire: '#fca5a5', metal: '#cbd5e1', wood: '#86efac', earth: '#f0c674', water: '#93c5fd', light: '#fde68a', dark: '#c4b5fd', illusion: '#f9a8d4' };
 const ATTR_COLOR = { fire: '#dc2626', metal: '#64748b', wood: '#16a34a', earth: '#a16207', water: '#2563eb', light: '#ca8a04', dark: '#6d28d9', illusion: '#db2777' };
+// Game-styled icons (dark disc, gold rim, coloured inner ring) used instead of emoji.
+const GAME_ICON_STAR = 'M0 -22C2 -8 8 -2 22 0C8 2 2 8 0 22C-2 8 -8 2 -22 0C-8 -2 -2 -8 0 -22Z';
+const GAME_ICON_SWORD = (fg, bg) => '<path d="M-2.8 4L-2.8 -14L0 -21L2.8 -14L2.8 4Z" fill="' + fg + '"/><path d="M0 2L0 -14" stroke="' + bg + '" stroke-width="1.1" stroke-linecap="round" fill="none"/><rect x="-8" y="3.5" width="16" height="3.4" rx="1.4" fill="' + fg + '"/><rect x="-2" y="6.5" width="4" height="9.5" rx="1" fill="' + fg + '"/><circle cy="18.2" r="2.8" fill="' + fg + '"/>';
+const GAME_ICONS = {
+  win:  { c: '#16a34a', l: '#86efac', g: (fg, bg) => '<g transform="rotate(45) scale(.92)">' + GAME_ICON_SWORD(fg, bg) + '</g><g transform="rotate(-45) scale(.92)">' + GAME_ICON_SWORD(fg, bg) + '</g>' },
+  lose: { c: '#dc2626', l: '#fca5a5', g: (fg, bg) => '<path d="M0 -22L17 -15L17 2C17 13 9 19 0 23C-9 19 -17 13 -17 2L-17 -15Z" fill="' + fg + '"/><path d="M3 -20L-3 -6L5 0L-2 13L-1 22" fill="none" stroke="' + bg + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>' },
+  even: { c: '#64748b', l: '#cbd5e1', g: (fg) => { const t = 'stroke="' + fg + '" stroke-linecap="round" stroke-linejoin="round" fill="none"'; return '<path d="M0 -14L0 17" ' + t + ' stroke-width="3"/><path d="M-9 19L9 19" ' + t + ' stroke-width="3.4"/><path d="M-19 -10L19 -10" ' + t + ' stroke-width="3"/><circle cx="0" cy="-13" r="3" fill="' + fg + '"/><path d="M-19 -10L-24 3M-19 -10L-14 3" ' + t + ' stroke-width="1.8"/><path d="M19 -10L14 3M19 -10L24 3" ' + t + ' stroke-width="1.8"/><path d="M-25 3Q-19 12 -13 3Z" fill="' + fg + '"/><path d="M13 3Q19 12 25 3Z" fill="' + fg + '"/>'; } },
+  card: { c: '#ca8a04', l: '#fde68a', g: (fg, bg) => '<rect x="-13" y="-18" width="26" height="36" rx="3.5" fill="' + fg + '"/><rect x="-9" y="-14" width="18" height="15" rx="2" fill="' + bg + '"/><path d="M-9 -1L-3 -8L2 -3L5 -6L9 -1Z" fill="' + fg + '"/><path d="M-9 7L9 7M-9 12L3 12" stroke="' + bg + '" stroke-width="2.2" stroke-linecap="round" fill="none"/><path transform="translate(15 -16) scale(.26)" d="' + GAME_ICON_STAR + '" fill="' + fg + '"/>' },
+  app:  { c: '#2563eb', l: '#93c5fd', g: (fg, bg) => '<rect x="-11" y="-21" width="22" height="42" rx="4.5" fill="' + fg + '"/><rect x="-7.5" y="-16" width="15" height="29" rx="1.5" fill="' + bg + '"/><circle cx="0" cy="17.2" r="1.5" fill="' + bg + '"/><rect x="-4.6" y="-12" width="9.2" height="13" rx="1.6" fill="' + fg + '"/><rect x="-3" y="-10.4" width="6" height="6.2" rx=".8" fill="' + bg + '"/><path transform="translate(0 7.5) scale(.2)" d="' + GAME_ICON_STAR + '" fill="' + fg + '"/>' },
+  site: { c: '#0d9488', l: '#5eead4', g: (fg) => { const t = 'stroke="' + fg + '" stroke-linecap="round" fill="none"'; return '<circle r="17" ' + t + ' stroke-width="3"/><ellipse rx="7" ry="17" ' + t + ' stroke-width="2.4"/><path d="M-17 0L17 0M-15 -8L15 -8M-15 8L15 8" ' + t + ' stroke-width="2.4"/>'; } },
+};
+const gameIcon = (kind, size = 40) => { const k = GAME_ICONS[kind], bg = '#1b1830'; return '<svg class="game-icon" width="' + size + '" height="' + size + '" viewBox="-32 -32 64 64" aria-hidden="true" focusable="false"><circle r="30" fill="' + bg + '"/><circle r="29" fill="none" stroke="#d4a94a" stroke-width="2.5"/><circle r="24.5" fill="none" stroke="' + k.c + '" stroke-width="2"/><g transform="scale(.85)">' + k.g(k.l, bg) + '</g></svg>'; };
 // A ring of attributes with arrows pointing at the attribute each one is strong against.
 function cycleSvg(lang, keys, size, rad, nodeR) {
   const cx = size / 2, cy = size / 2, n = keys.length, id = 'ah' + keys[0];
@@ -464,7 +477,8 @@ function cycleSvg(lang, keys, size, rad, nodeR) {
   }).join('');
   const nodes = keys.map((k, i) => {
     const [x, y] = pt(i);
-    return `<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${nodeR}" fill="${ATTR_COLOR[k]}"/><text x="${x.toFixed(1)}" y="${(y + (lang === 'ja' ? 7 : 4)).toFixed(1)}" text-anchor="middle" font-size="${lang === 'ja' ? 20 : 11}" font-weight="800" fill="#fff">${ATTR[lang][k]}</text></g>`;
+    const px = x.toFixed(1), py = y.toFixed(1), ja = lang === 'ja', fs = ja ? Math.round(nodeR * 1.13) : 11;
+    return `<g><circle cx="${px}" cy="${py}" r="${nodeR}" fill="#1b1830"/><circle cx="${px}" cy="${py}" r="${(nodeR - 1).toFixed(1)}" fill="none" stroke="#d4a94a" stroke-width="${(nodeR * 0.083).toFixed(1)}"/><circle cx="${px}" cy="${py}" r="${(nodeR * 0.817).toFixed(1)}" fill="none" stroke="${ATTR_COLOR[k]}" stroke-width="${(nodeR * 0.067).toFixed(1)}"/><text x="${px}" y="${(y + fs * (ja ? 0.353 : 0.36)).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="${ja ? 700 : 800}" fill="${ATTR_LIGHT[k]}"${ja ? ` style="font-family:'Zen Antique','Shippori Mincho','Noto Serif JP','Hiragino Mincho ProN',serif"` : ''}>${ATTR[lang][k]}</text></g>`;
   }).join('');
   const label = keys.map((k) => ATTR[lang][k]).join(' → ') + ' → ' + ATTR[lang][keys[0]];
   return `<svg class="cycle-svg" viewBox="0 0 ${size} ${size}" role="img" aria-label="${label}"><defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>${arrows}${nodes}</svg>`;
@@ -483,9 +497,9 @@ function affinityBox(lang, compact = false) {
   </div>
   <p class="affinity-rule">${L ? '矢印の先の属性に強い、という意味です。<strong>五行のグループと三極のグループのあいだには相性がありません。</strong>' : 'An arrow points at the attribute that attribute is strong against. <strong>There is no matchup between the two groups.</strong>'}</p>
   <div class="affinity-results">
-    ${result('win', '⚔️', L ? '属性で勝っているとき' : 'When you win the matchup', L ? '相手のブロック値は0として扱われ、そのまま突破できます。' : "The blocker's block value counts as 0, so you break straight through.")}
-    ${result('lose', '🛡️', L ? '属性で負けているとき' : 'When you lose the matchup', L ? 'ブロックされるとダメージが通らず、攻撃したモンスターは墓地へ行きます。' : 'If you are blocked, no damage goes through and your attacker is sent to the graveyard.')}
-    ${result('even', '⚖️', L ? '相性がないとき' : 'When there is no matchup', L ? 'いつもどおり、バトル数とブロック値の勝負です。' : 'It comes down to battle value versus block value, as usual.')}
+    ${result('win', gameIcon('win'), L ? '属性で勝っているとき' : 'When you win the matchup', L ? '相手のブロック値は0として扱われ、そのまま突破できます。' : "The blocker's block value counts as 0, so you break straight through.")}
+    ${result('lose', gameIcon('lose'), L ? '属性で負けているとき' : 'When you lose the matchup', L ? 'ブロックされるとダメージが通らず、攻撃したモンスターは墓地へ行きます。' : 'If you are blocked, no damage goes through and your attacker is sent to the graveyard.')}
+    ${result('even', gameIcon('even'), L ? '相性がないとき' : 'When there is no matchup', L ? 'いつもどおり、バトル数とブロック値の勝負です。' : 'It comes down to battle value versus block value, as usual.')}
   </div>
   <p class="affinity-tip"><strong>${L ? '例' : 'Example'}</strong> ${L ? '火のモンスターで、金のモンスターにブロックされたとき：火は金に強いので、金のブロック値がいくつでも突破できます。反対に、水のモンスターにブロックされると、火は水に負けるので、攻撃したモンスターが倒されます。' : 'A Fire attacker blocked by a Metal monster wins the matchup, so it breaks through no matter how high the block is. Blocked by a Water monster, Fire loses the matchup and the attacker is knocked out.'}</p>
 </div>`;
@@ -626,9 +640,9 @@ function supportBox(lang, compact = false) {
     ? live.map(([k, label], i) => `<a class="btn ${i === 0 ? 'btn-primary' : 'btn-secondary'}" href="${esc(SUPPORT[k])}" target="_blank" rel="noopener noreferrer">${label}</a>`).join('\n      ')
     : `<span class="btn btn-primary is-disabled" aria-disabled="true">${L ? '応援ページを準備中です' : 'Support page coming soon'}</span>`;
   const goals = [
-    ['🎨', L ? '新しいカードの制作' : 'New cards', L ? 'イラスト・効果・バランス調整にかかる時間と費用に。' : 'Art, effects and balancing for new cards.'],
-    ['📱', L ? 'アプリ版の公開' : 'Mobile & PC apps', L ? 'Google Play などへの登録費用や、動作確認用の端末に。' : 'Store registration fees and test devices for the app release.'],
-    ['🌐', L ? 'サイト・運営の維持' : 'Site & operations', L ? '独自ドメイン、アクセス解析、英語版の整備に。' : 'A custom domain, analytics and the English version.'],
+    [gameIcon('card'), L ? '新しいカードの制作' : 'New cards', L ? 'イラスト・効果・バランス調整にかかる時間と費用に。' : 'Art, effects and balancing for new cards.'],
+    [gameIcon('app'), L ? 'アプリ版の公開' : 'Mobile & PC apps', L ? 'Google Play などへの登録費用や、動作確認用の端末に。' : 'Store registration fees and test devices for the app release.'],
+    [gameIcon('site'), L ? 'サイト・運営の維持' : 'Site & operations', L ? '独自ドメイン、アクセス解析、英語版の整備に。' : 'A custom domain, analytics and the English version.'],
   ];
   const sup = SUPPORT.supporters || [];
   const slots = sup.length

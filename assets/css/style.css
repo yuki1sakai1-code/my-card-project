@@ -1854,6 +1854,7 @@ h1, h2, h3, .hero-title, .section-title, .page-title, .game-info h3 {
   background: var(--bg-elevated); border: 1px solid var(--border-subtle);
 }
 .affinity-result > span { font-size: 1.5rem; line-height: 1.2; }
+.game-icon { display: block; flex: none; }
 .affinity-result strong { display: block; margin-bottom: 2px; }
 .affinity-result p { font-size: 0.86rem; color: var(--text-secondary); }
 .affinity-result.win { border-left: 4px solid #22c55e; }
