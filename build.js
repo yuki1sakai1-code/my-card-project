@@ -1081,7 +1081,7 @@ function buildContact(lang) {
     <label>${L ? 'お問い合わせ内容' : 'Message'} <b>*</b><textarea name="message" minlength="10" maxlength="5000" required></textarea></label>
     <div class="contact-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <label class="contact-consent"><input type="checkbox" name="consent" required><span>${L ? `<a href="${href(lang, '/privacy/')}">プライバシーポリシー</a>に同意します。` : `I agree to the <a href="${href(lang, '/privacy/')}">privacy policy</a>.`}</span></label>
-    <div class="cf-turnstile" data-sitekey="${esc(TURNSTILE_KEY)}" data-language="${L ? 'ja' : 'en'}"></div>
+    <div class="cf-turnstile" data-sitekey="${esc(TURNSTILE_KEY)}" data-language="${L ? 'ja' : 'en'}" data-callback="dwTsOk" data-error-callback="dwTsErr" data-timeout-callback="dwTsErr"></div>
     <div><button class="btn btn-primary" type="submit">${L ? '送信する' : 'Send'}</button></div>
     <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
     <p class="support-note">${L ? 'いただいた情報は、お返事のためだけに使用します。返信までお時間をいただく場合があります。' : 'Your details are used only to reply to you. Replies may take a little time.'}</p>
