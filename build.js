@@ -1072,7 +1072,7 @@ function buildContact(lang) {
   <span class="section-eyebrow eyebrow-studio">Contact</span><h1 class="page-title">${L ? 'お問い合わせ' : 'Contact'}</h1>
   <p class="page-lead">${L ? 'コラボ・タイアップのご相談、ゲームへのご意見・不具合の報告など、お気軽にご連絡ください。内容を確認して、メールでお返事します。' : 'Collaboration ideas, feedback or bug reports are all welcome. I read every message and reply by email.'}</p></div></section>
 <section class="section"><div class="container">
-  <form class="contact-form" id="contact-form" novalidate>
+  <form class="contact-form" id="contact-form" method="post" action="${href(lang, '/contact/')}" novalidate>
     <label>${L ? 'お名前' : 'Name'} <b>*</b><input type="text" name="name" maxlength="100" required autocomplete="name"></label>
     <label>${L ? 'メールアドレス' : 'Email'} <b>*</b><input type="email" name="email" maxlength="254" required autocomplete="email"></label>
     <label>${L ? 'ご用件' : 'Subject'}<select name="category">${cats.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
