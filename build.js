@@ -314,6 +314,7 @@ ${main}
         <a href="${href(lang, '/blog/')}">${t.nav.blog}</a>
         ${lang === 'ja' ? `<a href="${href(lang, '/tools/draw-probability/')}">確率計算ツール</a>` : ''}
         <a href="${href(lang, '/about/')}">${t.nav.about}</a>
+        ${FORM_ON ? `<a href="${href(lang, '/contact/')}">${lang === 'ja' ? 'お問い合わせ' : 'Contact'}</a>` : ''}
         <a href="${href(lang, '/privacy/')}">${t.privacy}</a>
         <a href="${href(lang, '/feed.xml')}">${t.rss}</a>
       </div>
@@ -339,6 +340,11 @@ const crumbs = (lang, items) => {
 };
 // Links and supporter names live in content/support.json. Empty link = the button shows "coming soon" (no fake URLs).
 const SUPPORT = JSON.parse(fs.readFileSync(path.join(CONTENT, 'support.json'), 'utf8'));
+// Contact form: only active when a Turnstile site key is configured (site.config.json "turnstileSiteKey" or env TURNSTILE_SITEKEY).
+const TURNSTILE_KEY = process.env.TURNSTILE_SITEKEY || cfg.turnstileSiteKey || '';
+const FORM_ON = !!TURNSTILE_KEY;
+/** href (+ target/rel for external) of the "contact" buttons: internal form when enabled, otherwise the old external page */
+const contactAttrs = (lang) => FORM_ON ? `href="${href(lang, '/contact/')}"` : `href="${cfg.contactUrl}" target="_blank" rel="noopener"`;
 const SUPPORT_LINKS = [['ofuse', 'OFUSE'], ['kofi', 'Ko-fi']].filter(([k]) => SUPPORT[k]); // only the pages that are set up
 const ORG = { '@type': 'Organization', '@id': BASE + '/#organization', name: cfg.siteName, url: BASE + '/',
   logo: BASE + '/assets/images/logo/favicon.svg', founder: { '@type': 'Person', name: cfg.author },
@@ -595,7 +601,7 @@ function collabBox(lang) {
     <li><span>✦</span> ${L ? mg('PR漫画・コラボ読み切り・キャラクター世界観の制作', 'キャラクター・世界観を活かしたPR企画の制作') : mg('Promotional manga, collaboration one-shots and character worldbuilding', 'Promotional projects built on the game\'s characters and world')}</li>
     <li><span>✦</span> ${L ? '日英バイリンガルでの国内外向けプロモーション発信' : 'Bilingual promotion for audiences in Japan and abroad'}</li>
   </ul>
-  <div class="hero-actions" style="margin-bottom:0"><a class="btn btn-primary" href="${cfg.contactUrl}" target="_blank" rel="noopener">${L ? 'お問い合わせ' : 'Contact'}</a><a class="btn btn-secondary" href="${href(lang, '/collab/')}">${L ? 'コラボの詳細を見る' : 'Collaboration details'}</a></div></div>
+  <div class="hero-actions" style="margin-bottom:0"><a class="btn btn-primary" ${contactAttrs(lang)}>${L ? 'お問い合わせ' : 'Contact'}</a><a class="btn btn-secondary" href="${href(lang, '/collab/')}">${L ? 'コラボの詳細を見る' : 'Collaboration details'}</a></div></div>
   <aside class="studio-spec" aria-label="${L ? 'スタジオ概要' : 'Studio overview'}"><dl>
     <div><dt>Studio</dt><dd>Yu-ki Studio${L ? '（ユーキスタジオ）' : ''}</dd></div>
     <div><dt>${L ? '代表' : 'Founder'}</dt><dd>${esc(cfg.author)}</dd></div>
@@ -708,7 +714,7 @@ function buildCollab(lang) {
   const main = `<section class="page-hero"><div class="container">${bc.nav}
   <span class="section-eyebrow eyebrow-studio">Collaboration</span><h1 class="page-title">${L ? '企業・クリエイターの皆さまへ' : 'For companies and creators'}</h1>
   <p class="page-lead">${L ? 'Yu-ki Studio では、オリジナルカードゲーム『Dragon and Wizards: Arcana』を通じたコラボレーションやタイアップを募集しています。' : 'Yu-ki Studio welcomes collaborations and tie-ups built around our original card game, Dragon and Wizards: Arcana.'}</p>
-  <div class="hero-actions"><a class="btn btn-primary" href="${cfg.contactUrl}" target="_blank" rel="noopener">${L ? 'コラボを相談する' : 'Propose a collaboration'}</a><a class="btn btn-secondary" href="${cfg.gameUrl}" target="_blank" rel="noopener">${L ? 'まずはゲームを遊ぶ（無料）' : 'Try the game first (free)'}</a></div></div></section>
+  <div class="hero-actions"><a class="btn btn-primary" ${contactAttrs(lang)}>${L ? 'コラボを相談する' : 'Propose a collaboration'}</a><a class="btn btn-secondary" href="${cfg.gameUrl}" target="_blank" rel="noopener">${L ? 'まずはゲームを遊ぶ（無料）' : 'Try the game first (free)'}</a></div></div></section>
 <section class="section"><div class="container">
   ${sectionHead('eyebrow-studio', 'Menu', L ? '募集しているコラボ' : 'What we offer', L ? 'ここにない形でも、まずはお気軽にご相談ください。' : 'If your idea is not listed, please still get in touch.')}
   <div class="support-goals three">${menus.map(([i, t, d]) => `<div class="support-goal"><span aria-hidden="true">${i}</span><div><strong>${t}</strong><p>${d}</p></div></div>`).join('')}</div>
@@ -1057,13 +1063,46 @@ function buildDrawCalc(lang) {
   });
 }
 
+function buildContact(lang) {
+  const L = lang === 'ja', bc = crumbs(lang, [[L ? 'お問い合わせ' : 'Contact', null]]);
+  const cats = L
+    ? [['collab', 'コラボ・タイアップのご相談'], ['game', 'ゲームについて'], ['bug', '不具合の報告'], ['other', 'その他']]
+    : [['collab', 'Collaboration / partnership'], ['game', 'About the game'], ['bug', 'Bug report'], ['other', 'Other']];
+  const main = `<section class="page-hero"><div class="container">${bc.nav}
+  <span class="section-eyebrow eyebrow-studio">Contact</span><h1 class="page-title">${L ? 'お問い合わせ' : 'Contact'}</h1>
+  <p class="page-lead">${L ? 'コラボ・タイアップのご相談、ゲームへのご意見・不具合の報告など、お気軽にご連絡ください。内容を確認して、メールでお返事します。' : 'Collaboration ideas, feedback or bug reports are all welcome. I read every message and reply by email.'}</p></div></section>
+<section class="section"><div class="container">
+  <form class="contact-form" id="contact-form" novalidate>
+    <label>${L ? 'お名前' : 'Name'} <b>*</b><input type="text" name="name" maxlength="100" required autocomplete="name"></label>
+    <label>${L ? 'メールアドレス' : 'Email'} <b>*</b><input type="email" name="email" maxlength="254" required autocomplete="email"></label>
+    <label>${L ? 'ご用件' : 'Subject'}<select name="category">${cats.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
+    <label>${L ? 'お問い合わせ内容' : 'Message'} <b>*</b><textarea name="message" minlength="10" maxlength="5000" required></textarea></label>
+    <div class="contact-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <label class="contact-consent"><input type="checkbox" name="consent" required><span>${L ? `<a href="${href(lang, '/privacy/')}">プライバシーポリシー</a>に同意します。` : `I agree to the <a href="${href(lang, '/privacy/')}">privacy policy</a>.`}</span></label>
+    <div class="cf-turnstile" data-sitekey="${esc(TURNSTILE_KEY)}" data-language="${L ? 'ja' : 'en'}"></div>
+    <div><button class="btn btn-primary" type="submit">${L ? '送信する' : 'Send'}</button></div>
+    <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
+    <p class="support-note">${L ? 'いただいた情報は、お返事のためだけに使用します。返信までお時間をいただく場合があります。' : 'Your details are used only to reply to you. Replies may take a little time.'}</p>
+  </form>
+</div></section>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="/assets/js/contact.js?v=${VER}"></script>`;
+  page({
+    lang, route: '/contact/', main, graph: [ORG, bc.json],
+    title: L ? 'お問い合わせ' : 'Contact',
+    desc: L ? 'Yu-ki Studio へのお問い合わせフォーム。コラボ・タイアップのご相談、ゲームへのご意見、不具合の報告を受け付けています。' : 'Contact Yu-ki Studio: collaboration ideas, feedback on the game and bug reports.',
+  });
+}
+
 function buildPrivacy(lang) {
   const L = lang === 'ja', bc = crumbs(lang, [[T[lang].privacy, null]]);
   const body = L ? `
 <p>Yu-ki Studio（以下「当サイト」）は、訪問者のプライバシーを尊重します。</p>
 <h2>収集する情報</h2>
 <p>当サイトは、現時点でアクセス解析ツールや広告配信サービスを使用しておらず、会員登録機能もありません。氏名やメールアドレスなどの個人情報を当サイトが収集することはありません。</p>
-<h2>ブラウザに保存される情報</h2>
+${FORM_ON ? `<h2>お問い合わせフォームで取得する情報</h2>
+<p>お問い合わせフォームをご利用の場合に限り、入力いただいたお名前・メールアドレス・お問い合わせ内容を取得します。お返事とご用件の対応のためだけに使用し、法令に基づく場合を除いて第三者に提供しません。メールの送信にResend、スパム対策にCloudflare Turnstileを利用しており、これらのサービスに送信内容や接続情報が送られます。</p>
+` : ''}<h2>ブラウザに保存される情報</h2>
 <p>背景カラー（黒／白）の設定を、お使いのブラウザのローカルストレージに保存します。この情報はお使いの端末内にのみ保存され、サーバーには送信されません。</p>
 <h2>外部サービス</h2>
 <ul><li>フォントの表示にGoogle Fontsを利用しています。その際、お使いの端末のIPアドレス等がGoogleに送信されます。</li>
@@ -1072,12 +1111,14 @@ function buildPrivacy(lang) {
 <h2>今後の変更について</h2>
 <p>将来、アクセス解析や広告配信を導入する場合は、使用するサービス、取得する情報、Cookieの利用目的、無効化の方法を本ページに明記したうえで導入します。</p>
 <h2>お問い合わせ</h2>
-<p>本ポリシーに関するお問い合わせは、<a href="${cfg.contactUrl}" target="_blank" rel="noopener">お問い合わせ窓口</a>までご連絡ください。</p>
+<p>本ポリシーに関するお問い合わせは、<a ${contactAttrs(lang)}>お問い合わせ窓口</a>までご連絡ください。</p>
 <p class="muted">最終更新日：${cfg.privacyUpdated}</p>` : `
 <p>Yu-ki Studio ("this site") respects your privacy.</p>
 <h2>Information we collect</h2>
 <p>This site currently uses no analytics tools or advertising services and has no sign-up feature. We do not collect personal information such as your name or email address.</p>
-<h2>Information stored in your browser</h2>
+${FORM_ON ? `<h2>Information collected through the contact form</h2>
+<p>Only if you use the contact form, we receive the name, email address and message you enter. We use them solely to reply to you and handle your request, and we do not share them with third parties except where required by law. The form uses Resend to deliver the message and Cloudflare Turnstile to prevent spam; your input and connection data are sent to those services.</p>
+` : ''}<h2>Information stored in your browser</h2>
 <p>Your background color preference (dark / light) is saved in your browser's local storage. It stays on your device and is not sent to any server.</p>
 <h2>External services</h2>
 <ul><li>This site uses Google Fonts to display fonts. Your device's IP address and similar technical data are sent to Google when fonts are loaded.</li>
@@ -1086,7 +1127,7 @@ function buildPrivacy(lang) {
 <h2>Future changes</h2>
 <p>If we introduce analytics or advertising in the future, we will state the services used, the information collected, the purpose of any cookies and how to opt out on this page before doing so.</p>
 <h2>Contact</h2>
-<p>For questions about this policy, please use the <a href="${cfg.contactUrl}" target="_blank" rel="noopener">contact page</a>.</p>
+<p>For questions about this policy, please use the <a ${contactAttrs(lang)}>contact page</a>.</p>
 <p class="muted">Last updated: ${cfg.privacyUpdated}</p>`;
   const main = `<section class="page-hero"><div class="container">${bc.nav}<h1 class="page-title">${T[lang].privacy}</h1></div></section>
 <section class="section"><div class="container"><div class="prose">${body}</div></div></section>`;
@@ -1135,7 +1176,7 @@ copyDir(path.join(ROOT, 'static'), OUT); // files served from the site root (e.g
 
 for (const lang of LANGS) {
   buildHome(lang); buildGames(lang); buildCards(lang); buildDecks(lang); buildSupport(lang); buildCollab(lang); if (SHOW_MANGA) buildMangaIndex(lang); buildBlogIndex(lang);
-  buildAbout(lang); buildPrivacy(lang); buildFeed(lang); if (lang === 'ja') buildDrawCalc(lang);
+  buildAbout(lang); buildPrivacy(lang); buildFeed(lang); if (FORM_ON) buildContact(lang); if (lang === 'ja') buildDrawCalc(lang);
   for (const p of postsOf(lang)) buildPost(p);
   for (const s of MANGA) buildMangaSeries(lang, s);
 }

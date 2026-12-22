@@ -91,3 +91,22 @@ category: game        # studio / game / manga のどれか
 - `ofuse` / `kofi` … 支援ページのURL。空のあいだは、ボタンが「準備中」と表示されます。
 - `supporters` … 掲載を希望された方だけを `{ "name": "ニックネーム" }` の形で追加します。空のあいだは、募集中の表示になります。
 - ページは `/support/`（日本語）と `/en/support/`（英語）、トップページの「応援」セクションにも同じ内容が出ます。
+
+## お問い合わせフォーム（Cloudflare Pages Functions + Resend）
+
+フォームは `functions/api/contact.js`（送信を受ける処理）と `/contact/`（`build.js` が生成）でできています。
+`site.config.json` の `turnstileSiteKey` が空のあいだは、フォームのページもリンクも出ず、従来の外部の問い合わせ先のままです。
+
+設定の手順（秘密のキーはコードに書かず、Cloudflare の管理画面に入れます）：
+
+1. **Resend**（<https://resend.com/>）に無料登録し、API Key を作る。ドメインを持たないうちは、登録したメールアドレス宛てにだけ、`onboarding@resend.dev` から送れます（自分で受け取る用途なら、これで足ります）。
+2. **Cloudflare Turnstile**（ダッシュボード → Turnstile）で、サイトを追加する。ホスト名は `yu-ki-studio.pages.dev`。**Site key**（公開用）と **Secret key**（秘密）ができる。
+3. Cloudflare Pages のプロジェクト → **Settings → Variables and Secrets** に、次を追加する（Production）：
+   - `RESEND_API_KEY`（Secret）… Resend の API Key
+   - `TURNSTILE_SECRET`（Secret）… Turnstile の Secret key
+   - `CONTACT_TO` … お問い合わせを受け取るメールアドレス
+   - `CONTACT_FROM`（任意）… 独自ドメインを Resend に登録した場合の送信元。例：`Yu-ki Studio <contact@example.com>`
+4. `site.config.json` の `turnstileSiteKey` に **Site key** を入れて push する（Site key は公開されても問題ありません）。
+5. 再デプロイ後、`/contact/` から自分宛てに試し送信する。
+
+ローカルでの見た目確認：`TURNSTILE_SITEKEY=1x00000000000000000000AA node build.js`（Turnstile のテスト用キー。`/api/contact` はローカルでは動きません）。確認後は、`node build.js` で元に戻します。

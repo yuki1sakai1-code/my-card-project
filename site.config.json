@@ -3,6 +3,7 @@
   "siteName": "Yu-ki Studio",
   "author": "Yuki Sakai",
   "gameUrl": "https://card-game-simulator.pages.dev/game/",
+  "turnstileSiteKey": "0x4AAAAAAG8NHO8Hs-kCOAd0",
   "contactUrl": "https://yuki1sakai1-code.github.io/portfolio/#contact",
   "privacyUpdated": "2026-12-13",
   "_note": "baseUrl は公開後に決まった本番URLへ変更し、node build.js を再実行すると canonical/hreflang/sitemap が全て更新されます。",
